@@ -100,7 +100,8 @@ app/data/contoh/      Data awal 6 akun demo
 php/                  Halaman PHP server-side: praktik.php (Profil Praktik, MVC) dan fitur.php (Fitur & Profesi)
 docs/                 Rancangan sistem obat & resep (docs/sistem-obat.md)
 tests/                Unit test (node --test) untuk modul di js/
-Exercise week/        Dokumentasi tugas mingguan, peta per week, dan PDF demo
+laravel/              Project Laravel (Week 9 ke atas): CRUD Layanan dengan database MySQL (XAMPP)
+Weekly Task/          Slide tiap pertemuan, analisis tugas (Weekly Task.md), dan aturan kerja mingguan
 .github/              Template issue/PR, workflow CI, dan skrip pengecekan
 ```
 
@@ -128,11 +129,13 @@ API untuk halaman booking (tanpa login): `api/public.php?slug=…` (profil prakt
 
 Pekerjaan dicatat sebagai issue user story, dikerjakan di branch terpisah, lalu masuk ke `main` lewat pull request yang dicek CI dan di-review teman. Aturan lengkapnya (format issue, branch, commit, PR, CI, review, dan konvensi kode) ada di **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
+Tugas mingguan dikerjakan **satu week per putaran**: selesaikan satu week, **wajib update `Weekly Task/Weekly Task.md`**, commit dan push **secara manual**, baru lanjut ke week berikutnya. Aturan dan status tiap week ada di **[Weekly Task/README.md](Weekly%20Task/README.md)**.
+
 | Ingin melihat | Buka |
 |---|---|
 | Daftar user story | [Issue berlabel `feature`](https://github.com/DevJamHub/Nakesa/issues?q=is%3Aissue%20label%3Afeature) |
 | Semua pekerjaan (fitur, bug, dokumentasi, test) | [Issues](https://github.com/DevJamHub/Nakesa/issues?q=is%3Aissue) |
-| Pekerjaan per pertemuan | [Milestones](https://github.com/DevJamHub/Nakesa/milestones?state=all) `Week 1`, `Week 2`, … dan peta per week di [`Exercise week/`](Exercise%20week/) |
+| Pekerjaan per pertemuan | [Milestones](https://github.com/DevJamHub/Nakesa/milestones?state=all) `Week 1`, `Week 2`, … dan analisis per week di [`Weekly Task/`](Weekly%20Task/) |
 | Papan kerja (Todo → In Progress → Review → Done) | [Nakesa Board](https://github.com/users/baybayyy26/projects/1) |
 | Riwayat perubahan yang sudah masuk | [Pull request yang di-merge](https://github.com/DevJamHub/Nakesa/pulls?q=is%3Apr%20is%3Amerged) |
 
@@ -140,6 +143,6 @@ Pekerjaan dicatat sebagai issue user story, dikerjakan di branch terpisah, lalu 
 
 ## Dokumentasi tugas
 
-- [`Exercise week/README.md`](Exercise%20week/README.md): peta pekerjaan per week (Week 1–5).
-- [`Exercise week/Demo/Demo-NAKESA-tanpa-Supabase.pdf`](Exercise%20week/Demo/Demo-NAKESA-tanpa-Supabase.pdf): penjelasan & tutorial demo Week 1–7 (tanpa Supabase, MVC).
-- [`Exercise week/NAKESA-CONTEXT.md`](Exercise%20week/NAKESA-CONTEXT.md): ringkasan konteks aplikasi.
+- [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md): analisis tiap task dan cara mendemokannya (Week 1–9).
+- [`Weekly Task/README.md`](Weekly%20Task/README.md): aturan kerja mingguan (satu week → commit manual → push) dan status tiap week.
+- [`AGENTS.md`](AGENTS.md): aturan yang sama untuk AI agent (Claude Code, Codex, Copilot, Cursor), termasuk larangan commit/push otomatis.

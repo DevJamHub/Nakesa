@@ -11,6 +11,8 @@ flowchart LR
   E --> F[Squash merge ke main]
 ```
 
+> **Tugas mingguan:** kerjakan **satu week per putaran** (Week 10 → update `Weekly Task.md` → commit & push → Week 11 → …). Setiap selesai satu week **wajib update `Weekly Task/Weekly Task.md`**, dan **commit selalu diketik sendiri**, bukan oleh AI atau skrip. Aturan, status tiap week, dan format analisisnya ada di [`Weekly Task/README.md`](Weekly%20Task/README.md).
+
 ## 1. Issue
 
 Semua pekerjaan dimulai dari issue. Pakai template yang tersedia saat membuat issue baru.
@@ -36,7 +38,7 @@ Angka `x` pada user story adalah modul (epic), sesuai menu aplikasi:
 **Label:** `feature`, `bug`, `docs`, `refactor`, `ui`, `enhancement`, `accessibility`, `priority:high`.
 **Milestone dan label week:** setiap issue dan PR masuk ke milestone pertemuan yang sedang berjalan (`Week 1`, `Week 2`, …) dan diberi label `week-N`. Tugas kelas tiap pertemuan dicatat sebagai issue `[Week N] …` berlabel `tugas-mingguan`.
 
-**Pembagian tugas:** issue setiap week dibagi rata antara anggota tim (assignee diisi sejak issue dibuat), supaya kontribusi masing-masing terlihat di milestone dan di peta `Exercise week/week-N/`.
+**Pembagian tugas:** issue setiap week dibagi rata antara anggota tim (assignee diisi sejak issue dibuat), supaya kontribusi masing-masing terlihat di milestone dan di analisis [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md).
 
 > Fitur yang dibuat sebelum alur ini dipakai sudah dicatat ulang sebagai user story yang ditutup, lengkap dengan commit buktinya.
 
@@ -55,7 +57,9 @@ Jangan push langsung ke `main`.
 
 ## 3. Commit (Conventional Commits)
 
-Format: `tipe(scope): deskripsi singkat`. Pakai kata kerja perintah, huruf kecil, Bahasa Indonesia. Satu commit untuk satu perubahan logis.
+Format: `tipe(scope): deskripsi singkat`. Pakai kata kerja perintah, huruf kecil, Bahasa Indonesia. Satu commit untuk satu perubahan logis. Untuk tugas mingguan pakai scope `week-N`, misalnya `feat(week-10): controller, validasi, dan REST API layanan`.
+
+**Commit wajib manual.** `git add`, `git commit`, dan `git push` diketik sendiri oleh anggota yang mengerjakan, setelah memeriksa `git status` dan `git diff`. AI (Claude, Copilot, Codex, Cursor, …) hanya boleh menyarankan pesan commit, tidak menjalankannya.
 
 | Tipe | Dipakai untuk | Contoh |
 |---|---|---|
@@ -79,6 +83,7 @@ Sebelum push, jalankan pengecekan yang sama dengan CI:
 find js -name '*.js' -print0 | xargs -0 -n1 node --check   # sintaks JavaScript
 node .github/scripts/check-refs.mjs                         # src/href dan import menunjuk ke file yang ada
 node --test "tests/**/*.test.mjs"                           # unit test (Node 22 atau lebih baru)
+(cd laravel && php artisan test)                            # feature test Laravel (Week 9 ke atas)
 ```
 
 ## 5. CI (GitHub Actions)
@@ -88,6 +93,7 @@ Setiap PR ke `main` menjalankan job berikut. Semuanya harus hijau sebelum merge.
 | Job | Yang dicek |
 |---|---|
 | `js-syntax` | `node --check` untuk semua file di `js/` |
+| `php-syntax` | `php -l` untuk file PHP di `php/`, `app/`, `api/`, `router.php`, dan kode Laravel (`laravel/app`, `laravel/routes`, `laravel/database`) |
 | `check-refs` | Setiap `src`/`href` lokal di HTML dan setiap import relatif di JS menunjuk ke file yang ada |
 | `test` | Unit test di `tests/` dengan test runner bawaan Node (`node --test`), tanpa dependensi tambahan (ditambahkan lewat #23) |
 

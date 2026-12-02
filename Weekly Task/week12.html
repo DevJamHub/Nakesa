@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pertemuan 12 — File Storage & File Upload | Laravel · V7</title>
+<style>
+:root{
+  --navy:#0b1734;--navy2:#172b59;--ink:#172954;--muted:#60749d;
+  --blue:#1688df;--blue2:#eaf4ff;--yellow:#ffd33d;--yellow2:#fff7d8;
+  --green:#0c9b70;--green2:#e8f8f1;--red:#d94e5f;--red2:#fff0f1;
+  --purple:#7652d6;--purple2:#f2edff;--line:#dbe5f5;--paper:#fff;
+  --shadow:0 12px 30px rgba(28,55,103,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--navy);color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+#app{height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 18px 14px;gap:10px}
+#top{width:min(100%,1500px);height:17px;display:flex;align-items:center;gap:14px;color:#e7efff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;flex:none}
+#top .bar{height:5px;flex:1;border-radius:99px;background:#24385f;overflow:hidden}
+#progress{height:100%;width:10%;background:linear-gradient(90deg,#188de5,#f5cf37);border-radius:99px;transition:width .25s}
+#count{min-width:48px;text-align:right;color:#b9c9e8}
+#deck{position:relative;width:min(100%,1500px,calc((100dvh - 78px)*1.7777778));aspect-ratio:16/9;max-height:calc(100dvh - 58px);background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.22)}
+.slide{position:absolute;inset:0;display:none;padding:clamp(22px,2.3vw,36px);background:linear-gradient(135deg,#fff 0%,#fbfdff 75%,#f7faff 100%);overflow:hidden}
+.slide.active{display:flex;flex-direction:column;gap:clamp(12px,1.3vw,19px)}
+.slide:after{content:"";position:absolute;right:-80px;top:-115px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,61,.22),transparent 68%);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:clamp(9px,.75vw,12px);letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#7185ae;position:relative;z-index:1}
+.pill{background:#fff3c8;color:#805f00;border-radius:8px;padding:6px 10px;letter-spacing:.1em}
+.title{font-weight:950;letter-spacing:-.045em;line-height:1.04;font-size:clamp(28px,2.65vw,42px);color:var(--ink);margin:0;position:relative;z-index:1}
+.subtitle{font-size:clamp(13px,1.05vw,17px);line-height:1.45;color:var(--muted);margin-top:-6px;position:relative;z-index:1}
+.rule{height:4px;width:58px;background:var(--yellow);border-radius:9px;margin-top:-8px}
+.kicker{font-size:clamp(9px,.72vw,11px);text-transform:uppercase;letter-spacing:.17em;font-weight:900;color:#8192b1;margin-bottom:8px}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.4vw,22px);min-height:0;flex:1;position:relative;z-index:1}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.card{border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow);padding:clamp(12px,1.15vw,17px);min-width:0}
+.card.soft{background:#f5f9ff;box-shadow:none}
+.card.dark{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.card.yellow{background:var(--yellow2);border-color:#f5df92;box-shadow:none}
+.card.green{background:var(--green2);border-color:#c4ebd9;box-shadow:none}
+.card.red{background:var(--red2);border-color:#f5c9cf;box-shadow:none}
+.card h3{margin:0 0 7px;font-size:clamp(15px,1.2vw,19px);line-height:1.2;color:inherit}
+.card p{margin:0;color:var(--muted);font-size:clamp(12px,.94vw,15px);line-height:1.48}
+.card.dark p{color:#d4def2}
+.small{font-size:clamp(11px,.82vw,13px)!important;line-height:1.45}
+.mini{font-size:clamp(10px,.72vw,12px)!important}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 9px;font-weight:850;font-size:11px;white-space:nowrap}
+.badge.blue{background:var(--blue2);color:#146db9}.badge.yellow{background:var(--yellow2);color:#7a5b00}.badge.green{background:var(--green2);color:#087b59}.badge.red{background:var(--red2);color:#b72e41}.badge.purple{background:var(--purple2);color:#6042b7}
+.btn{border:1px solid #cbd9ee;background:#fff;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:clamp(11px,.82vw,13px);font-weight:850;transition:.15s}
+.btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.btn.primary{background:var(--navy2);border-color:var(--navy2);color:white}
+.btn.active{border-color:var(--blue);background:var(--blue2);color:#075fae}
+.btn.yellowbtn{background:var(--yellow);border-color:var(--yellow);color:#18264a}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flowstep{border:1px solid var(--line);border-radius:13px;padding:12px 9px;background:white;text-align:center;cursor:pointer;min-width:0;transition:.15s}
+.flowstep:hover,.flowstep.selected{border-color:var(--blue);background:#f1f8ff;box-shadow:0 0 0 2px rgba(22,136,223,.09)}
+.flowstep .num{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--blue2);color:var(--blue);font-weight:950;margin:0 auto 7px}
+.flowstep strong{display:block;font-size:clamp(11px,.85vw,14px);line-height:1.2}
+.flowstep span{display:block;color:var(--muted);font-size:clamp(9px,.68vw,11px);line-height:1.35;margin-top:5px}
+.code{background:#0d1b3b;color:#e8efff;border-radius:14px;padding:14px 16px;font:clamp(11px,.88vw,14px)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow:auto;border:1px solid #213961}
+.code .kw{color:#83d5ff}.code .str{color:#9de3a9}.code .fn{color:#ffda72}.code .comment{color:#9caecc}
+.codehead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff6674}.dot:nth-child(2){background:#ffd454}.dot:nth-child(3){background:#42d68d}
+.codewrap{min-height:0}
+.info{border-left:4px solid var(--yellow);background:var(--yellow2);padding:10px 12px;border-radius:0 10px 10px 0;font-size:clamp(11px,.83vw,13px);line-height:1.45;color:#725800}
+.info.blue{border-color:var(--blue);background:var(--blue2);color:#255a89}
+.info.green{border-color:var(--green);background:var(--green2);color:#116548}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.table{width:100%;border-collapse:collapse;font-size:clamp(11px,.85vw,14px)}
+.table th,.table td{border-bottom:1px solid #e5ecf6;padding:9px 8px;text-align:left;vertical-align:top}
+.table th{color:#64789f;font-size:.9em;text-transform:uppercase;letter-spacing:.08em}
+.tree{font:clamp(12px,.9vw,14px)/1.9 ui-monospace,monospace;background:#f5f9ff;padding:12px 15px;border-radius:12px;border:1px solid var(--line);white-space:pre}
+.tree button{border:0;background:transparent;color:#23416f;font:inherit;padding:2px 5px;border-radius:6px;text-align:left}
+.tree button:hover,.tree button.selected{background:#dceeff;color:#075fae}
+.file-icon{display:inline-grid;place-items:center;width:38px;height:42px;background:var(--blue2);border-radius:8px;color:var(--blue);font-size:20px;font-weight:900}
+.dbrow{display:grid;grid-template-columns:36px 1fr 1.2fr 1.35fr;gap:4px;padding:9px 8px;border-bottom:1px solid #e4eaf4;font-size:clamp(10px,.8vw,13px)}
+.dbrow.head{font-weight:900;color:#66799f;background:#f3f7fd;border-radius:8px}
+.dbrow span{overflow-wrap:anywhere}
+.phone{width:100%;max-width:285px;margin:auto;border:8px solid #182b54;border-radius:30px;background:#fff;box-shadow:0 18px 32px rgba(16,37,82,.2);padding:9px 9px 11px}
+.phone-top{height:17px;border-bottom:1px solid #e5ecf7;display:flex;justify-content:space-between;color:#7082a5;font-size:9px;padding:0 3px 6px}
+.phone-brand{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #edf1f8;font-size:11px;font-weight:950;letter-spacing:.08em}
+.phone-welcome{font-weight:900;font-size:15px;margin:10px 0 2px}
+.phone-muted{font-size:9px;color:#7184a8}
+.phone-user{display:flex;align-items:center;gap:8px;padding:8px;background:#f3f7ff;border:1px solid #e4ecf9;border-radius:12px;margin:10px 0}
+.avatar{width:32px;height:32px;border-radius:10px;background:#dff0ff;color:#147acb;display:grid;place-items:center;font-weight:950}
+.phone-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+.phone-tile{background:#f5f8ff;border:1px solid #e3ebf8;border-radius:9px;padding:8px 6px;font-size:9px;font-weight:800}
+.phone-bottom{border-top:1px solid #e4ebf7;padding-top:8px;display:flex;justify-content:space-around;color:#7084a7;font-size:8px}
+.preview-image{height:85px;border-radius:10px;background:linear-gradient(145deg,#7cc7ee,#195eb9 56%,#0d2b62);position:relative;overflow:hidden}
+.preview-image:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#f4d970;top:-42px;right:16px}
+.preview-image:after{content:"";position:absolute;bottom:-22px;left:-10px;width:120%;height:75px;background:linear-gradient(145deg,#1e6b5d,#103d6b);clip-path:polygon(0 100%,26% 15%,42% 64%,62% 0,100% 100%)}
+.filelist{display:flex;flex-direction:column;gap:7px}
+.fileitem{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fileitem strong{font-size:12px}
+.fileitem small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.result{padding:10px 12px;border-radius:10px;background:var(--blue2);color:#235783;font-size:12px;line-height:1.45}
+.result.ok{background:var(--green2);color:#0c6d4e}
+.result.bad{background:var(--red2);color:#a92e40}
+.tabbar{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;padding:8px 11px;border-radius:9px;color:#334c78;font-size:12px;font-weight:850}
+.tab.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px;line-height:1.35}
+.check input{accent-color:var(--green);margin-top:2px;transform:scale(1.1)}
+details{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+details+details{margin-top:7px}
+summary{font-size:12px;font-weight:850;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.cover{justify-content:center;align-items:flex-start;text-align:left;padding-left:clamp(35px,5vw,76px);background:radial-gradient(circle at 88% 14%,rgba(255,211,61,.22),transparent 28%),linear-gradient(135deg,#fff 0%,#f6faff 100%)}
+.cover .coverlabel{font-size:clamp(12px,1vw,16px);font-weight:950;letter-spacing:.2em;color:#7185ae;text-transform:uppercase}
+.cover h1{font-size:clamp(46px,7vw,96px);line-height:.98;letter-spacing:-.06em;margin:18px 0;color:var(--navy);max-width:900px}
+.cover h1 em{font-style:normal;color:var(--blue)}
+.cover .coverline{width:90px;height:7px;background:var(--yellow);border-radius:99px}
+.cover .coverfooter{margin-top:30px;font-size:clamp(13px,1vw,16px);font-weight:850;color:#60749d}
+.footerhint{color:#7789a9;font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{border:1px solid #cbd9ee;border-radius:10px;background:#fff;color:var(--ink);font-weight:900;padding:8px 12px;font-size:12px}
+.nav button:disabled{opacity:.35;cursor:default}
+.slide-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;position:relative;z-index:1}
+.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:850px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ #app{height:auto;min-height:100dvh;padding:8px;align-items:stretch}
+ #top{width:100%;height:15px;font-size:9px}
+ #deck{width:100%;max-height:none;aspect-ratio:auto;min-height:calc(100dvh - 50px);height:auto;border-radius:15px}
+ .slide{position:relative;inset:auto;display:none;min-height:calc(100dvh - 50px);height:auto;padding:19px 16px;overflow:visible}
+ .slide.active{display:flex}
+ .content{grid-template-columns:1fr;gap:12px}
+ .flow{grid-template-columns:repeat(2,1fr)}
+ .three{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .phone{max-width:320px}
+ .cover{justify-content:center}
+ .cover h1{font-size:clamp(42px,12vw,70px)}
+ .slide-foot{margin-top:10px}
+ .checklist,.reviewgrid{grid-template-columns:1fr}
+}
+@media(max-height:690px) and (min-width:851px){
+ #app{padding:7px 12px;gap:6px}
+ #deck{max-height:calc(100dvh - 45px)}
+ .slide{padding:20px 28px;gap:10px}
+ .title{font-size:clamp(25px,2.4vw,36px)}
+ .card{padding:11px}
+}
+
+/* V2 layout refinement: use the slide canvas vertically without stretching empty cards. */
+.slide:not(.cover) .content>.col{
+  justify-content:space-between;
+}
+.slide:not(.cover) .content{
+  align-content:stretch;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col{
+  justify-content:flex-start;
+  gap:10px;
+  min-height:0;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 0;
+  min-height:0;
+  overflow:hidden;
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  align-content:start;
+  padding-right:3px;
+}
+.slide[data-name="Sprint 10 dan completion"] details{
+  padding:7px 9px;
+}
+.slide[data-name="Sprint 10 dan completion"] summary{
+  font-size:clamp(11px,.78vw,12px);
+}
+.slide[data-name="Sprint 10 dan completion"] .slide-foot{
+  margin-top:0;
+  padding-top:4px;
+  background:rgba(255,255,255,.96);
+}
+@media(max-width:850px){
+  .slide:not(.cover) .content>.col{justify-content:flex-start}
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+    flex:0 0 auto;
+    overflow:visible;
+  }
+  .slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+    overflow:visible;
+  }
+}
+
+
+/* V3 — classroom readability, stronger contrast, and consistent slide layout */
+:root{
+  --ink:#14264f;
+  --muted:#4f6388;
+  --line:#d4e0f2;
+}
+html,body{color:var(--ink)}
+/* Global typography: readable from the back of a classroom */
+.eyebrow{font-size:clamp(11px,.82vw,13px);color:#526a91;letter-spacing:.15em}
+.pill{font-size:11px;color:#715400;background:#fff1bd}
+.title{font-size:clamp(32px,2.75vw,45px);line-height:1.06;letter-spacing:-.04em}
+.subtitle{font-size:clamp(15px,1.12vw,18px);line-height:1.48;color:#4e6288}
+.kicker{font-size:clamp(11px,.82vw,13px);color:#5d7196;letter-spacing:.14em}
+.card{padding:clamp(15px,1.25vw,20px);border-color:#d5e1f2}
+.card h3{font-size:clamp(17px,1.3vw,21px);line-height:1.22}
+.card p{font-size:clamp(14px,1.02vw,16px);line-height:1.5;color:#4f6388}
+.card.dark p{color:#e0e9fa}
+.small{font-size:clamp(13px,.92vw,15px)!important;line-height:1.5}
+.mini{font-size:clamp(12px,.82vw,13px)!important}
+.btn,.tab,.nav button{font-size:clamp(13px,.9vw,15px);padding:10px 13px}
+.flowstep{padding:13px 11px}
+.flowstep strong{font-size:clamp(13px,.92vw,15px)}
+.flowstep span{font-size:clamp(11px,.8vw,13px);color:#52678e;line-height:1.4}
+.info{font-size:clamp(13px,.92vw,15px);line-height:1.5}
+.result{font-size:clamp(13px,.92vw,15px);line-height:1.5}
+.table{font-size:clamp(13px,.92vw,15px)}
+.fileitem{color:var(--ink);background:#fff;text-align:left;width:100%;padding:11px 13px}
+.fileitem strong{font-size:clamp(14px,.98vw,16px);color:#14264f}
+.fileitem small{font-size:clamp(12px,.84vw,14px);color:#4f6388;line-height:1.4}
+.badge{font-size:12px}
+.tree{font-size:clamp(13px,.94vw,15px);line-height:1.85;color:#203b6a}
+.fileitem .badge{flex:none}
+.footerhint{font-size:12px;color:#52678f}
+#top{font-size:12px}
+.check{font-size:clamp(13px,.9vw,15px);color:#20365f;line-height:1.4;padding:10px}
+summary{font-size:clamp(13px,.9vw,15px)}
+details p{font-size:clamp(13px,.9vw,15px);color:#4f6388;line-height:1.5}
+.code{font-size:clamp(12px,.92vw,15px);line-height:1.58;color:#f0f5ff}
+.code .comment{color:#c1cee5}
+.code .kw{color:#8fddff}
+.code .str{color:#a7edb2}
+.code .fn{color:#ffe08b}
+/* Explicit light controls prevent dark-mode browser defaults from making text unreadable. */
+input,textarea,select{
+  color-scheme:light!important;
+  color:#172954!important;
+  background:#fff!important;
+  border:1px solid #cbd9ee!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#172954!important;
+}
+input::placeholder,textarea::placeholder{color:#6a7d9e!important;opacity:1!important}
+input[type="file"]{
+  display:block;width:100%;min-width:0;
+  color:#243a65!important;
+  background:#f5f9ff!important;
+  border:1px solid #cbd9ee!important;
+  border-radius:10px;padding:9px!important;
+  font-size:clamp(12px,.88vw,14px)!important;
+  -webkit-text-fill-color:#243a65!important;
+}
+input[type="file"]::file-selector-button{
+  color:#fff;background:#172b59;border:0;border-radius:7px;
+  padding:8px 12px;margin-right:10px;font-weight:800;cursor:pointer
+}
+input[type="text"],input:not([type]),textarea{
+  width:100%;min-width:0;background:#fff!important;color:#172954!important;
+  border:1px solid #cbd9ee!important;border-radius:9px;
+  padding:11px!important;font-size:clamp(14px,1vw,16px)!important;
+  -webkit-text-fill-color:#172954!important;
+}
+button.fileitem{appearance:none;-webkit-appearance:none}
+.roadmap{opacity:1!important;color:#14264f!important}
+.roadmap.selected{background:#f0f7ff!important;border-color:#1688df!important}
+.roadmap small{opacity:1!important;color:#4b6087!important}
+.roadmap strong{opacity:1!important;color:#14264f!important}
+/* Replace the old space-between distribution which created large empty bands. */
+.slide:not(.cover) .content>.col{
+  justify-content:flex-start!important;
+  gap:14px!important;
+}
+.slide:not(.cover) .content{align-content:stretch;align-items:stretch}
+.col{gap:14px}
+.slide-foot{margin-top:auto;gap:12px}
+.slide-foot .footerhint{max-width:65%;line-height:1.35}
+.btn:focus-visible,.tab:focus-visible,.flowstep:focus-visible,.fileitem:focus-visible{
+  outline:3px solid rgba(22,136,223,.35);outline-offset:2px
+}
+/* Slide 2 — the four roadmap stages occupy a clear, evenly spaced column. */
+.slide[data-name="Alur pembelajaran"] .content>.col:first-child{
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px!important
+}
+.slide[data-name="Alur pembelajaran"] .filelist{
+  display:grid;grid-template-rows:repeat(4,minmax(66px,1fr));gap:9px;min-height:0
+}
+.slide[data-name="Alur pembelajaran"] .roadmap{
+  min-height:66px;display:flex;align-items:center;gap:12px
+}
+.slide[data-name="Alur pembelajaran"] .content>.col:last-child{
+  display:grid;grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr);gap:12px!important
+}
+.slide[data-name="Alur pembelajaran"] .content>.col:last-child>.card{min-height:0}
+.slide[data-name="Alur pembelajaran"] .content>.col:last-child .two{row-gap:12px}
+/* Slide 3 — make the flow and explanation use the content height as one composition. */
+.slide[data-name="Apa itu file upload"] .content>.col{
+  display:grid;grid-template-rows:auto minmax(155px,1fr) auto;gap:14px!important
+}
+.slide[data-name="Apa itu file upload"] .flowstep{min-height:94px;display:flex;flex-direction:column;justify-content:center}
+.slide[data-name="Apa itu file upload"] .content>.col>.content{align-items:stretch}
+.slide[data-name="Apa itu file upload"] .content>.col>.content .card{display:flex;align-items:center}
+/* Slide 4 — database/storage comparison aligns as matched panels. */
+.slide[data-name="Database vs storage"] .content>.col:first-child{
+  display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px!important
+}
+.slide[data-name="Database vs storage"] .content>.col:first-child>.card{min-height:0}
+.slide[data-name="Database vs storage"] .content>.col:last-child{
+  display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr) auto;gap:12px!important
+}
+/* Slide 5 — folder tree is the main visual and gets a readable, stable block. */
+.slide[data-name="Laravel storage dan file path"] .content>.col:first-child{
+  display:grid;grid-template-rows:auto minmax(220px,1fr) auto;gap:12px!important
+}
+.slide[data-name="Laravel storage dan file path"] #folderTree{min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.slide[data-name="Laravel storage dan file path"] .content>.col:last-child{gap:12px!important}
+/* Slide 6 — form and controller examples have explicit high-contrast controls. */
+.slide[data-name="Upload request dan controller"] .content>.col:first-child{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px!important
+}
+.slide[data-name="Upload request dan controller"] .content>.col:last-child{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px!important
+}
+.slide[data-name="Upload request dan controller"] .card{min-height:0}
+.slide[data-name="Upload request dan controller"] label{display:block;color:#263d68!important;font-size:clamp(13px,.9vw,15px)!important}
+.slide[data-name="Upload request dan controller"] .input{background:#fff!important;color:#172954!important;-webkit-text-fill-color:#172954!important;color-scheme:light!important}
+.slide[data-name="Upload request dan controller"] textarea{background:#fff!important;color:#172954!important;-webkit-text-fill-color:#172954!important;color-scheme:light!important}
+/* Slide 7 — place validation rule beside test cases without vertical scattering. */
+.slide[data-name="File validation"] .content>.col:first-child{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px!important
+}
+.slide[data-name="File validation"] .content>.col:last-child{
+  display:grid;grid-template-rows:auto auto auto 1fr;gap:12px!important
+}
+.slide[data-name="File validation"] .content>.col:last-child>.card:last-child{align-self:stretch}
+/* Slide 8 — steps, explanation and storage/database references form one pipeline. */
+.slide[data-name="Store file dan path"] .content>.col:first-child{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px!important
+}
+.slide[data-name="Store file dan path"] .content>.col:last-child{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px!important
+}
+.slide[data-name="Store file dan path"] .flowstep{min-height:92px;display:flex;flex-direction:column;justify-content:center}
+/* Slide 9 — uploaded image preview and Blade template align with access explanation. */
+.slide[data-name="Display uploaded file"] .content>.col:first-child{
+  display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.85fr);gap:12px!important
+}
+.slide[data-name="Display uploaded file"] .content>.col:last-child{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px!important
+}
+/* Slide 10 — task explanation, review questions and checklist remain readable. */
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child{
+  display:grid;grid-template-rows:auto minmax(190px,1fr) minmax(155px,.9fr);gap:10px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child{
+  display:grid;grid-template-rows:minmax(0,1.1fr) minmax(0,.9fr) auto;gap:10px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+  display:flex;flex-direction:column;min-height:0;overflow:hidden
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+  flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;gap:6px;padding-right:4px
+}
+.slide[data-name="Sprint 10 dan completion"] details{padding:8px 10px}
+.slide[data-name="Sprint 10 dan completion"] summary{font-size:clamp(12px,.86vw,14px)}
+.slide[data-name="Sprint 10 dan completion"] .check{font-size:clamp(12px,.85vw,14px)}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card{min-height:0}
+/* Mobile: stack the same content without fixed grid rows or clipped panels. */
+@media(max-width:850px){
+  .title{font-size:clamp(28px,7vw,38px)}
+  .subtitle{font-size:15px}
+  .card h3{font-size:18px}
+  .card p,.small,.info,.result{font-size:14px!important}
+  .slide:not(.cover) .content>.col,
+  .slide[data-name] .content>.col{
+    display:flex;flex-direction:column;justify-content:flex-start!important;gap:12px!important
+  }
+  .slide[data-name="Alur pembelajaran"] .filelist{display:flex}
+  .slide[data-name="Alur pembelajaran"] .roadmap{min-height:64px}
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{overflow:visible}
+  .slide[data-name="Sprint 10 dan completion"] .reviewgrid{overflow:visible}
+  .slide-foot .footerhint{max-width:100%}
+}
+
+
+/* V4 — compact, content-led composition; no oversized empty cards. */
+.slide:not(.cover) .content{
+  align-content:center!important;
+  align-items:center!important;
+}
+.slide:not(.cover) .content>.col{
+  align-self:center!important;
+  height:auto!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+}
+.card{height:auto}
+.card.dark{color:#fff}
+.card.dark h3{color:#fff}
+.card.dark p{color:#e0e9fa!important}
+.card p{color:#4c6187!important}
+.kicker{color:#526b94!important}
+.eyebrow{color:#526b94!important}
+.fileitem,.roadmap{color:#14264f!important}
+.fileitem strong,.roadmap strong{color:#14264f!important;opacity:1!important}
+.fileitem small,.roadmap small{color:#4f6388!important;opacity:1!important}
+.flowstep strong{color:#14264f!important}
+.flowstep span{color:#52688e!important}
+.footerhint{color:#4e6388!important}
+/* Native file button text can inherit -webkit-text-fill-color from its input. */
+input[type="file"]{
+  color-scheme:light!important;
+  background:#f4f8ff!important;
+  color:#263c67!important;
+  -webkit-text-fill-color:#263c67!important;
+}
+input[type="file"]::file-selector-button{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#176fc0!important;
+  border:0!important;
+  border-radius:7px!important;
+  padding:9px 13px!important;
+  margin-right:10px!important;
+  font-weight:850!important;
+}
+input[type="file"]::-webkit-file-upload-button{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#176fc0!important;
+  border:0!important;
+  border-radius:7px!important;
+  padding:9px 13px!important;
+  margin-right:10px!important;
+  font-weight:850!important;
+}
+/* Slide 2: compact, parallel roadmap and focus panels. */
+.slide[data-name="Alur pembelajaran"] .content>.col:first-child{
+  display:grid!important;
+  grid-template-rows:auto auto!important;
+  align-self:center!important;
+  align-content:start!important;
+  gap:12px!important;
+}
+.slide[data-name="Alur pembelajaran"] .filelist{
+  display:grid!important;
+  grid-template-rows:repeat(4,minmax(68px,auto))!important;
+  gap:8px!important;
+}
+.slide[data-name="Alur pembelajaran"] .roadmap{
+  min-height:68px!important;
+  padding:10px 12px!important;
+}
+.slide[data-name="Alur pembelajaran"] .content>.col:last-child{
+  display:grid!important;
+  grid-template-rows:auto auto!important;
+  align-self:center!important;
+  align-content:start!important;
+  gap:12px!important;
+}
+.slide[data-name="Alur pembelajaran"] .content>.col:last-child>.card{
+  min-height:0!important;
+  padding:16px 18px!important;
+}
+/* Slide 3: clear upload pipeline with a larger explanation band. */
+.slide[data-name="Apa itu file upload"] .content>.col{
+  display:flex!important;
+  height:auto!important;
+  align-self:center!important;
+  gap:14px!important;
+}
+.slide[data-name="Apa itu file upload"] .flowstep{min-height:92px}
+.slide[data-name="Apa itu file upload"] .content>.col>.content{flex:0 0 auto!important}
+.slide[data-name="Apa itu file upload"] .content>.col>.content .card{min-height:125px}
+/* Slide 4: natural-height panels remove empty half-card areas. */
+.slide[data-name="Database vs storage"] .content>.col{
+  display:flex!important;
+  align-self:center!important;
+  gap:12px!important;
+}
+.slide[data-name="Database vs storage"] .content>.col>.card{min-height:0!important}
+/* Slide 5: folder tree remains the primary visual; supporting explanation stays close. */
+.slide[data-name="Laravel storage dan file path"] .content>.col:first-child{
+  display:flex!important;gap:12px!important
+}
+.slide[data-name="Laravel storage dan file path"] #folderTree{min-height:220px}
+.slide[data-name="Laravel storage dan file path"] .content>.col:last-child{display:flex!important;gap:12px!important}
+/* Slide 6: white form fields and dark controller code use deliberately contrasting palettes. */
+.slide[data-name="Upload request dan controller"] .content>.col{
+  display:flex!important;align-self:center!important;gap:12px!important
+}
+.slide[data-name="Upload request dan controller"] .card{min-height:0!important}
+.slide[data-name="Upload request dan controller"] input,
+.slide[data-name="Upload request dan controller"] textarea{
+  background:#fff!important;color:#172954!important;
+  -webkit-text-fill-color:#172954!important;color-scheme:light!important;
+}
+.slide[data-name="Upload request dan controller"] label{color:#263d68!important}
+/* Slide 7: validation rule and test outcomes remain compact, directly related groups. */
+.slide[data-name="File validation"] .content>.col{
+  display:flex!important;align-self:center!important;gap:12px!important
+}
+.slide[data-name="File validation"] .content>.col>.card{min-height:0!important}
+.slide[data-name="File validation"] .content>.col:first-child>.card.dark{padding-bottom:16px!important}
+.slide[data-name="File validation"] .content>.col:last-child>.card:last-child{min-height:0!important}
+/* Slide 8: the storage path process is arranged as two compact, parallel groups. */
+.slide[data-name="Store file dan path"] .content>.col{
+  display:flex!important;align-self:center!important;gap:12px!important
+}
+.slide[data-name="Store file dan path"] .flowstep{min-height:82px}
+.slide[data-name="Store file dan path"] .content>.col>.card{min-height:0!important}
+/* Slide 9: keep file preview/code and browser access steps in natural-height groups. */
+.slide[data-name="Display uploaded file"] .content>.col{
+  display:flex!important;align-self:center!important;gap:12px!important
+}
+.slide[data-name="Display uploaded file"] .content>.col>.card{min-height:0!important}
+/* Slide 10: task detail and completion checklist are dense but remain readable. */
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child{
+  display:flex!important;align-self:stretch!important;gap:10px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child{
+  display:flex!important;align-self:stretch!important;gap:10px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+  display:flex;flex-direction:column;min-height:0;overflow:hidden
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+  flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;gap:5px;padding-right:4px
+}
+.slide[data-name="Sprint 10 dan completion"] details{padding:7px 9px}
+.slide[data-name="Sprint 10 dan completion"] summary{font-size:clamp(12px,.86vw,14px);line-height:1.3}
+.slide[data-name="Sprint 10 dan completion"] .check{font-size:clamp(12px,.85vw,14px);padding:9px}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card{min-height:0!important}
+/* Mobile stacks naturally, retaining larger text and controls. */
+@media(max-width:850px){
+  .slide:not(.cover) .content{align-content:start!important;align-items:stretch!important}
+  .slide:not(.cover) .content>.col,
+  .slide[data-name] .content>.col{
+    display:flex!important;flex-direction:column!important;align-self:stretch!important;
+    height:auto!important;justify-content:flex-start!important;gap:12px!important
+  }
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{overflow:visible}
+  .slide[data-name="Sprint 10 dan completion"] .reviewgrid{overflow:visible}
+}
+
+
+/* V5 finishing pass: dark-panel labels and Sprint completion panel fit. */
+.card.dark .kicker,
+.card.dark .eyebrow,
+.card.dark .small-label{
+  color:#c3d8fa!important;
+}
+.card.dark .code{color:#f1f6ff!important}
+.card.dark .code .comment{color:#c5d4ec!important}
+.card.dark .code .kw{color:#9ce1ff!important}
+.card.dark .code .str{color:#a9efb5!important}
+.card.dark .code .fn{color:#ffe28f!important}
+.slide[data-name="Sprint 10 dan completion"] .content{
+  align-items:stretch!important;
+  align-content:stretch!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col{
+  height:100%!important;
+  align-self:stretch!important;
+  min-height:0!important;
+  gap:9px!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child{
+  display:grid!important;
+  grid-template-rows:auto minmax(175px,1fr) minmax(190px,1fr)!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child{
+  display:grid!important;
+  grid-template-rows:minmax(0,1.05fr) minmax(0,.9fr) auto!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark{
+  padding:13px 15px!important;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:7px
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark h3{
+  font-size:clamp(17px,1.2vw,19px)!important;margin:0!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark p{
+  font-size:clamp(13px,.9vw,14px)!important;line-height:1.38!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark .code{
+  padding:9px 12px!important;font-size:clamp(11px,.78vw,13px)!important;line-height:1.42!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+  padding:11px 13px!important;display:flex;flex-direction:column;min-height:0!important;overflow:hidden!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft .kicker{
+  margin-bottom:6px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+  display:grid!important;grid-template-columns:1fr 1fr!important;
+  grid-auto-rows:min-content;gap:5px!important;
+  flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;padding-right:4px
+}
+.slide[data-name="Sprint 10 dan completion"] details{
+  padding:6px 8px!important;min-width:0
+}
+.slide[data-name="Sprint 10 dan completion"] summary{
+  font-size:clamp(11px,.79vw,13px)!important;line-height:1.25!important
+}
+.slide[data-name="Sprint 10 dan completion"] details p{
+  font-size:12px!important;line-height:1.35!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card:first-child{
+  padding:12px 13px!important;display:flex;flex-direction:column;gap:8px;min-height:0!important
+}
+.slide[data-name="Sprint 10 dan completion"] .checklist{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .check{
+  padding:6px 7px!important;font-size:clamp(11px,.78vw,13px)!important;line-height:1.22!important;gap:7px
+}
+.slide[data-name="Sprint 10 dan completion"] .check input{margin-top:1px;flex:none}
+.slide[data-name="Sprint 10 dan completion"] #checkProgress{
+  margin-top:0!important;padding:7px 9px!important;font-size:12px!important;line-height:1.25!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card:nth-child(2){
+  padding:13px 15px!important;min-height:0!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card:nth-child(2) h3{
+  font-size:clamp(17px,1.25vw,20px)!important;line-height:1.2!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card:nth-child(2) p{
+  font-size:clamp(13px,.9vw,14px)!important;line-height:1.38!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.info{
+  padding:9px 11px!important;font-size:12px!important;line-height:1.35!important
+}
+@media(max-width:850px){
+  .slide[data-name="Sprint 10 dan completion"] .content,
+  .slide[data-name="Sprint 10 dan completion"] .content>.col{
+    display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important
+  }
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{overflow:visible!important}
+  .slide[data-name="Sprint 10 dan completion"] .reviewgrid{overflow:visible!important}
+}
+
+
+/* V6 — final space allocation for the Sprint / review slide. */
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child{
+  grid-template-rows:34px minmax(160px,.72fr) minmax(230px,1.03fr)!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark{
+  padding:10px 12px!important;gap:5px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark .badge{
+  padding:4px 8px!important;font-size:10px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark h3{
+  font-size:17px!important;line-height:1.16!important;margin:0!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark p{
+  font-size:12.5px!important;line-height:1.3!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.dark .code{
+  padding:7px 9px!important;font-size:12px!important;line-height:1.28!important
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:first-child>.card.soft{
+  padding:10px 12px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid{
+  gap:5px!important;
+}
+.slide[data-name="Sprint 10 dan completion"] details{
+  padding:5px 7px!important;
+}
+.slide[data-name="Sprint 10 dan completion"] summary{
+  font-size:12px!important;line-height:1.18!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child{
+  grid-template-rows:minmax(0,1.15fr) minmax(0,.8fr) auto!important;
+}
+.slide[data-name="Sprint 10 dan completion"] .content>.col:last-child>.card:first-child{
+  padding:10px 12px!important;gap:6px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .checklist{gap:4px!important}
+.slide[data-name="Sprint 10 dan completion"] .check{
+  padding:5px 6px!important;font-size:12px!important;line-height:1.18!important
+}
+.slide[data-name="Sprint 10 dan completion"] #checkProgress{
+  padding:6px 8px!important;font-size:11.5px!important
+}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid::-webkit-scrollbar{width:7px}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid::-webkit-scrollbar-track{background:#edf3fb;border-radius:99px}
+.slide[data-name="Sprint 10 dan completion"] .reviewgrid::-webkit-scrollbar-thumb{background:#9eb3d2;border-radius:99px}
+@media(max-width:850px){
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:first-child,
+  .slide[data-name="Sprint 10 dan completion"] .content>.col:last-child{
+    display:flex!important;flex-direction:column!important;height:auto!important
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><span id="topTitle">SLIDE 01 / PEMBUKA</span><div class="bar"><div id="progress"></div></div><span id="count">1 / 10</span></div>
+  <main id="deck">
+    <!-- 1 -->
+    <section class="slide active cover" data-name="Pembuka">
+      <div class="coverlabel">Pertemuan 12 · Laravel</div>
+      <h1>FILE STORAGE<br>&amp; <em>FILE UPLOAD</em></h1>
+      <div class="coverline"></div>
+      <div class="coverfooter">Mengelola upload, penyimpanan, validasi, dan akses file.</div>
+      <div class="slide-foot"><span class="footerhint">Gunakan tombol panah untuk memulai materi.</span><div class="nav"><button data-nav="next">Mulai →</button></div></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-name="Alur pembelajaran">
+      <div class="eyebrow"><span class="pill">SLIDE 02</span> KONTEKS · ROADMAP</div>
+      <h2 class="title">File melengkapi data yang sudah kita kelola.</h2>
+      <p class="subtitle">Materi ini melanjutkan database, Eloquent, CRUD, request, dan validasi menuju pengelolaan file pada Laravel.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="kicker">Perjalanan materi</div>
+          <div class="filelist">
+            <button class="fileitem roadmap" data-road="9"><span class="badge blue">W09</span><span><strong>Database · Model · Eloquent · CRUD</strong><small>Menyimpan dan mengelola data terstruktur.</small></span></button>
+            <button class="fileitem roadmap" data-road="10"><span class="badge green">W10</span><span><strong>Controller · Request · Validation · REST API</strong><small>Menerima input dan memproses request.</small></span></button>
+            <button class="fileitem roadmap" data-road="11"><span class="badge purple">W11</span><span><strong>JWT · Authentication · Middleware</strong><small>Mengenali pengguna dan mengatur akses.</small></span></button>
+            <button class="fileitem roadmap selected" data-road="12"><span class="badge yellow">W12</span><span><strong>File Upload · File Storage · File Validation</strong><small>Menerima, menyimpan, dan menampilkan file.</small></span></button>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card dark" id="roadInfo">
+            <div class="kicker" style="color:#a9c4ee">Fokus pertemuan 12</div>
+            <h3>Kelola file sebagai aset terpisah dari data program.</h3>
+            <p>Laravel menerima file melalui request, memvalidasinya, menyimpan file fisik di storage, lalu mencatat path-nya di database agar dapat ditampilkan kembali.</p>
+          </div>
+          <div class="card">
+            <h3>Target pembelajaran</h3>
+            <div class="two">
+              <div><span class="badge blue">01</span><p class="small">Memahami perbedaan database dan file storage.</p></div>
+              <div><span class="badge green">02</span><p class="small">Menerima file melalui request dan controller.</p></div>
+              <div><span class="badge yellow">03</span><p class="small">Memvalidasi file sebelum disimpan.</p></div>
+              <div><span class="badge purple">04</span><p class="small">Menyimpan path dan menampilkan file.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Pertanyaan pengantar: mengapa foto program tidak ideal disimpan sebagai data biasa di tabel?</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-name="Apa itu file upload">
+      <div class="eyebrow"><span class="pill">SLIDE 03</span> KONSEP · FILE UPLOAD</div>
+      <h2 class="title">File upload memindahkan file dari client ke server.</h2>
+      <p class="subtitle">Pengguna memilih file di browser, lalu mengirimkannya melalui request agar aplikasi Laravel dapat memprosesnya.</p><div class="rule"></div>
+      <div class="col">
+        <div class="flow" id="uploadFlow">
+          <button class="flowstep selected" data-flow="0"><span class="num">01</span><strong>User</strong><span>Memilih file</span></button>
+          <button class="flowstep" data-flow="1"><span class="num">02</span><strong>Select File</strong><span>Image / PDF / dokumen</span></button>
+          <button class="flowstep" data-flow="2"><span class="num">03</span><strong>Upload</strong><span>File dikirim</span></button>
+          <button class="flowstep" data-flow="3"><span class="num">04</span><strong>Laravel Request</strong><span>Request menerima file</span></button>
+          <button class="flowstep" data-flow="4"><span class="num">05</span><strong>Storage</strong><span>File disimpan</span></button>
+        </div>
+        <div class="content" style="grid-template-columns:1.05fr .95fr">
+          <div class="card soft" style="display:flex;align-items:center;gap:16px">
+            <div class="file-icon">↑</div><div><div class="kicker">File yang dapat diunggah</div><h3 style="margin:0 0 5px">Image · PDF · Document</h3><p class="small">Jenis file yang diterima harus mengikuti kebutuhan fitur dan aturan validasi aplikasi.</p></div>
+          </div>
+          <div class="card dark" id="flowDetail"><div class="kicker" style="color:#aac6ed">LANGKAH 01</div><h3>Pengguna memulai proses</h3><p>Pengguna memilih file melalui input file pada form. File belum tersimpan di server pada tahap ini.</p></div>
+        </div>
+        <div class="info">Inti konsep: memilih file di browser belum berarti file sudah tersimpan. File baru berada di server setelah request diterima dan proses penyimpanan berhasil.</div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Klik setiap tahap untuk melihat tanggung jawab masing-masing.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-name="Database vs storage">
+      <div class="eyebrow"><span class="pill">SLIDE 04</span> KONSEP · DATABASE & STORAGE</div>
+      <h2 class="title">Database menyimpan informasi; storage menyimpan file fisiknya.</h2>
+      <p class="subtitle">Keduanya bekerja bersama, tetapi memiliki tanggung jawab yang berbeda.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="card" style="border-top:5px solid var(--blue)">
+            <div class="row between"><h3>Database</h3><span class="badge blue">Metadata</span></div>
+            <div class="dbrow head"><span>id</span><span>nama</span><span>deskripsi</span><span>image</span></div>
+            <div class="dbrow"><span>1</span><span>Program A</span><span>Program pendidikan</span><span style="color:#0874ca">programs/abc123.jpg</span></div>
+            <p class="small" style="margin-top:8px">Kolom <code>image</code> berisi path file, bukan isi gambar dalam bentuk binary.</p>
+          </div>
+          <div class="card" style="border-top:5px solid var(--yellow)">
+            <div class="row between"><h3>File Storage</h3><span class="badge yellow">File fisik</span></div>
+            <div class="tree">storage/
+└── app/
+    └── public/
+        └── programs/
+            └── abc123.jpg</div>
+            <p class="small" style="margin-top:8px">File gambar yang sebenarnya berada pada filesystem atau storage disk.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">PILIH UNTUK MEMBANDINGKAN</div>
+            <div class="tabbar"><button class="tab active" data-dbtab="db">Database</button><button class="tab" data-dbtab="fs">File Storage</button></div>
+            <div id="dbExplain" style="margin-top:13px"><h3>Yang disimpan</h3><p>id, nama program, deskripsi, dan path gambar.</p><div class="info blue" style="margin-top:12px">Contoh nilai kolom image: <strong>programs/abc123.jpg</strong></div></div>
+          </div>
+          <div class="card">
+            <h3>Mengapa tidak menyimpan file langsung di tabel?</h3>
+            <p>Materi ini menggunakan pemisahan tanggung jawab: database mengelola data program dan referensi file; storage mengelola file fisiknya.</p>
+          </div>
+          <div class="info">Ingat: record database dapat tetap ada meskipun file fisiknya hilang. Karena itu, path dan keberadaan file perlu dikelola bersama.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Klik tab Database dan File Storage untuk membandingkan isinya.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-name="Laravel storage dan file path">
+      <div class="eyebrow"><span class="pill">SLIDE 05</span> LARAVEL · STORAGE & FILE PATH</div>
+      <h2 class="title">Laravel mengelola file melalui storage disk dan path.</h2>
+      <p class="subtitle">Folder menentukan lokasi file; path menjadi alamat relatif yang dapat disimpan di database.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="kicker">Struktur folder yang dibahas</div>
+          <div class="tree" id="folderTree">
+<button data-folder="storage">📁 storage/</button>
+  <button data-folder="app">└── 📁 app/</button>
+      <button data-folder="public">    ├── 📁 public/</button>
+          <button data-folder="programs" class="selected">    │   └── 📁 programs/</button>
+          <button data-folder="avatars">    │   └── 📁 avatars/</button>
+          <button data-folder="documents">    │   └── 📁 documents/</button>
+      <button data-folder="private">    └── 📁 private/</button></div>
+          <div class="card soft" id="folderInfo"><h3>public/programs</h3><p>Folder untuk menyimpan file program yang akan diakses melalui jalur publik sesuai konfigurasi disk.</p></div>
+        </div>
+        <div class="col">
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">CONTOH FILE PATH</div>
+            <h3 style="color:#fff">programs/abc123.jpg</h3>
+            <p>Path ini bersifat relatif terhadap root storage disk. Aplikasi dapat menyimpan path tersebut pada kolom <code>image</code> di tabel programs.</p>
+          </div>
+          <div class="card">
+            <h3>Perbedaan penting</h3>
+            <div class="two">
+              <div><span class="badge blue">Lokasi fisik</span><p class="small" style="margin-top:6px">storage/app/public/programs/abc123.jpg</p></div>
+              <div><span class="badge yellow">Path di database</span><p class="small" style="margin-top:6px">programs/abc123.jpg</p></div>
+            </div>
+          </div>
+          <div class="info">Path bukan file itu sendiri. Path adalah informasi lokasi yang digunakan aplikasi untuk menemukan file.</div>
+          <div class="card green"><strong class="small">Catatan untuk file publik</strong><p class="small">Gunakan disk public dan symbolic link public/storage agar file dapat diakses melalui URL web.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Klik folder untuk melihat fungsi setiap direktori.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" data-name="Upload request dan controller">
+      <div class="eyebrow"><span class="pill">SLIDE 06</span> IMPLEMENTASI · REQUEST & CONTROLLER</div>
+      <h2 class="title">Request membawa file; controller memprosesnya.</h2>
+      <p class="subtitle">Form mengirim file sebagai bagian dari request, lalu Laravel mengambilnya menggunakan method file().</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="card">
+            <div class="row between"><h3>Form Program</h3><span class="badge blue">Simulasi request</span></div>
+            <label class="small">Nama program</label><input id="programName" value="Program Pendidikan" class="input" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px;color:var(--ink)">
+            <label class="small">Deskripsi</label><textarea id="programDesc" rows="2" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px;color:var(--ink);resize:vertical">Program pendidikan dengan kurikulum modern.</textarea>
+            <label class="small">Pilih file gambar</label><input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx" style="display:block;width:100%;margin:7px 0 12px;font-size:12px">
+            <div class="btnrow"><button class="btn primary" id="sendRequest">Kirim Request</button><button class="btn" id="clearRequest">Reset</button></div>
+            <div id="requestResult" class="result" style="margin-top:10px">Belum ada file yang dikirim. Pilih file lalu klik Kirim Request.</div>
+          </div>
+          <div class="info blue">Pada form HTML, input file perlu dikirim dengan <code>multipart/form-data</code> agar file ikut terbawa dalam request.</div>
+        </div>
+        <div class="col">
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">LARAVEL CONTROLLER</div>
+            <div class="code"><div class="codehead"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><span class="kw">public function</span> store(<span class="kw">Request</span> $request)
+{
+    $file = $request-&gt;file(<span class="str">'image'</span>);
+
+    <span class="comment">// file diterima oleh controller</span>
+}</div>
+            <p class="small" style="margin-top:9px">Method <code>$request-&gt;file('image')</code> mengambil file dari input bernama <code>image</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Alur kerja controller</h3>
+            <div class="flow" style="grid-template-columns:repeat(3,1fr)">
+              <div class="flowstep"><span class="num">1</span><strong>Request</strong><span>Terima input</span></div>
+              <div class="flowstep"><span class="num">2</span><strong>Controller</strong><span>Proses file</span></div>
+              <div class="flowstep"><span class="num">3</span><strong>Storage</strong><span>Simpan file</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Pilih file lokal untuk mencoba simulasi request (tidak mengunggah ke server).</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" data-name="File validation">
+      <div class="eyebrow"><span class="pill">SLIDE 07</span> IMPLEMENTASI · FILE VALIDATION</div>
+      <h2 class="title">Validasi memastikan file sesuai aturan aplikasi.</h2>
+      <p class="subtitle">File harus ada, berjenis gambar, dan tidak melebihi batas ukuran yang ditentukan.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">ATURAN VALIDASI LARAVEL</div>
+            <div class="code"><span class="kw">$request</span>-&gt;validate([
+    <span class="str">'image'</span> =&gt;
+        <span class="str">'required|image|max:2048'</span>,
+]);</div>
+            <div class="three" style="margin-top:10px">
+              <div><span class="badge red">required</span><p class="small" style="margin-top:5px">File wajib ada.</p></div>
+              <div><span class="badge blue">image</span><p class="small" style="margin-top:5px">File harus berupa gambar.</p></div>
+              <div><span class="badge purple">max:2048</span><p class="small" style="margin-top:5px">Batas 2048 KB.</p></div>
+            </div>
+          </div>
+          <div class="info">Validasi dilakukan sebelum file disimpan. File yang tidak memenuhi aturan harus ditolak.</div>
+        </div>
+        <div class="col">
+          <div class="kicker">UJI SKENARIO VALIDASI</div>
+          <div class="btnrow">
+            <button class="btn active" data-test="valid">Image · 1.2 MB</button>
+            <button class="btn" data-test="none">Tidak ada file</button>
+            <button class="btn" data-test="pdf">PDF · 0.5 MB</button>
+            <button class="btn" data-test="large">Image · 3 MB</button>
+          </div>
+          <div id="validationResult" class="card green">
+            <div class="row"><span class="badge green">VALID</span><strong>Image diterima</strong></div>
+            <p style="margin-top:8px">File gambar tersedia dan ukuran 1.2 MB berada di bawah batas 2048 KB. File dapat dilanjutkan ke proses penyimpanan.</p>
+          </div>
+          <div class="card">
+            <h3>Mengapa validasi penting?</h3>
+            <p>Validasi melindungi alur aplikasi dari file yang tidak sesuai kebutuhan, mengurangi risiko error, dan membantu menjaga penggunaan storage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Coba semua skenario; perhatikan alasan setiap file diterima atau ditolak.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" data-name="Store file dan path">
+      <div class="eyebrow"><span class="pill">SLIDE 08</span> IMPLEMENTASI · STORE & FILE PATH</div>
+      <h2 class="title">File disimpan ke storage; path-nya disimpan ke database.</h2>
+      <p class="subtitle">Laravel mengembalikan path file setelah proses store berhasil. Path inilah yang direferensikan oleh record program.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="flow" style="grid-template-columns:repeat(2,1fr)">
+            <button class="flowstep selected" data-store="0"><span class="num">01</span><strong>File diterima</strong><span>Request file</span></button>
+            <button class="flowstep" data-store="1"><span class="num">02</span><strong>store()</strong><span>Simpan ke disk</span></button>
+            <button class="flowstep" data-store="2"><span class="num">03</span><strong>Path dibuat</strong><span>programs/abc123.jpg</span></button>
+            <button class="flowstep" data-store="3"><span class="num">04</span><strong>Database</strong><span>Simpan path</span></button>
+          </div>
+          <div class="card dark" id="storeExplain"><div class="kicker" style="color:#aac6ed">LANGKAH 01</div><h3>File diterima oleh controller</h3><p>File berasal dari request yang sudah melewati validasi.</p></div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <div class="kicker">CONTOH IMPLEMENTASI</div>
+            <div class="code" id="storeCode">$path = $request-&gt;file(<span class="str">'image'</span>)
+    -&gt;store(<span class="str">'programs'</span>, <span class="str">'public'</span>);
+
+Program::create([
+    <span class="str">'nama'</span> =&gt; $request-&gt;nama,
+    <span class="str">'deskripsi'</span> =&gt; $request-&gt;deskripsi,
+    <span class="str">'image'</span> =&gt; $path,
+]);</div>
+            <p class="small" style="margin-top:8px">Contoh menggunakan disk <code>public</code> agar file dapat diakses melalui URL publik setelah symbolic link tersedia.</p>
+          </div>
+          <div class="two">
+            <div class="card yellow"><div class="kicker">STORAGE</div><strong>storage/app/public/programs/abc123.jpg</strong></div>
+            <div class="card soft"><div class="kicker">DATABASE</div><strong>programs/abc123.jpg</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Ingat: file fisik di storage, path file di database.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" data-name="Display uploaded file">
+      <div class="eyebrow"><span class="pill">SLIDE 09</span> IMPLEMENTASI · DISPLAY UPLOADED FILE</div>
+      <h2 class="title">Path dari database digunakan untuk menampilkan file.</h2>
+      <p class="subtitle">View membaca path milik setiap program, lalu membentuk URL agar gambar dapat ditampilkan pada halaman.</p><div class="rule"></div>
+      <div class="content">
+        <div class="col">
+          <div class="card">
+            <div class="row between"><h3>Preview halaman Program</h3><span class="badge blue">Blade view</span></div>
+            <div class="three" style="align-items:start">
+              <button class="flowstep selected" data-program="0"><span class="num">A</span><strong>Program A</strong><span>Pendidikan</span></button>
+              <button class="flowstep" data-program="1"><span class="num">B</span><strong>Program B</strong><span>Pelatihan</span></button>
+              <button class="flowstep" data-program="2"><span class="num">C</span><strong>Program C</strong><span>Beasiswa</span></button>
+            </div>
+            <div class="fileitem" style="margin-top:12px;align-items:flex-start">
+              <div class="preview-image" style="width:120px;flex:none"></div>
+              <div><strong id="programTitle">Program Pendidikan</strong><small id="programDescription">Program pendidikan dengan kurikulum modern.</small><small style="color:#0874ca" id="programPath">programs/abc123.jpg</small></div>
+            </div>
+          </div>
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">BLADE VIEW</div>
+            <div class="code">@foreach ($programs as $program)
+  &lt;img
+    src="{{ asset('storage/' . $program-&gt;image) }}"
+    alt="{{ $program-&gt;nama }}"
+  &gt;
+@endforeach</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3>Pastikan file dapat diakses dari browser</h3>
+            <p>Untuk local public disk, Laravel menyediakan symbolic link dari <code>public/storage</code> menuju <code>storage/app/public</code>.</p>
+            <div class="code" style="margin-top:10px">php artisan storage:link</div>
+            <div class="info green" style="margin-top:10px">URL contoh: <strong>/storage/programs/abc123.jpg</strong></div>
+          </div>
+          <div class="card soft">
+            <div class="kicker">ALUR PENAMPILAN</div>
+            <div class="flow" style="grid-template-columns:repeat(2,1fr)">
+              <div class="flowstep"><span class="num">1</span><strong>Database</strong><span>Ambil image path</span></div>
+              <div class="flowstep"><span class="num">2</span><strong>Blade</strong><span>Bentuk URL</span></div>
+              <div class="flowstep"><span class="num">3</span><strong>Storage link</strong><span>Arahkan ke file</span></div>
+              <div class="flowstep"><span class="num">4</span><strong>Browser</strong><span>Tampilkan image</span></div>
+            </div>
+          </div>
+          <div class="info">Jika path salah, disk tidak sesuai, atau symbolic link belum dibuat, gambar dapat gagal ditampilkan meskipun record database tersedia.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Pilih Program A/B/C untuk melihat contoh path yang berbeda.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next">Berikutnya →</button></div></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-name="Sprint 10 dan completion">
+      <div class="eyebrow"><span class="pill">SLIDE 10</span> SPRINT 10 · FILE MANAGEMENT</div>
+      <h2 class="title">Bangun fitur file management secara terintegrasi.</h2>
+      <p class="subtitle">Empat task pada proyek PresidentKu: tambahkan kolom image, bangun upload, validasi file, dan tampilkan image.</p><div class="rule"></div>
+      <div class="content" style="grid-template-columns:1.06fr .94fr">
+        <div class="col">
+          <div class="tabbar">
+            <button class="tab active" data-task="0">Task 01</button>
+            <button class="tab" data-task="1">Task 02</button>
+            <button class="tab" data-task="2">Task 03</button>
+            <button class="tab" data-task="3">Task 04</button>
+          </div>
+          <div class="card dark" id="taskDetail">
+            <span class="badge yellow">TASK 01 · DATABASE</span>
+            <h3 style="margin-top:10px">Add Image Field</h3>
+            <p>Tambahkan kolom <code>image</code> pada tabel <code>programs</code> melalui migration. Pada model, pastikan field tersebut dapat disimpan sesuai mekanisme aplikasi.</p>
+            <div class="code" style="margin-top:12px">Schema::table(<span class="str">'programs'</span>, function (Blueprint $table) {
+    $table-&gt;string(<span class="str">'image'</span>)-&gt;nullable();
+});</div>
+          </div>
+          <div class="card soft">
+            <div class="kicker">REVIEW CEPAT · KLIK PERTANYAAN</div>
+            <div class="reviewgrid">
+              <details><summary>01 · Apa itu file upload?</summary><p>Proses mengirim file dari client ke server melalui request.</p></details>
+              <details><summary>02 · Fungsi file storage?</summary><p>Mengelola lokasi dan penyimpanan file fisik.</p></details>
+              <details><summary>03 · Laravel menerima file?</summary><p>Melalui HTTP request, kemudian diakses pada controller.</p></details>
+              <details><summary>04 · Fungsi file()?</summary><p>Mengambil file dari input request, misalnya image.</p></details>
+              <details><summary>05 · Fungsi store()?</summary><p>Menyimpan file ke disk dan mengembalikan path.</p></details>
+              <details><summary>06 · Mengapa divalidasi?</summary><p>Memastikan file sesuai jenis, keberadaan, dan ukuran yang diizinkan.</p></details>
+              <details><summary>07 · Fungsi rule image?</summary><p>Memastikan file yang dikirim dikenali sebagai gambar.</p></details>
+              <details><summary>08 · Fungsi max:2048?</summary><p>Membatasi ukuran file maksimal 2048 KB.</p></details>
+              <details><summary>09 · Mengapa file tidak disimpan di DB?</summary><p>File fisik disimpan di storage; database cukup menyimpan metadata dan path.</p></details>
+              <details><summary>10 · Hubungan path dan storage?</summary><p>Path adalah referensi lokasi file dalam storage disk.</p></details>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <div class="kicker">COMPLETION CHECKLIST</div>
+            <div class="checklist" id="doneChecks">
+              <label class="check"><input type="checkbox"> Migration image tersedia.</label>
+              <label class="check"><input type="checkbox"> Form menerima input file.</label>
+              <label class="check"><input type="checkbox"> File divalidasi.</label>
+              <label class="check"><input type="checkbox"> File tersimpan di storage.</label>
+              <label class="check"><input type="checkbox"> Path tersimpan di database.</label>
+              <label class="check"><input type="checkbox"> Image tampil di halaman.</label>
+              <label class="check"><input type="checkbox"> CRUD lama tetap berjalan.</label>
+              <label class="check"><input type="checkbox"> Commit dan push dilakukan.</label>
+            </div>
+            <div class="result" id="checkProgress" style="margin-top:10px">0 dari 8 kriteria dicentang.</div>
+          </div>
+          <div class="card dark">
+            <div class="kicker" style="color:#aac6ed">DEFINITION OF DONE</div>
+            <h3>File dapat dipilih, diterima, divalidasi, disimpan, direferensikan, dan ditampilkan.</h3>
+            <p>Demo wajib memperlihatkan alur dari form upload hingga file tampil pada halaman program. Pastikan CRUD yang telah dibuat sebelumnya tetap berfungsi.</p>
+          </div>
+          <div class="info">Task 01–04 dikerjakan pada fitur yang sama. Jangan membuat empat contoh terpisah yang tidak terintegrasi.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="footerhint">Akhiri Sprint dengan demo end-to-end dan repository yang ter-update.</span><div class="nav"><button data-nav="prev">← Sebelumnya</button><button data-nav="next" disabled>Berikutnya →</button></div></div>
+    </section>
+  </main>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const names=slides.map(s=>s.dataset.name);
+function show(n){
+ current=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(current+1)+' / '+slides.length;
+ document.getElementById('topTitle').textContent=`SLIDE ${String(current+1).padStart(2,'0')} / ${names[current]}`;
+ document.querySelectorAll('[data-nav="prev"]').forEach(b=>b.disabled=current===0);
+ document.querySelectorAll('[data-nav="next"]').forEach(b=>b.disabled=current===slides.length-1);
+ if(window.innerWidth<850) document.getElementById('app').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-nav]');if(n){show(current+(n.dataset.nav==='next'?1:-1));return}
+});
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+ if(e.key.toLowerCase()==='f'&&!e.metaKey&&!e.ctrlKey){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+});
+// Roadmap
+const roadData={
+ 9:['WEEK 09 · DATABASE','Bangun fondasi data terstruktur.','Database, Model, Eloquent, dan CRUD digunakan untuk menyimpan serta mengelola record aplikasi.'],
+ 10:['WEEK 10 · REQUEST','Proses input melalui backend.','Controller, Request, Validation, dan REST API mengatur data yang dikirim pengguna sebelum diproses aplikasi.'],
+ 11:['WEEK 11 · AUTHENTICATION','Kenali pengguna dan atur hak akses.','JWT, Authentication, dan Middleware membantu aplikasi mengenali identitas pengguna serta memeriksa aksesnya.'],
+ 12:['WEEK 12 · FILE MANAGEMENT','Kelola alur file dari request sampai tampilan.','Laravel menerima file melalui request, memvalidasinya, menyimpan file fisik di storage, lalu database menyimpan path yang digunakan view untuk menampilkan file.']
+};
+document.querySelectorAll('[data-road]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-road]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+ const d=roadData[b.dataset.road];
+ document.getElementById('roadInfo').innerHTML=`<div class="kicker" style="color:#aac4ec">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p>`;
+}));
+// Upload flow
+const flowInfo=[
+['LANGKAH 01 · USER','Pengguna memulai proses','Pengguna membuka form dan memutuskan file apa yang akan dikirim. Belum ada file yang tersimpan di server.'],
+['LANGKAH 02 · SELECT FILE','File dipilih dari perangkat','Browser menyiapkan file yang dipilih dan mengaitkannya dengan input bernama image.'],
+['LANGKAH 03 · UPLOAD','Browser mengirim request','Form mengirim field dan file melalui request multipart/form-data.'],
+['LANGKAH 04 · REQUEST','Laravel menerima file','Request membawa file sementara. Controller mengambilnya melalui $request->file("image").'],
+['LANGKAH 05 · STORAGE','File ditulis ke storage','Setelah lolos validasi, Laravel menyimpan file ke disk dan menghasilkan path.']
+];
+document.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-flow]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+ const d=flowInfo[+b.dataset.flow];document.getElementById('flowDetail').innerHTML=`<div class="kicker" style="color:#aac6ed">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p>`;
+}));
+// DB vs storage
+document.querySelectorAll('[data-dbtab]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-dbtab]').forEach(x=>x.classList.toggle('active',x===b));
+ const isDB=b.dataset.dbtab==='db';document.getElementById('dbExplain').innerHTML=isDB?
+ `<h3>Yang disimpan</h3><p>id, nama program, deskripsi, dan path gambar.</p><div class="info blue" style="margin-top:12px">Contoh nilai kolom image: <strong>programs/abc123.jpg</strong></div>`:
+ `<h3>Yang disimpan</h3><p>File fisik seperti abc123.jpg berada di folder pada storage disk.</p><div class="info" style="margin-top:12px">Lokasi contoh: <strong>storage/app/public/programs/abc123.jpg</strong></div>`;
+}));
+// folder tree
+const folderInfo={
+ storage:['storage/','Direktori utama untuk pengelolaan file aplikasi melalui filesystem Laravel.'],
+ app:['storage/app/','Area penyimpanan file aplikasi. Root aktual mengikuti konfigurasi disk.'],
+ public:['storage/app/public/','Disk public untuk file yang memang perlu dapat diakses melalui web.'],
+ programs:['storage/app/public/programs/','Folder contoh untuk menyimpan gambar program. Path relatif yang disimpan: programs/abc123.jpg.'],
+ avatars:['storage/app/public/avatars/','Contoh folder untuk file avatar pengguna.'],
+ documents:['storage/app/public/documents/','Contoh folder untuk dokumen yang memang diizinkan dibagikan secara publik.'],
+ private:['storage/app/private/','Area untuk file yang tidak dimaksudkan untuk diakses publik secara langsung.']
+};
+document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-folder]').forEach(x=>x.classList.toggle('selected',x===b));
+ const d=folderInfo[b.dataset.folder];document.getElementById('folderInfo').innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p>`;
+}));
+// Request simulator
+const inp=document.getElementById('fileInput');
+document.getElementById('sendRequest').addEventListener('click',()=>{
+ const f=inp.files[0],name=document.getElementById('programName').value.trim();
+ const r=document.getElementById('requestResult');
+ if(!f){r.className='result bad';r.textContent='Request belum memiliki file. Input image belum dipilih.';return}
+ r.className='result ok';r.innerHTML=`<strong>Request siap diproses.</strong><br>Program: ${escapeHTML(name||'Tanpa nama')}<br>File: ${escapeHTML(f.name)} · ${(f.size/1024).toFixed(0)} KB<br>Input: image · Controller dapat mengambilnya melalui $request->file('image').`;
+});
+document.getElementById('clearRequest').addEventListener('click',()=>{
+ inp.value='';document.getElementById('programName').value='Program Pendidikan';document.getElementById('programDesc').value='Program pendidikan dengan kurikulum modern.';
+ const r=document.getElementById('requestResult');r.className='result';r.textContent='Simulasi direset. Pilih file lalu klik Kirim Request.';
+});
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// Validation scenarios
+const tests={
+ valid:{ok:true,title:'Image diterima',desc:'File gambar tersedia dan ukuran 1.2 MB berada di bawah batas 2048 KB. File dapat dilanjutkan ke proses penyimpanan.'},
+ none:{ok:false,title:'Validation error · required',desc:'Tidak ada file pada input image. Aturan required gagal karena file wajib disertakan.'},
+ pdf:{ok:false,title:'Validation error · image',desc:'File PDF bukan gambar. Aturan image menolak file yang tidak dikenali sebagai image.'},
+ large:{ok:false,title:'Validation error · max:2048',desc:'Ukuran gambar 3 MB melebihi batas 2048 KB, sehingga file ditolak.'}
+};
+document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-test]').forEach(x=>x.classList.toggle('active',x===b));
+ const d=tests[b.dataset.test],el=document.getElementById('validationResult');
+ el.className='card '+(d.ok?'green':'red');el.innerHTML=`<div class="row"><span class="badge ${d.ok?'green':'red'}">${d.ok?'VALID':'DITOLAK'}</span><strong>${d.title}</strong></div><p style="margin-top:8px">${d.desc}</p>`;
+}));
+// Store steps
+const storeInfo=[
+['LANGKAH 01','File diterima oleh controller','File sudah dipilih dan lolos validasi. Controller dapat memproses UploadedFile.'],
+['LANGKAH 02','store() menulis file ke disk','Method store menyimpan file pada folder tujuan di disk yang dipilih. Laravel membuat nama file unik.'],
+['LANGKAH 03','Laravel mengembalikan path','Contoh path relatif: programs/abc123.jpg. Path ini menjadi referensi lokasi file.'],
+['LANGKAH 04','Database menyimpan path','Kolom image di record program menyimpan string path; bukan isi binary file.']
+];
+document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-store]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+ const d=storeInfo[+b.dataset.store];document.getElementById('storeExplain').innerHTML=`<div class="kicker" style="color:#aac6ed">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p>`;
+}));
+// Program preview
+const programs=[
+ ['Program Pendidikan','Program pendidikan dengan kurikulum modern.','programs/abc123.jpg'],
+ ['Program Pelatihan','Program pelatihan untuk meningkatkan kompetensi peserta.','programs/def456.jpg'],
+ ['Program Beasiswa','Program beasiswa untuk mendukung akses pendidikan.','programs/ghi789.jpg']
+];
+document.querySelectorAll('[data-program]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-program]').forEach(x=>x.classList.toggle('selected',x===b));
+ const d=programs[+b.dataset.program];
+ document.getElementById('programTitle').textContent=d[0];
+ document.getElementById('programDescription').textContent=d[1];
+ document.getElementById('programPath').textContent=d[2];
+}));
+// Sprint tabs
+const taskData=[
+ {label:'TASK 01 · DATABASE',title:'Add Image Field',desc:'Tambahkan kolom image pada tabel programs melalui migration. Pastikan field image dapat disimpan oleh model sesuai kebutuhan aplikasi.',code:"Schema::table('programs', function (Blueprint $table) {\n    $table->string('image')->nullable();\n});"},
+ {label:'TASK 02 · UPLOAD',title:'Build File Upload',desc:'Buat form dengan input file bernama image. Kirim melalui request multipart/form-data, ambil file di controller, lalu simpan ke storage.',code:"$file = $request->file('image');\n$path = $file->store('programs', 'public');"},
+ {label:'TASK 03 · VALIDATION',title:'Add File Validation',desc:'Tolak request tanpa file, file selain gambar, dan file yang lebih besar dari 2048 KB. Tampilkan pesan validasi yang dapat dipahami pengguna.',code:"$request->validate([\n    'image' => 'required|image|max:2048',\n]);"},
+ {label:'TASK 04 · DISPLAY',title:'Display Uploaded Image',desc:'Ambil path dari database dan tampilkan pada halaman program. Pastikan URL publik dapat mengakses file di storage.',code:"<img src=\"{{ asset('storage/' . $program->image) }}\"\n     alt=\"{{ $program->nama }}\">"}
+];
+document.querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-task]').forEach(x=>x.classList.toggle('active',x===b));
+ const d=taskData[+b.dataset.task];document.getElementById('taskDetail').innerHTML=`<span class="badge yellow">${d.label}</span><h3 style="margin-top:10px">${d.title}</h3><p>${d.desc}</p><div class="code" style="margin-top:12px">${escapeHTML(d.code)}</div>`;
+}));
+// Checklist counter
+const checks=[...document.querySelectorAll('#doneChecks input')];
+function updateChecks(){const n=checks.filter(x=>x.checked).length;const r=document.getElementById('checkProgress');r.className='result '+(n===checks.length?'ok':'');r.textContent=`${n} dari ${checks.length} kriteria dicentang.`}
+checks.forEach(x=>x.addEventListener('change',updateChecks));
+show(0);
+</script>
+</body></html>

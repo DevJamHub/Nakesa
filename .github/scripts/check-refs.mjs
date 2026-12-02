@@ -3,12 +3,14 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
-  if (n.startsWith('.') || n === 'node_modules') return [];
   const p = join(d, n);
+  // vendor/ (paket Composer) dan laravel/storage/ (cache view Laravel) tidak di-commit.
+  if (n.startsWith('.') || n === 'node_modules' || n === 'vendor' || p === join('laravel', 'storage')) return [];
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 
-const isLocal = (u) => u && !/^(https?:|\/\/|#|mailto:|tel:|data:|javascript:|\$\{|<\?)/.test(u);
+// {{ … }} = link Blade (Laravel), dibuat route() saat halaman dijalankan.
+const isLocal = (u) => u && !/^(https?:|\/\/|#|mailto:|tel:|data:|javascript:|\$\{|<\?|\{\{)/.test(u);
 const missing = [];
 for (const file of walk('.')) {
   let refs = [];

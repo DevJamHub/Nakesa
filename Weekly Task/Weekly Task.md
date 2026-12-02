@@ -1,0 +1,488 @@
+# Weekly Task — NAKESA
+
+Catatan dan analisis tugas mingguan mata kuliah **Pemrograman Web**, diterapkan ke aplikasi NAKESA (manajemen praktik mandiri tenaga kesehatan).
+Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task diterapkan ke NAKESA.
+
+| Week | Materi | Diterapkan di NAKESA |
+|---|---|---|
+| [1](#week-1--kickoff-define-your-product) | Kickoff: Define Your Product | Product Canvas, repository GitHub, halaman pertama |
+| [2](#week-2--html--css-sprint-01) | HTML & CSS | 18 halaman HTML semantic + responsive |
+| [3](#week-3--javascript-dom--tailwind-sprint-02) | JavaScript, DOM & Tailwind | Interaksi halaman Keuangan, Tailwind, JavaScript Beranda |
+| [4](#week-4--rest-api--fetch-api-sprint-03) | REST API & Fetch API | Libur nasional di Beranda + semua data lewat `fetch` |
+| [5](#week-5--php-prosedural-sprint-04) | PHP Prosedural (server-side) | Halaman Profil Praktik dan Fitur & Profesi dibuat PHP |
+| [6](#week-6--php-oop-sprint-05) | PHP OOP | Class Model aplikasi + object profil praktik |
+| [7](#week-7--mvc-sprint-06) | MVC | Model / View / Controller untuk aplikasi dan profil praktik |
+| 8 | — | Tidak ada materi/tugas (di slide Week 9, urutan materinya Week 7 → Week 9) |
+| [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | CRUD Layanan & Harga dengan Laravel + MySQL |
+
+### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
+
+```bash
+php -S localhost:8000 router.php    # dari folder utama NAKESA
+```
+
+Buka **http://localhost:8000/**. Akun demo: **siti@nakesa.test**, kata sandi **nakesa123** (akun lain ada di README). Untuk kembali ke data awal, hapus folder `data/`.
+Week 9 memakai project Laravel terpisah di folder `laravel/`; cara menjalankannya ada di [bagian Week 9](#cara-menjalankan).
+
+---
+
+## Week 1 — Kickoff: Define Your Product
+
+**Slide:** [`week1.pdf`](week1.pdf) · **Issue:** #29 (Product Canvas), #47–#49
+
+### Menjelaskan prosesnya
+
+Minggu pertama belum coding. Sebelum membuat aplikasi, kita menentukan dulu **produk apa yang dibuat**: siapa penggunanya, masalah apa yang diselesaikan, dan fitur apa yang wajib ada. Hasilnya dituangkan ke Product Canvas, lalu dibuat repository GitHub sebagai tempat semua kode tim.
+
+### Task 1 — Definisikan produk (Product Canvas)
+
+| Pertanyaan | Jawaban NAKESA |
+|---|---|
+| Siapa pengguna kita? | Tenaga kesehatan yang punya praktik mandiri (bidan, dokter, dokter gigi, perawat, fisioterapis, psikolog, ahli gizi), serta pasien yang booking lewat link |
+| Masalah apa yang dihadapi? | Jadwal pasien, catatan pasien, stok obat, dan uang praktik masih dicatat di buku atau chat WhatsApp, jadi mudah tercecer |
+| Solusi apa yang ditawarkan? | Satu aplikasi web: pasien booking sendiri, nakes mengonfirmasi, mencatat pasien, resep, stok, dan keuangan |
+| Produk web apa yang dibuat? | NAKESA: aplikasi web mobile-first, ditambah halaman publik untuk booking dan profil praktik |
+| Fitur utama yang wajib ada? | Daftar/masuk · Beranda · Booking · Pasien · Resep · Obat & stok · Keuangan · Jadwal & status buka · Layanan & harga · Link booking + QR |
+
+### Task 2 — Buat repository GitHub
+
+Repository `DevJamHub/Nakesa` dibuat di GitHub dan dipakai berdua (Sigit dan Bayhaqy). Pekerjaan dicatat sebagai issue, dikerjakan di branch, lalu masuk `main` lewat pull request.
+
+### Task 3 — Commit halaman pertama
+
+Commit awal (sampai tag `week-1`) berisi halaman pembuka `index.html` dengan `style.css`, dan `README.md` (penjelasan proyek). Sekarang `index.html` mengarahkan ke Beranda `html/index.html`. Kode saat Week 1 selesai bisa dibuka lewat tag `week-1`.
+
+### Cara mendemokan
+
+1. Tunjukkan Product Canvas di atas (atau issue #29 di GitHub) dan jelaskan 5 jawabannya.
+2. Buka repository di GitHub: daftar commit, issue, dan pull request.
+3. Tunjukkan riwayat awal: `git log --reverse --oneline` (commit pertama), atau buka **Tags → `week-1`** di GitHub.
+4. Buka **http://localhost:8000/**: halaman pembuka NAKESA.
+
+---
+
+## Week 2 — HTML & CSS (Sprint 01)
+
+**Slide:** [`week2.pdf`](week2.pdf) · **Issue:** #30, #50–#52
+
+### Menjelaskan prosesnya
+
+*From Idea to Web Interface.* Ide dari Week 1 diubah menjadi tampilan web. **HTML** menyusun struktur dan makna konten, **CSS** mengatur tampilan, tata letak, dan responsive. Hasilnya **18 halaman** di folder [`html/`](../html/): Beranda publik, Masuk, Daftar, Onboarding, Dashboard, Booking, Pasien, Resep, Obat, Keuangan, Praktik, Layanan & Harga, halaman booking pasien, dan lainnya.
+
+### Task 1 — Struktur HTML semantic
+
+Setiap halaman memakai tag yang sesuai maknanya, contohnya [`html/dashboard.html`](../html/dashboard.html):
+
+```html
+<header class="app-header"> nama praktik, status Buka/Tutup, tombol tema </header>
+<nav class="app-nav" aria-label="Menu utama"> Beranda, Booking, Pasien, Resep, Obat, Keuangan … </nav>
+<main id="app-main">
+  <section> salam + status praktik </section>
+  <section> ringkasan hari ini </section>
+  <section> pasien hari ini </section>
+</main>
+```
+
+Setiap input form punya `<label>`, sehingga jelas isiannya dan bisa dibaca pembaca layar.
+
+### Task 2 — Style & responsive
+
+- Awalnya gaya ditulis di `css/app.css` dan `css/auth.css`. Di Week 3 keduanya diganti Tailwind CSS, dengan konfigurasi bersama di [`js/tailwind-setup.js`](../js/tailwind-setup.js).
+- **Mobile-first**: di HP (±400px) menu samping menjadi laci (☰) dan kartu tersusun 2×2. Di laptop (1280px) menu tetap di samping.
+- Ada tema terang dan gelap ([`js/theme.js`](../js/theme.js)).
+
+### Task 3 — Merapikan tampilan desktop dan mobile
+
+- Tidak ada **horizontal overflow** (halaman melebar ke samping). Diukur di Chrome untuk 11 halaman pada lebar 360, 400, dan 1280px, hasilnya 0.
+- Bug yang diperbaiki: link booking di halaman Praktik dan kartu di Layanan & Harga membuat halaman melebar di HP. Penyebabnya kolom grid yang ikut melebar sepanjang teks; diperbaiki dengan `grid-cols-[minmax(0,1fr)]`.
+
+### Cara mendemokan
+
+1. Masuk dengan akun demo, buka **Beranda**.
+2. DevTools → **Elements**: tunjukkan `<header>`, `<nav>`, `<main>`, dan `<section>`.
+3. DevTools → **Toggle device toolbar**: ubah lebar ke 400px (menu menjadi ☰, kartu 2×2), lalu ke 1280px (menu di samping). Tunjukkan tidak ada scroll ke samping.
+4. Tekan tombol 🌙 untuk menunjukkan tema gelap.
+
+---
+
+## Week 3 — JavaScript, DOM & Tailwind (Sprint 02)
+
+**Slide:** [`week3.pdf`](week3.pdf) · **Issue:** #31, #53–#58
+
+### Menjelaskan prosesnya
+
+*From Static to Interactive.* Halaman yang tadinya diam dibuat bisa merespons pengguna:
+
+```
+USER melakukan aksi → EVENT (click, input, scroll) → JAVASCRIPT → tampilan (DOM) berubah
+```
+
+Task 01–03 dikerjakan di halaman **Keuangan** ([`js/pages/finance.js`](../js/pages/finance.js)), karena halaman ini paling sering dipakai untuk mencari dan membaca angka. Task 04–06 tentang Tailwind CSS dan JavaScript di halaman Beranda publik.
+
+### Task 1 — Select & Change
+
+Memilih elemen dengan `querySelector`, lalu mengubah isinya:
+
+```js
+const title = document.querySelector('h1');               // selector tag
+title.textContent = `Keuangan ${practice.name}`;
+const subtitle = document.querySelector('#subjudul');     // selector id
+const incomeButton = document.querySelector('.btn-success'); // selector class
+incomeButton.textContent = '+ Catat Uang Masuk';
+```
+
+### Task 2 — Handle User Event
+
+Kotak cari catatan keuangan: `search.addEventListener('input', render)`. Setiap kali mengetik, daftar langsung tersaring (misalnya ketik "KB" → hanya catatan KB yang tampil).
+
+### Task 3 — Satu interaksi lengkap: rincian per kategori
+
+Tombol **"📊 Lihat Rincian per Kategori"**: klik → JavaScript menjumlahkan uang masuk/keluar per kategori → tampil sebagai bar. Teks tombol berubah menjadi "📊 Tutup Rincian".
+
+### Task 4 — CSS manual ke Tailwind: halaman Keuangan
+
+Gaya yang ditulis manual (`style="..."` dan class seperti `.month-picker`, `.breakdown-*`) diganti class Tailwind, misalnya `display:flex; gap:10px` → `flex gap-2.5`. Setelah itu semua halaman aplikasi ikut memakai Tailwind, dan `css/app.css` serta `css/auth.css` dihapus.
+
+### Task 5 — CSS manual ke Tailwind: halaman Beranda
+
+Beranda publik (`html/index.html`) diubah dari `css/style.css` (±900 baris) ke Tailwind, dengan pendekatan mobile-first (`md:`, `lg:`).
+**Catatan:** di versi akhir Week 3 (tag `week-3`), Beranda publik didesain ulang dan memakai CSS sendiri [`css/index.css`](../css/index.css). Versi Tailwind-nya ada di commit `f4dbb4c`. Semua halaman **aplikasi** (setelah login) tetap memakai Tailwind.
+
+### Task 6 — JavaScript di halaman Beranda
+
+File baru [`js/pages/index.js`](../js/pages/index.js):
+- **Select & change:** tahun di footer (`#tahun`) terisi otomatis, ikon menu HP berubah ☰ ↔ ✕.
+- **Handle event:** `click` (menu HP tertutup setelah memilih bagian, atau saat menyentuh di luar menu) dan `scroll` (link menu atas yang sesuai bagian yang sedang dilihat berubah warna).
+
+### Cara mendemokan
+
+1. Buka **Keuangan**. Tunjukkan judul dan tombol yang diisi JavaScript (Task 1).
+2. Ketik "KB" di kotak cari → daftar tersaring (Task 2).
+3. Tekan **Lihat Rincian per Kategori** → bar per kategori muncul (Task 3).
+4. Buka `html/finance.html?tailwind` → semua elemen yang memakai Tailwind diberi garis putus-putus. Arahkan kursor untuk melihat class-nya (Task 4).
+5. Buka Beranda publik di lebar HP: tekan ☰ (berubah ✕), pilih "Fitur" (menu tertutup sendiri). Di laptop, gulir halaman → link menu atas ikut berganti. Tunjukkan tahun di footer (Task 6).
+6. Tunjukkan kodenya di `js/pages/finance.js` dan `js/pages/index.js`.
+
+---
+
+## Week 4 — REST API & Fetch API (Sprint 03)
+
+**Slide:** [`week4.pdf`](week4.pdf) · **Issue:** #32, #59–#61
+
+### Menjelaskan prosesnya
+
+*From Interactive to Data-Driven.* Halaman tidak lagi memakai data yang ditulis langsung di HTML, tetapi **meminta data ke API**:
+
+```
+JavaScript fetch(url) → REQUEST ke server → RESPONSE berupa JSON → response.json() → ditampilkan ke DOM
+```
+
+Awalnya dipakai API publik **Hari Libur Nasional** (`cdn.jsdelivr.net/gh/guangrei/APIHariLibur_V2`). Sekarang **semua** data NAKESA juga lewat REST API buatan sendiri (`api/*.php`) memakai `fetch`.
+
+### Task 1 — Connect to API
+
+- [`js/holidays.js`](../js/holidays.js): `fetchHolidays()` → `fetch` → cek `response.ok` → `response.json()` → data diolah.
+- [`js/api.js`](../js/api.js): satu fungsi `api()` untuk semua request ke server NAKESA, dengan method HTTP sesuai aksinya: `GET` (ambil booking hari ini), `POST` (tambah pasien), `PATCH` (konfirmasi booking), `PUT` (ganti jadwal), `DELETE` (hapus catatan keuangan).
+
+### Task 2 — Display API data
+
+Kartu **"Libur nasional terdekat"** di Beranda ([`js/pages/dashboard.js`](../js/pages/dashboard.js)): JSON dari API diubah menjadi daftar tanggal libur. Data Beranda lainnya (booking hari ini, keuangan 7 hari, obat yang perlu dicek) diambil dengan beberapa `fetch` sekaligus (`Promise.all`).
+
+### Task 3 — Handle API state
+
+Kartu libur nasional punya tiga keadaan: **Memuat…** → **Data berhasil dimuat · jam** → atau **Gagal dimuat** dengan tombol **↻ Coba Lagi**. Request ke server NAKESA yang gagal menampilkan pesan dari server (misalnya "Sesi Anda sudah berakhir") atau "Koneksi internet bermasalah".
+
+### Cara mendemokan
+
+1. Masuk, lalu buka **Beranda**. Tunjukkan kartu libur nasional.
+2. DevTools → **Network** → muat ulang: tunjukkan request ke API hari libur dan ke `api/*.php`, dengan isi Response berupa JSON.
+3. Klik kanan request `calendar.json` → **Block request URL** → tekan **↻ Coba Lagi** → muncul "Gagal dimuat". Hapus blokirnya, lalu tekan Coba Lagi lagi → data muncul (Task 3).
+4. Tunjukkan kode `fetchHolidays()` di `js/holidays.js` dan fungsi `api()` di `js/api.js`.
+
+---
+
+## Week 5 — PHP Prosedural (Sprint 04)
+
+**Slide:** [`week5.pdf`](week5.pdf) · **Issue:** #41 (Sigit), #42 (Bayhaqy), #62–#64
+
+### Menjelaskan prosesnya
+
+*From Client-Side to Server-Side.* Sebelumnya HTML dibuat di browser oleh JavaScript. Di Week 5, **HTML dibuat oleh PHP di server**:
+
+```
+Browser REQUEST → web server → PHP memproses (INPUT → PROCESS → OUTPUT) → RESPONSE berupa HTML jadi
+```
+
+Dibuat dua halaman PHP, masing-masing dengan Task 01–03 lengkap:
+- **Profil Praktik** [`php/praktik.php`](../php/praktik.php) (Sigit), untuk pasien
+- **Fitur & Profesi** [`php/fitur.php`](../php/fitur.php) (Bayhaqy), untuk calon pengguna
+
+Pola INPUT → PROCESS → OUTPUT juga dipakai di setiap endpoint `api/*.php`.
+
+### Task 1 — Create PHP Page
+
+Variabel PHP ditampilkan ke HTML, misalnya nama praktik, nama nakes beserta gelarnya, dan profesi. Data dasarnya (profesi, nama hari dan bulan, contoh praktik) ada di [`php/data.php`](../php/data.php).
+
+### Task 2 — Process Data with PHP
+
+- **Array:** daftar profesi beserta layanannya, jadwal praktik per hari.
+- **Conditional:** praktik sedang buka atau tutup, hari ini ada jadwal atau tidak, booking online aktif atau tidak.
+- **Loop:** menampilkan jadwal Senin–Minggu dan daftar layanan.
+
+### Task 3 — Build Dynamic Server-Side Content
+
+Isi halaman berubah sesuai data. `php/praktik.php?p=praktik-bidan-sehati` menampilkan profil Praktik Bidan Sehati: status buka/tutup, jadwal seminggu dengan tanda "Hari ini", layanan, serta tombol booking dan WhatsApp. Kode link lain menampilkan praktik lain. Tanpa `?p=`, yang tampil profil contoh.
+Di halaman Fitur & Profesi: tabel fitur bernomor dengan badge status, kartu fitur unggulan, dan kartu profesi.
+
+### Cara mendemokan
+
+1. Buka `http://localhost:8000/php/praktik.php` (profil contoh), lalu `?p=praktik-bidan-sehati` (data asli Bidan Siti).
+2. Klik kanan → **View Page Source**: HTML sudah jadi dari server, tidak dibuat JavaScript.
+3. Tunjukkan bagian kode array, `if`, dan `foreach` (sejak Week 7 ada di `php/Controller/` dan `php/View/`).
+4. Buka `http://localhost:8000/php/fitur.php` (bagian Bayhaqy).
+
+---
+
+## Week 6 — PHP OOP (Sprint 05)
+
+**Slide:** [`week6.pdf`](week6.pdf) · **Issue:** #76, #77–#79
+
+### Menjelaskan prosesnya
+
+Kode PHP prosedural disusun ulang menjadi **class dan object**. Class adalah cetakan, object adalah hasilnya. Data disimpan di **property** (dibuat `private`, jadi tidak bisa diubah sembarangan dari luar), dan diolah lewat **method**. Logika server NAKESA dibagi ke **10 class** di [`app/Model/`](../app/Model/), dan halaman profil praktik memakai object `Practice`, `Profession`, dan `Schedule` di [`php/Model/`](../php/Model/).
+
+### Task 1 — Create a Class
+
+| Class | Tugasnya |
+|---|---|
+| `Auth`, `User`, `UserRepository` | Masuk, keluar, siapa yang sedang login, data akun |
+| `Account` | Data milik akun yang login (setiap akun hanya membuka foldernya sendiri) |
+| `Table`, `JsonStore` | Satu tabel = satu file JSON: `all()`, `find()`, `insert()`, `update()`, `delete()` |
+| `Inventory` | Stok obat per batch |
+| `PrescriptionBook`, `PublicPractice` | Resep; profil praktik dan booking untuk pasien |
+| `Practice`, `Profession`, `Schedule` | Object untuk halaman profil praktik |
+
+### Task 2 — Add Properties & Methods
+
+Contoh `Practice`: property `private string $name`, `private bool $isOpen`, `private Profession $profession` (object di dalam object), dan method `getName()`, `isOpen()`, `getOpenLabel()`.
+Contoh `Auth`: `signIn($email, $password)`, `currentUser()`, `logout()`. Contoh `Inventory`: `receive()` (stok masuk), `stockOut()`, `dispense()` (stok keluar dari batch yang paling cepat kedaluwarsa).
+
+### Task 3 — Generate Dynamic Content with Object
+
+| Halaman | Object & method | Hasil |
+|---|---|---|
+| Obat | `(new Inventory($account))->list()` | Stok, batch, status "Menipis" / "Akan kedaluwarsa", badge di menu |
+| Resep | `$book->complete($id)` → `Inventory::dispense()` | Resep selesai, stok berkurang dari batch paling cepat kedaluwarsa |
+| Booking pasien | `$public->find($slug)`, `$public->book(...)` | Profil + jadwal praktik; booking baru berstatus "Perlu konfirmasi" |
+| Profil praktik | object `Practice` | Nama, status buka, jadwal, dan layanan diambil dari method object |
+
+### Cara mendemokan
+
+1. Buka [`php/Model/Practice.php`](../php/Model/Practice.php) dan [`app/Model/Inventory.php`](../app/Model/Inventory.php): tunjukkan `class`, property `private`, `__construct`, dan method.
+2. **Obat**: tunjukkan status stok (Menipis, Habis, Akan kedaluwarsa), hasil dari `Inventory->list()`.
+3. **Resep** → buka resep draf → **Selesaikan & kurangi stok** → buka Obat, stoknya berkurang dari batch yang paling cepat kedaluwarsa.
+4. Buka link booking pasien di tab penyamaran, isi, lalu kirim → booking masuk berstatus "Perlu konfirmasi".
+
+---
+
+## Week 7 — MVC (Sprint 06)
+
+**Slide:** [`week7.pdf`](week7.pdf) · **Issue:** #80, #81–#83
+
+### Menjelaskan prosesnya
+
+*From OOP to MVC.* Class dari Week 6 dikelompokkan menurut **tanggung jawabnya**. Tampilan dan fitur tidak berubah; yang berubah susunan kodenya:
+- **Model**: mengelola data dan aturannya (tanpa HTML)
+- **View**: menampilkan data ke pengguna (tidak membaca data sendiri)
+- **Controller**: menerima request, menjalankan proses, memanggil Model, lalu mengirim hasilnya ke View
+
+### Task 1 — Design the MVC Structure
+
+| Komponen | Seluruh aplikasi NAKESA | Halaman profil praktik |
+|---|---|---|
+| **Model** | `app/Model/` (10 class) + data JSON di `data/` | `php/Model/`: `PracticeModel`, `Practice`, `Profession`, `Schedule` |
+| **View** | `html/*.html` + `js/pages/*.js` (18 halaman) | `php/View/practice-page.php` |
+| **Controller** | `api/*.php` (pintu masuk) → 9 class di `app/Controller/` | `php/praktik.php` → `php/Controller/PracticeController.php` |
+
+### Task 2 — Build the Controller
+
+- `PracticeController`: `index()` membaca `?p=` dari URL, `show()` meminta object `Practice` ke Model, `process()` menyusun data untuk View, dan `render()` mengirimnya ke `practice-page.php`. Kalau praktiknya tidak ada → 404; kalau data gagal dibaca → 503.
+- Aplikasi: setiap `api/*.php` hanya membaca method HTTP dan `?view=`, lalu memanggil method Controller, misalnya `api/bookings.php?view=today` → `BookingController::today()`. Ada 9 controller: Auth, PracticeSettings, Booking, Patient, Transaction, Medicine, Stock, Prescription, dan PublicBooking.
+
+### Task 3 — Connect Model, Controller & View
+
+```
+Profil praktik : USER buka praktik.php?p=… → CONTROLLER index() → show() → MODEL findBySlug() → object Practice
+                 → CONTROLLER process() → VIEW practice-page.php → HTML
+Aplikasi       : VIEW bookings.js fetch ?view=today → CONTROLLER api/bookings.php → BookingController::today()
+                 → MODEL Table bookings → JSON → VIEW menggambar bookings.html
+```
+
+### Cara mendemokan
+
+1. Buka folder `php/` dan `app/` di VS Code: tunjukkan `Model/`, `View/`, dan `Controller/` (Task 1).
+2. Buka `/php/praktik.php?p=praktik-bidan-sehati`, lalu `?p=tidak-ada` → muncul "Profil praktik tidak ditemukan" (404 dari Controller).
+3. Telusuri satu request: DevTools → Network → `bookings.php?view=today` → buka `api/bookings.php` → `BookingController::today()` → Model `Table` → JSON (Task 3).
+4. Tekan **✓ Konfirmasi** pada booking hari ini: satu `PATCH` ke `bookings.php`, dan angka di menu ikut turun.
+5. Jawab 5 pertanyaan demo di slide: fungsi Controller, data yang dikelola Model, apa yang ditampilkan View, cara Controller berkomunikasi dengan Model (lewat object), dan cara data sampai ke View.
+
+---
+
+## Week 9 — Laravel + CRUD + Database (Sprint 07)
+
+**Materi:** pengenalan framework, Laravel sebagai framework PHP, struktur project Laravel, konfigurasi database, migration, model, Eloquent ORM, dan CRUD dasar.
+**Slide:** [`week9.pdf`](week9.pdf). Di slide contohnya "Program PresidentKu"; di NAKESA padanannya adalah **Layanan Praktik**.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| Tabel `programs` | Tabel `layanan` |
+| Model `Program` | Model `Layanan` |
+| Kolom `nama`, `deskripsi` | Kolom `nama`, `deskripsi`, ditambah `harga` dan `durasi_menit` |
+| Halaman Program Management | Halaman **Layanan & Harga** (`/layanan`) |
+
+### Menjelaskan prosesnya
+
+Di Week 5–7, halaman PHP NAKESA (Profil Praktik) dibuat dengan PHP manual. Data layanannya masih **hard-code** di `php/data.php` atau dibaca dari file JSON. MVC-nya juga kita susun sendiri (`php/Controller`, `php/Model`, `php/View`).
+
+Di Week 9, pengelolaan data itu dipindahkan ke **Laravel + database MySQL (XAMPP)**. Laravel sudah menyediakan struktur MVC, sehingga kita tinggal mengisi bagian-bagiannya:
+
+```
+USER buka /layanan
+  → ROUTE        routes/web.php            mencocokkan URL dengan method controller
+  → CONTROLLER   LayananController@index   menjalankan alur
+  → MODEL        Layanan                   mewakili tabel layanan
+  → ELOQUENT     Layanan::orderBy('id')->get()   membuat query SQL otomatis
+  → DATABASE     MySQL nakesa, tabel layanan     menyimpan data
+  → DATA         Collection berisi object Layanan
+  → VIEW         layanan/index.blade.php   mengubah data jadi HTML
+  → USER melihat tabel layanan di browser
+```
+
+Project Laravel ada di folder **`laravel/`** (terpisah dari `app/`, `api/`, `html/`, `php/` milik NAKESA lama). Jadi halaman Week 1–7 tidak berubah dan tetap jalan.
+
+| Perbandingan | PHP manual (Week 5–7) | Laravel (Week 9) |
+|---|---|---|
+| Struktur | MVC disusun sendiri | Struktur project Laravel (`app/`, `database/`, `resources/views/`, `routes/`) |
+| Data | Hard-code di array PHP / file JSON | Tabel di database MySQL |
+| Membuat tabel | — | Migration (kode PHP) |
+| Mengambil data | `file_get_contents` + `json_decode` | Eloquent: `Layanan::all()`, `find()`, `create()` |
+| Tampilan | `<?= e($x) ?>` di file PHP | Blade: `{{ $x }}`, `@foreach`, `@extends` |
+
+### Task 1 — Create Database Structure
+
+Membuat struktur tabel untuk menyimpan data layanan, **lewat kode migration** (bukan klik di phpMyAdmin).
+
+- File: [`laravel/database/migrations/2026_12_02_000000_create_layanan_table.php`](../laravel/database/migrations/2026_12_02_000000_create_layanan_table.php)
+- Isi tabel `layanan`: `id`, `nama`, `deskripsi`, `harga`, `durasi_menit`, `created_at`, `updated_at` (dua yang terakhir dari `timestamps()`).
+- Dijalankan dengan `php artisan migrate`. Laravel membaca method `up()` lalu membuat tabelnya di database `nakesa`. `php artisan migrate:rollback` menjalankan `down()` untuk menghapus tabel itu lagi.
+- Koneksi database diatur di `laravel/.env` (`DB_CONNECTION=mysql`, `DB_DATABASE=nakesa`, user `root` tanpa password, sesuai bawaan XAMPP).
+
+**Intinya:** migration adalah cara Laravel mendefinisikan dan mengelola struktur database lewat kode. Struktur tabel jadi tercatat di git, dan teman satu tim cukup menjalankan `php artisan migrate` untuk mendapat tabel yang sama persis.
+
+### Task 2 — Build Model
+
+Menghubungkan tabel `layanan` dengan Laravel memakai **Eloquent Model**.
+
+- File: [`laravel/app/Models/Layanan.php`](../laravel/app/Models/Layanan.php)
+- `class Layanan extends Model`: dengan mewarisi `Model`, class ini langsung bisa `all()`, `find()`, `create()`, `update()`, `delete()`.
+- `protected $table = 'layanan'`: tanpa baris ini, Laravel menebak nama tabel dalam bahasa Inggris (`layanans`).
+- `protected $fillable = ['nama', 'deskripsi', 'harga', 'durasi_menit']`: kolom yang boleh diisi lewat `create()`/`update()`. `id` dan timestamps tidak boleh diisi dari form.
+- Method `hargaRupiah()` menampilkan `75000` sebagai `Rp 75.000` (materi OOP Week 6: object punya method sendiri).
+- Uji Eloquent ada di route **`/uji-eloquent`** ([`laravel/routes/web.php`](../laravel/routes/web.php)). Route ini menampilkan hasil `Layanan::count()`, `Layanan::all()`, dan `Layanan::find(1)` sebagai JSON. `Layanan::create()` dipakai di seeder dan di form Tambah.
+
+| | `Layanan::all()` | `Layanan::find(1)` |
+|---|---|---|
+| Query yang dibuat Eloquent | `SELECT * FROM layanan` | `SELECT * FROM layanan WHERE id = 1 LIMIT 1` |
+| Hasil | **Banyak object** (Collection) | **Satu object** Layanan, atau `null` kalau id tidak ada |
+
+Data awal (4 layanan Praktik Bidan Sehati, sama dengan akun demo `siti@nakesa.test`) diisi oleh [`laravel/database/seeders/LayananSeeder.php`](../laravel/database/seeders/LayananSeeder.php) memakai `Layanan::create()`.
+
+### Task 3 — Build CRUD
+
+Menggabungkan Laravel, migration, database, model, dan Eloquent menjadi satu fitur: **halaman Layanan & Harga**.
+
+- Route: `Route::resource('layanan', LayananController::class)->except('show')` di `routes/web.php`. Satu baris ini membuat 6 route (cek dengan `php artisan route:list`).
+- Controller: [`laravel/app/Http/Controllers/LayananController.php`](../laravel/app/Http/Controllers/LayananController.php)
+- View (Blade): [`laravel/resources/views/layanan/index.blade.php`](../laravel/resources/views/layanan/index.blade.php) (daftar), [`layanan/form.blade.php`](../laravel/resources/views/layanan/form.blade.php) (form Tambah dan Edit dipakai bersama), [`layouts/app.blade.php`](../laravel/resources/views/layouts/app.blade.php) (kerangka halaman dengan warna dan font NAKESA)
+
+| CRUD | Di halaman | Route | Method controller | Eloquent |
+|---|---|---|---|---|
+| **Create** | Tombol "+ Tambah Layanan" → isi form → Simpan | `GET /layanan/create`, `POST /layanan` | `create()`, `store()` | `Layanan::create($data)` |
+| **Read** | Tabel daftar layanan | `GET /layanan` | `index()` | `Layanan::orderBy('id')->get()` |
+| **Update** | Tombol "Edit" → ubah → Update | `GET /layanan/{id}/edit`, `PUT /layanan/{id}` | `edit()`, `update()` | `$layanan->update($data)` |
+| **Delete** | Tombol "Hapus" → konfirmasi "Yakin ingin menghapus…?" | `DELETE /layanan/{id}` | `destroy()` | `$layanan->delete()` |
+
+Hal-hal yang diperhatikan:
+
+- **Tidak ada data hard-code di HTML.** Semua baris tabel berasal dari database lewat `@foreach ($layanan as $item)`.
+- Laravel mencari baris berdasarkan `{layanan}` di URL secara otomatis (*route model binding*). Kalau id tidak ada, hasilnya halaman 404.
+- Form memakai `@csrf` (wajib di Laravel untuk POST/PUT/DELETE). Form HTML tidak mendukung PUT/DELETE, jadi dipakai `@method('PUT')` dan `@method('DELETE')`.
+- Ada validasi dasar: nama, deskripsi, harga, dan durasi wajib diisi, harga dan durasi harus angka, dengan pesan error dalam bahasa Indonesia. Validasi lengkap dibahas di Week 10.
+- Setelah simpan, edit, atau hapus, halaman kembali ke daftar dengan pesan hijau ("Layanan … berhasil ditambahkan").
+
+**Bukti otomatis:** [`laravel/tests/Feature/LayananCrudTest.php`](../laravel/tests/Feature/LayananCrudTest.php) berisi 9 test Week 9: Eloquent `all`/`find`/`create`, Create, Read, Update, Delete, validasi isian salah, dan id yang tidak ada → 404. Jalankan dengan `php artisan test`. Test memakai SQLite di memori, jadi data MySQL tidak tersentuh.
+
+### Cara menjalankan
+
+```bash
+# 1. XAMPP: Start MySQL. Buat database "nakesa" (sekali saja), lewat phpMyAdmin atau:
+mysql -u root -e "CREATE DATABASE nakesa"
+
+# 2. Dari folder laravel/
+cd laravel
+composer install              # sekali saja, membuat folder vendor/
+cp .env.example .env          # sekali saja
+php artisan key:generate      # sekali saja
+php artisan migrate --seed    # membuat tabel layanan + mengisi 4 layanan contoh
+php artisan serve             # buka alamat yang muncul, biasanya http://127.0.0.1:8000
+```
+
+Untuk mengembalikan data ke awal sebelum demo: `php artisan migrate:fresh --seed`.
+
+### Cara mendemokan
+
+Buka dua tab: **halaman Laravel** (`/layanan`) dan **phpMyAdmin** (`http://localhost/phpmyadmin` → database `nakesa` → tabel `layanan`). Setiap selesai satu aksi CRUD, refresh tab phpMyAdmin untuk menunjukkan bahwa datanya benar-benar berubah di database.
+
+1. **Database:** tunjukkan tabel `layanan` di phpMyAdmin: kolom `id`, `nama`, `deskripsi`, `harga`, `durasi_menit`, `created_at`, `updated_at`, berisi 4 baris dari seeder. Bisa juga lewat terminal: `php artisan migrate:status` dan `php artisan db:table layanan`.
+2. **Create:** tekan "+ Tambah Layanan", isi misalnya *Nifas · Perawatan ibu setelah melahirkan · 75000 · 30*, lalu Simpan. Di phpMyAdmin muncul baris ke-5.
+3. **Read:** tunjukkan tabel di `/layanan`. Jelaskan bahwa datanya dari database, bukan ditulis di HTML: buka `index.blade.php` dan tunjukkan `@foreach`.
+4. **Update:** tekan "Edit" pada *Periksa Kehamilan*, ubah harga jadi 80000, lalu Update. Di phpMyAdmin harganya berubah dan `updated_at` ikut berganti.
+5. **Delete:** tekan "Hapus" pada *Nifas* → muncul "Yakin ingin menghapus…?" → OK. Barisnya hilang dari phpMyAdmin.
+6. **Validasi (bonus):** kosongkan nama, lalu Simpan. Browser langsung menolak karena isiannya diberi atribut `required`, jadi data tidak terkirim. Di server juga ada `$request->validate()` dengan pesan bahasa Indonesia ("Nama layanan wajib diisi."). Buktinya test `test_create_menolak_isian_kosong_atau_salah`. Menampilkan pesan validasi server di form adalah materi Week 10.
+7. **Kode:** tunjukkan tiga file inti:
+   - Migration `create_layanan_table.php`: `Schema::create('layanan', …)`
+   - Model `Layanan.php`: `extends Model`, `$table`, `$fillable`
+   - Eloquent: buka `/uji-eloquent` untuk melihat beda `all()` (array banyak object) dan `find(1)` (satu object). Bisa juga lewat `php artisan tinker`:
+     ```php
+     App\Models\Layanan::all();
+     App\Models\Layanan::find(1);
+     App\Models\Layanan::create(['nama' => 'Konsultasi', 'deskripsi' => 'Konsultasi kesehatan ibu dan anak.', 'harga' => 40000, 'durasi_menit' => 15]);
+     ```
+8. **Route:** `php artisan route:list` menunjukkan 6 route dari `Route::resource`.
+9. **Test:** `php artisan test` → semua hijau.
+
+### Review: What Did You Learn? (jawaban slide 15)
+
+1. **Apa fungsi Migration?** Membuat dan mengubah struktur tabel database lewat kode PHP. Strukturnya tercatat di git, bisa dijalankan ulang di laptop lain (`php artisan migrate`), dan bisa dibatalkan (`migrate:rollback`).
+2. **Apa fungsi Model?** Mewakili satu tabel sebagai class. Satu object `Layanan` = satu baris di tabel `layanan`. Model juga mengatur kolom yang boleh diisi (`$fillable`).
+3. **Apa fungsi Eloquent?** ORM Laravel yang menerjemahkan method PHP (`all()`, `find()`, `create()`, `update()`, `delete()`) menjadi query SQL, lalu mengembalikan hasilnya sebagai object. Kita tidak perlu menulis SQL sendiri.
+4. **Apa perbedaan `Layanan::all()` dan `Layanan::find(1)`?** `all()` mengambil semua baris dan hasilnya banyak object (Collection). `find(1)` mengambil satu baris dengan id 1 dan hasilnya satu object, atau `null` kalau tidak ada.
+5. **Apa yang dimaksud CRUD?** Create (tambah), Read (tampilkan), Update (ubah), Delete (hapus): empat operasi dasar untuk mengelola data. Di NAKESA: tambah, lihat, edit, dan hapus layanan.
+
+**Apa yang berubah ketika NAKESA mulai menggunakan database?** Data layanan tidak lagi hard-code di `php/data.php` atau file JSON. Data tersimpan di tabel MySQL, dibaca Laravel lewat Eloquent, lalu ditampilkan oleh Blade. Pemilik praktik bisa menambah, mengubah, dan menghapus layanan dari halaman web tanpa menyentuh kode.
+
+### Checklist Sprint 07
+
+- [x] Laravel project berjalan (`laravel/`, Laravel 13)
+- [x] Database terkoneksi (MySQL XAMPP, database `nakesa`)
+- [x] Migration dibuat, tabel `layanan` tersedia dengan struktur yang benar
+- [x] Model `Layanan` dibuat, `$fillable` dibuat, Eloquent digunakan
+- [x] CREATE, READ, UPDATE, DELETE
+- [x] Data berasal dari database dan tampil di NAKESA, tanpa hard-code
+- [x] Tidak merusak halaman sebelumnya (Laravel di folder sendiri, file Week 1–7 tidak diubah)
+- [ ] Commit & push
+
+### Catatan / batasan
+
+- Data layanan di Laravel **belum tersambung** ke aplikasi NAKESA utama (menu "Layanan & Harga" di `html/` masih memakai API PHP + file JSON), dan belum ada login. Halaman `/layanan` saat ini bisa diubah siapa saja yang membukanya. Login/autentikasi masuk materi Week 11 (JWT).
+- Satu tabel `layanan` untuk satu praktik. Kalau nanti multi-praktik, tabel ini perlu kolom `practice_id` dan relasi ke tabel praktik.

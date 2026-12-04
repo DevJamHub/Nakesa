@@ -18,8 +18,8 @@ Perbarui tabel ini setiap kali satu week selesai di-push.
 | 1–7 | Product Canvas, HTML/CSS, JavaScript/DOM/Tailwind, REST API & Fetch, PHP, PHP OOP, MVC | `week1.pdf` … `week7.pdf` | ✅ Selesai |
 | 8 | — | — | Tidak ada materi |
 | 9 | Laravel + CRUD + Database | [`week9.pdf`](week9.pdf) | ✅ Selesai |
-| 10 | Controller, Routing & Validation (Request, Validation, REST API) | [`week10.pdf`](week10.pdf) | ⏭️ **Berikutnya** |
-| 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ⏳ Setelah Week 10 di-push |
+| 10 | Controller, Routing & Validation (Request, Validation, REST API) | [`week10.pdf`](week10.pdf) | ✅ Selesai |
+| 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ⏭️ **Berikutnya** |
 | 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ⏳ Setelah Week 11 di-push |
 
 ## Aturan

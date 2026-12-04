@@ -14,6 +14,7 @@ Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task 
 | [7](#week-7--mvc-sprint-06) | MVC | Model / View / Controller untuk aplikasi dan profil praktik |
 | 8 | — | Tidak ada materi/tugas (di slide Week 9, urutan materinya Week 7 → Week 9) |
 | [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | CRUD Layanan & Harga dengan Laravel + MySQL |
+| [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 
@@ -22,7 +23,7 @@ php -S localhost:8000 router.php    # dari folder utama NAKESA
 ```
 
 Buka **http://localhost:8000/**. Akun demo: **siti@nakesa.test**, kata sandi **nakesa123** (akun lain ada di README). Untuk kembali ke data awal, hapus folder `data/`.
-Week 9 memakai project Laravel terpisah di folder `laravel/`; cara menjalankannya ada di [bagian Week 9](#cara-menjalankan).
+Week 9 ke atas memakai project Laravel terpisah di folder `laravel/`; cara menjalankannya ada di [bagian Week 9](#cara-menjalankan).
 
 ---
 
@@ -486,3 +487,230 @@ Buka dua tab: **halaman Laravel** (`/layanan`) dan **phpMyAdmin** (`http://local
 
 - Data layanan di Laravel **belum tersambung** ke aplikasi NAKESA utama (menu "Layanan & Harga" di `html/` masih memakai API PHP + file JSON), dan belum ada login. Halaman `/layanan` saat ini bisa diubah siapa saja yang membukanya. Login/autentikasi masuk materi Week 11 (JWT).
 - Satu tabel `layanan` untuk satu praktik. Kalau nanti multi-praktik, tabel ini perlu kolom `practice_id` dan relasi ke tabel praktik.
+
+---
+
+## Week 10 — Controller, Routing & Validation (Sprint 08)
+
+**Materi:** alur aplikasi dengan Controller, Routing, HTTP method, Controller + Eloquent, Request & Input, Validation (rules, pesan error, Validation + CRUD), RESTful API, API Response (JSON), dan HTTP status code (200, 201, 400, 404, 422, 500).
+**Slide:** [`week10.pdf`](week10.pdf). Di slide contohnya `ProgramController` dan `/api/programs`; di NAKESA padanannya adalah **`LayananController`** dan **`/api/layanan`**.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| `ProgramController` | `LayananController` (halaman web) dan `Api\LayananController` (REST API) |
+| `$request->validate([...])` di controller | Class **`LayananRequest`** (Form Request), dipakai web dan API |
+| `routes/api.php` → `Route::apiResource('programs', ...)` | `routes/api.php` → `Route::apiResource('layanan', ...)->names('api.layanan')` |
+| `GET/POST/PUT/DELETE /api/programs` | `GET/POST/PUT/PATCH/DELETE /api/layanan` |
+
+### Menjelaskan prosesnya
+
+Di Week 9, CRUD Layanan sudah jalan: Migration → Model → Eloquent → CRUD. Week 10 merapikan **alur request**-nya (*From CRUD to Application Flow*), sehingga setiap request melewati jalur yang jelas:
+
+```
+USER / CLIENT mengirim request (browser, Postman)
+  → ROUTE        routes/web.php atau routes/api.php       mencocokkan URL + HTTP method dengan method controller
+  → REQUEST      LayananRequest                           memeriksa input (store/update)
+       ├─ tidak valid → web: kembali ke form + pesan error   API: JSON 422   (database tidak tersentuh)
+       └─ valid ↓
+  → CONTROLLER   LayananController / Api\LayananController  mengatur alur
+  → MODEL        Layanan (Eloquent)                       create(), update(), delete(), get()
+  → DATABASE     MySQL nakesa, tabel layanan
+  → RESPONSE     web: VIEW Blade (HTML)                   API: JSON + status code
+```
+
+Tiga hal yang berubah dibanding Week 9:
+
+1. **Route tidak berisi logika.** Di Week 9 masih ada satu route berisi kode langsung (`/uji-eloquent`). Sekarang semua route hanya menunjuk ke method controller.
+2. **Validasi pindah ke class Request.** Di Week 9 validasinya `$request->validate()` di dalam controller, dan pesan max length-nya tidak terbaca (ditulis `'max.string'`). Sekarang aturan dan pesannya dikumpulkan di `LayananRequest`, dipakai bersama oleh halaman web dan API, dan semua pesannya berbahasa Indonesia.
+3. **Ada REST API.** Data Layanan yang sama bisa diakses aplikasi lain (Postman, web, mobile) dalam format JSON lewat `/api/layanan`.
+
+| Perbandingan | Week 9 | Week 10 |
+|---|---|---|
+| Logika di route | `/uji-eloquent` berisi kode langsung | Semua route → controller |
+| Validasi | `$request->validate()` di controller | `LayananRequest` (Form Request), dipakai web + API |
+| Pesan max length | Tidak terbaca (format `'max.string'`), muncul pesan bawaan bahasa Inggris | Terbaca (format array per tipe), bahasa Indonesia |
+| Validasi di browser | Atribut `required`/`maxlength` → browser menolak duluan, pesan server tidak pernah terlihat | Form `novalidate` → server yang memvalidasi, pesan tampil di bawah tiap kolom |
+| Response | HTML (Blade) | HTML untuk web + **JSON** untuk `/api/layanan` |
+
+### Task 1 — Move CRUD into Controller
+
+Memastikan seluruh proses CRUD ada di controller dan route hanya menunjuk ke controller.
+
+- Controller: [`laravel/app/Http/Controllers/LayananController.php`](../laravel/app/Http/Controllers/LayananController.php)
+- Route: [`laravel/routes/web.php`](../laravel/routes/web.php)
+
+| Method | Fungsi | Route | HTTP method |
+|---|---|---|---|
+| `index()` | READ: daftar layanan | `/layanan` | GET |
+| `create()` | FORM tambah | `/layanan/create` | GET |
+| `store()` | CREATE: simpan layanan baru | `/layanan` | POST |
+| `edit()` | FORM edit | `/layanan/{layanan}/edit` | GET |
+| `update()` | UPDATE: simpan perubahan | `/layanan/{layanan}` | PUT |
+| `destroy()` | DELETE: hapus layanan | `/layanan/{layanan}` | DELETE |
+| `ujiEloquent()` | Uji Eloquent Week 9 (`all()` vs `find(1)`) | `/uji-eloquent` | GET |
+
+- Kode `/uji-eloquent` yang di Week 9 ada langsung di `routes/web.php` dipindahkan ke `LayananController::ujiEloquent()`. Sekarang isi `routes/web.php` hanya `Route::redirect`, `Route::resource`, dan satu `Route::get` yang menunjuk ke controller.
+- Controller **menerima request**: `store()` dan `update()` menerima `LayananRequest $request`, lalu mengambil data yang sudah lolos validasi dengan `$request->validated()`.
+
+**Intinya:** URL tidak langsung menuju View. URL masuk ke Route, Route meneruskan ke Controller, dan Controller yang mengatur alurnya: memanggil Model, lalu memilih View atau JSON sebagai jawaban.
+
+### Task 2 — Add Request & Validation
+
+Validasi untuk Create dan Update, dengan pesan error berbahasa Indonesia yang tampil di form, dan data tidak valid tidak masuk database.
+
+- Request: [`laravel/app/Http/Requests/LayananRequest.php`](../laravel/app/Http/Requests/LayananRequest.php) (dibuat dengan pola `php artisan make:request`)
+- Form: [`laravel/resources/views/layanan/form.blade.php`](../laravel/resources/views/layanan/form.blade.php)
+
+| Kolom | Aturan | Contoh pesan error |
+|---|---|---|
+| `nama` | `required`, `string`, `max:100` | "Nama layanan wajib diisi." · "Nama layanan maksimal 100 karakter." |
+| `deskripsi` | `required`, `string`, `max:1000` | "Deskripsi wajib diisi." · "Deskripsi maksimal 1000 karakter." |
+| `harga` | `required`, `integer`, `min:0`, `max:100000000` | "Harga harus berupa angka bulat." |
+| `durasi_menit` | `required`, `integer`, `min:5`, `max:480` | "Durasi minimal 5." · "Durasi maksimal 480." |
+
+Cara kerjanya:
+
+1. Controller tidak lagi memanggil `$request->validate()`. Karena parameternya bertipe `LayananRequest`, Laravel menjalankan `rules()` **sebelum** method `store()`/`update()` dipanggil.
+2. **Valid:** `store()`/`update()` jalan, `$request->validated()` berisi hanya kolom yang sudah diperiksa, lalu disimpan lewat Eloquent.
+3. **Tidak valid:** controller tidak dijalankan sama sekali, jadi database tidak tersentuh. Laravel kembali ke form dengan `$errors` (pesan per kolom) dan `old()` (isian terakhir, supaya pengguna tidak mengetik ulang).
+4. Pesan custom ditulis di `messages()`, dan nama kolom di pesan (`:attribute`) diatur di `attributes()`. Untuk `min`/`max`, pesannya ditulis sebagai **array per tipe data**: `'max' => ['string' => '... maksimal :max karakter.', 'numeric' => '... maksimal :max.']`. Laravel memilih `string` untuk teks (jumlah karakter) dan `numeric` untuk angka (nilai). Kunci `'max.string'` seperti di Week 9 tidak dibaca Laravel.
+5. Form diberi atribut **`novalidate`** dan atribut `maxlength` dihapus. Tanpa ini, browser menolak isian kosong atau terlalu panjang duluan, sehingga pesan validasi dari server tidak pernah terlihat saat demo. Pesan error tampil di kotak merah di atas form dan di bawah tiap kolom yang salah (kolomnya diberi garis merah).
+6. Untuk API, `PATCH` boleh mengirim sebagian kolom saja (`required` diganti `sometimes`). Create (POST) dan Update lengkap (PUT) tetap wajib semua kolom.
+
+**Bukti otomatis:** [`laravel/tests/Feature/LayananValidationTest.php`](../laravel/tests/Feature/LayananValidationTest.php) berisi 7 test: semua route Layanan menunjuk ke `LayananController`, isian kosong ditolak, teks terlalu panjang ditolak dengan pesan "maksimal … karakter", angka di luar batas memakai pesan angka, pesan error dan isian lama tampil di form, data valid tersimpan, dan update yang tidak valid tidak mengubah database.
+
+### Task 3 — Build RESTful API
+
+Endpoint `/api/layanan` untuk mengelola data Layanan dalam format JSON.
+
+- Route: [`laravel/routes/api.php`](../laravel/routes/api.php), didaftarkan di [`laravel/bootstrap/app.php`](../laravel/bootstrap/app.php) (`api: __DIR__.'/../routes/api.php'`)
+- Controller: [`laravel/app/Http/Controllers/Api/LayananController.php`](../laravel/app/Http/Controllers/Api/LayananController.php)
+
+| HTTP method | Endpoint | Fungsi | Status berhasil | Status gagal |
+|---|---|---|---|---|
+| GET | `/api/layanan` | Semua layanan | 200 | — |
+| POST | `/api/layanan` | Tambah layanan | **201** | 422 |
+| GET | `/api/layanan/{id}` | Detail satu layanan | 200 | 404 |
+| PUT / PATCH | `/api/layanan/{id}` | Ubah layanan (PATCH boleh sebagian kolom) | 200 | 404, 422 |
+| DELETE | `/api/layanan/{id}` | Hapus layanan | 200 | 404 |
+
+Contoh response:
+
+```json
+// 201 — POST /api/layanan
+{ "message": "Layanan berhasil ditambahkan.", "data": { "id": 5, "nama": "Nifas", "deskripsi": "Perawatan ibu setelah melahirkan.", "harga": 75000, "durasi_menit": 30, "created_at": "…", "updated_at": "…" } }
+
+// 422 — POST /api/layanan dengan nama dan deskripsi kosong
+{ "message": "Data yang dikirim tidak valid.", "errors": { "nama": ["Nama layanan wajib diisi."], "deskripsi": ["Deskripsi wajib diisi."] } }
+
+// 404 — GET /api/layanan/999
+{ "message": "Layanan tidak ditemukan." }
+```
+
+Hal-hal yang diperhatikan:
+
+- **Laravel 13 tidak punya `routes/api.php` bawaan.** File itu dibuat sendiri lalu didaftarkan di `bootstrap/app.php`. Perintah `php artisan install:api` tidak dipakai karena memasang paket baru (Sanctum). Route di file ini otomatis diawali `/api` dan tidak memakai session/CSRF, jadi bisa diuji langsung dari Postman.
+- **Nama route tidak bentrok.** `Route::resource` di web sudah memakai nama `layanan.index`, `layanan.store`, dan seterusnya, jadi route API diberi `->names('api.layanan')` (`api.layanan.index`, `api.layanan.store`, …). Cek dengan `php artisan route:list`.
+- **Validasi yang sama.** API memakai `LayananRequest` yang sama dengan halaman web, jadi aturan dan pesannya pasti sama.
+- **Error API selalu JSON.** Di `bootstrap/app.php`, semua error untuk `/api/...` dibalas JSON walaupun client tidak mengirim header `Accept: application/json`: 422 (validasi, pesan bahasa Indonesia), 404 ("Layanan tidak ditemukan." atau "Endpoint API tidak ditemukan."), dan 405 (method HTTP salah). Halaman web tetap HTML.
+- **Pengujian dengan Postman:** koleksi siap impor ada di [`laravel/postman/NAKESA-Layanan-API.postman_collection.json`](../laravel/postman/NAKESA-Layanan-API.postman_collection.json). Isinya 8 request yang urutannya sama dengan slide 19 (GET semua, POST, GET detail, PUT, PATCH, DELETE, GET setelah dihapus → 404, POST kosong → 422), masing-masing dengan pengecekan status code otomatis.
+
+**Bukti otomatis:** [`laravel/tests/Feature/LayananApiTest.php`](../laravel/tests/Feature/LayananApiTest.php) berisi 10 test: setiap endpoint dan status code-nya (200, 201, 404, 422, 405), PATCH sebagian kolom, error tetap JSON tanpa header Accept, nama route API tidak bentrok dengan route web, dan halaman web tetap HTML.
+
+### Cara menjalankan
+
+Sama seperti [Week 9](#cara-menjalankan). Kalau project Laravel sudah pernah di-setup, cukup:
+
+```bash
+cd laravel
+php artisan migrate:fresh --seed   # opsional: kembalikan 4 layanan contoh
+php artisan serve                  # http://127.0.0.1:8000
+php artisan test                   # semua test Week 9 + Week 10
+```
+
+Tidak ada migration baru dan tidak ada paket Composer baru di Week 10.
+
+### Cara mendemokan
+
+Siapkan tiga jendela: **browser** (`http://127.0.0.1:8000/layanan`), **Postman** (impor `laravel/postman/NAKESA-Layanan-API.postman_collection.json`), dan **phpMyAdmin** (database `nakesa` → tabel `layanan`).
+
+1. **Controller & Routing (Task 1):**
+   - Buka `routes/web.php`: tunjukkan bahwa tidak ada logika di route, semuanya menunjuk ke `LayananController`.
+   - Buka `LayananController.php`: tunjukkan `index`, `create`, `store`, `edit`, `update`, `destroy`.
+   - Di terminal: `php artisan route:list --path=layanan` → terlihat 6 route web (`layanan.*`) dan 5 route API (`api.layanan.*`), masing-masing dengan HTTP method dan method controller-nya.
+2. **Validasi Create (Task 2):** tekan "+ Tambah Layanan", biarkan semua kosong, lalu Simpan.
+   - Browser tidak menolak (form `novalidate`), jadi request sampai ke server.
+   - Muncul kotak merah "Data belum bisa disimpan" dan pesan di bawah tiap kolom: "Nama layanan wajib diisi.", dan seterusnya.
+   - Di phpMyAdmin jumlah baris tidak bertambah.
+3. **Validasi max length:** isi nama dengan lebih dari 100 karakter, isi kolom lain dengan benar, lalu Simpan.
+   - Muncul "Nama layanan maksimal 100 karakter."
+   - Isian lain tidak hilang (`old()`).
+4. **Data valid tersimpan:** perbaiki nama jadi *Nifas*, lalu Simpan → kembali ke daftar dengan pesan hijau, dan barisnya muncul di phpMyAdmin.
+5. **Validasi Update:** Edit *Nifas*, kosongkan harga, lalu Update → pesan "Harga wajib diisi.", dan data di phpMyAdmin tidak berubah.
+6. **REST API di Postman (Task 3):** jalankan request 01–06 berurutan sambil menunjukkan status code di pojok kanan atas Postman:
+   - 01 GET → **200** (daftar JSON)
+   - 02 POST → **201**
+   - 03 GET detail → **200**
+   - 04 PUT → **200**, dan 04b PATCH → **200**
+   - 05 DELETE → **200**, lalu 05b GET id yang sama → **404**
+   - 06 POST kosong → **422**, dengan `errors` per kolom
+   Setelah 02 dan 05, refresh phpMyAdmin: data benar-benar bertambah dan terhapus. Bisa juga tekan **Run collection** untuk menjalankan semuanya sekaligus.
+7. **Bandingkan HTML vs JSON:** buka `http://127.0.0.1:8000/layanan` (HTML, tampilan tabel) dan `http://127.0.0.1:8000/api/layanan` (JSON) di browser. Datanya sama karena memakai Model yang sama.
+8. **Test:** `php artisan test` → semua hijau (Week 9 + Week 10).
+
+### Review (jawaban pertanyaan di slide 20)
+
+1. **Apa fungsi Controller?** Pengatur alur aplikasi. Controller menerima request dari route, memanggil Model/Eloquent untuk mengolah data, lalu menentukan response-nya (View HTML atau JSON). Di NAKESA: `LayananController` untuk halaman web dan `Api\LayananController` untuk API.
+2. **Apa fungsi Route?** Menghubungkan URL dan HTTP method dengan method controller yang dijalankan. Contoh: `GET /layanan` → `LayananController@index`, `POST /api/layanan` → `Api\LayananController@store`.
+3. **Apa yang diterima Controller?** Request dari pengguna: input form atau body JSON (`nama`, `deskripsi`, `harga`, `durasi_menit`) lewat objek `$request`, ditambah parameter dari URL seperti `{layanan}` yang otomatis diubah Laravel menjadi object `Layanan` (route model binding).
+4. **Mengapa validation dilakukan?** Supaya hanya data yang benar yang masuk database. Contohnya nama tidak kosong dan maksimal 100 karakter, serta harga berupa angka. Validasi juga memberi tahu pengguna apa yang salah, dan tetap berlaku walaupun request dikirim tanpa form (misalnya dari Postman).
+5. **Apa perbedaan HTML response dan JSON response?** HTML response adalah halaman jadi untuk dilihat manusia di browser (View Blade, misalnya tabel `/layanan`). JSON response adalah data mentah terstruktur untuk dibaca program lain (Postman, aplikasi web/mobile), misalnya `{"data": [...]}` dari `/api/layanan`.
+6. **Apa fungsi HTTP method?** Menentukan jenis operasi pada data: GET = membaca (READ), POST = menambah (CREATE), PUT/PATCH = mengubah (UPDATE), DELETE = menghapus (DELETE). URL yang sama bisa berbeda fungsinya tergantung method-nya, misalnya `GET /api/layanan` vs `POST /api/layanan`.
+7. **Apa arti status 200, 201, 404, dan 422?** 200 OK: request berhasil dan data dikembalikan. 201 Created: data baru berhasil dibuat. 404 Not Found: data atau endpoint yang diminta tidak ada (misalnya layanan id 999). 422 Unprocessable Content: data yang dikirim tidak memenuhi aturan validasi.
+8. **Bagaimana alur request sampai database?** User → Route → Request (validasi) → Controller → Model/Eloquent → Database, lalu baliknya Controller → Response (View atau JSON) → User.
+
+**Apa yang berubah ketika CRUD NAKESA mulai memiliki Controller, Routing, dan Validation?** Alurnya jadi teratur dan aman. Sebelumnya: User → Route → logika CRUD → Database → Response. Sekarang: User → Route → **Controller** → **Validation** → Model → Eloquent → Database → Response. Route hanya mengarahkan, Controller mengatur alur, Validation menjaga data yang tidak benar tidak masuk database, dan data yang sama bisa dipakai aplikasi lain lewat REST API dalam format JSON.
+
+### Checklist Sprint 08
+
+**Controller**
+- [x] Controller dibuat (`LayananController`, `Api\LayananController`)
+- [x] CRUD dipindahkan ke Controller (termasuk `/uji-eloquent`)
+- [x] Controller dapat menerima Request (`LayananRequest`)
+
+**Routing**
+- [x] GET
+- [x] POST
+- [x] PUT/PATCH
+- [x] DELETE
+
+**Validation**
+- [x] Required
+- [x] Max length
+- [x] Validation error (tampil di form, bahasa Indonesia)
+- [x] Data valid dapat disimpan
+
+**REST API**
+- [x] GET API
+- [x] POST API
+- [x] GET detail
+- [x] UPDATE API
+- [x] DELETE API
+- [x] JSON response
+
+**HTTP**
+- [x] Status code digunakan dengan tepat (200, 201, 404, 422)
+- [x] Endpoint diuji (feature test + koleksi Postman)
+- [x] API testing berhasil
+
+**Git**
+- [ ] Commit
+- [ ] Push
+- [ ] Repository ter-update
+
+### Catatan / batasan
+
+- **Belum ada login.** Semua endpoint `/api/layanan` dan halaman `/layanan` masih bisa dipakai siapa saja. Di Week 11 (JWT), endpoint API yang mengubah data akan dilindungi token (`Authorization: Bearer <token>`).
+- Validasi di browser sengaja dimatikan (`novalidate`) supaya validasi server bisa didemokan. Kolom angka masih memakai `type="number"` dan atribut `required`, jadi keyboard di HP tetap menampilkan angka.
+- Response API mengembalikan kolom tabel apa adanya (`id`, `nama`, `deskripsi`, `harga`, `durasi_menit`, `created_at`, `updated_at`). Belum memakai API Resource class untuk mengatur bentuk JSON-nya.
+- Data Laravel masih **belum tersambung** ke aplikasi NAKESA utama (menu "Layanan & Harga" di `html/` masih memakai API PHP + file JSON).

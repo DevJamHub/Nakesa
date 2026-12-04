@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "NAKESA · Layanan API (Week 10)",
+    "description": "Week 10 · Task 03 — pengujian RESTful API /api/layanan, urutannya sama dengan slide 19 (Demo & API Testing).\n\nCara pakai: jalankan `php artisan serve` di folder laravel/, lalu di Postman: Import → pilih file ini → Run collection (atau Send satu per satu). Variabel base_url default http://127.0.0.1:8000. Request 02 menyimpan id layanan baru ke variabel layanan_id, dipakai request 03–05.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "layanan_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 GET /api/layanan — semua layanan (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('data berupa array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+      ] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan"
+      }
+    },
+    {
+      "name": "02 POST /api/layanan — tambah layanan (201)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 201', () => pm.response.to.have.status(201));",
+        "pm.collectionVariables.set('layanan_id', pm.response.json().data.id);"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Nifas\",\n  \"deskripsi\": \"Perawatan ibu setelah melahirkan.\",\n  \"harga\": 75000,\n  \"durasi_menit\": 30\n}" },
+        "url": "{{base_url}}/api/layanan"
+      }
+    },
+    {
+      "name": "03 GET /api/layanan/{id} — detail layanan (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan/{{layanan_id}}"
+      }
+    },
+    {
+      "name": "04 PUT /api/layanan/{id} — ubah layanan (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Harga berubah', () => pm.expect(pm.response.json().data.harga).to.eql(80000));"
+      ] } }],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Nifas\",\n  \"deskripsi\": \"Perawatan ibu setelah melahirkan, termasuk kunjungan rumah.\",\n  \"harga\": 80000,\n  \"durasi_menit\": 45\n}" },
+        "url": "{{base_url}}/api/layanan/{{layanan_id}}"
+      }
+    },
+    {
+      "name": "04b PATCH /api/layanan/{id} — ubah harga saja (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"harga\": 85000\n}" },
+        "url": "{{base_url}}/api/layanan/{{layanan_id}}"
+      }
+    },
+    {
+      "name": "05 DELETE /api/layanan/{id} — hapus layanan (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan/{{layanan_id}}"
+      }
+    },
+    {
+      "name": "05b GET /api/layanan/{id} setelah dihapus (404)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 404', () => pm.response.to.have.status(404));"
+      ] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan/{{layanan_id}}"
+      }
+    },
+    {
+      "name": "06 POST /api/layanan data kosong — validasi (422)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "pm.test('Ada pesan error per kolom', () => pm.expect(pm.response.json().errors).to.have.property('nama'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nama\": \"\",\n  \"deskripsi\": \"\"\n}" },
+        "url": "{{base_url}}/api/layanan"
+      }
+    }
+  ]
+}

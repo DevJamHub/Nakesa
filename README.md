@@ -100,7 +100,7 @@ app/data/contoh/      Data awal 6 akun demo
 php/                  Halaman PHP server-side: praktik.php (Profil Praktik, MVC) dan fitur.php (Fitur & Profesi)
 docs/                 Rancangan sistem obat & resep (docs/sistem-obat.md)
 tests/                Unit test (node --test) untuk modul di js/
-laravel/              Project Laravel (Week 9 ke atas): CRUD Layanan dengan database MySQL (XAMPP)
+laravel/              Project Laravel (Week 9 ke atas): CRUD Layanan + validasi + REST API /api/layanan (MySQL XAMPP)
 Weekly Task/          Slide tiap pertemuan, analisis tugas (Weekly Task.md), dan aturan kerja mingguan
 .github/              Template issue/PR, workflow CI, dan skrip pengecekan
 ```
@@ -143,6 +143,6 @@ Tugas mingguan dikerjakan **satu week per putaran**: selesaikan satu week, **waj
 
 ## Dokumentasi tugas
 
-- [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md): analisis tiap task dan cara mendemokannya (Week 1–9).
+- [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md): analisis tiap task dan cara mendemokannya (Week 1–10).
 - [`Weekly Task/README.md`](Weekly%20Task/README.md): aturan kerja mingguan (satu week → commit manual → push) dan status tiap week.
 - [`AGENTS.md`](AGENTS.md): aturan yang sama untuk AI agent (Claude Code, Codex, Copilot, Cursor), termasuk larangan commit/push otomatis.

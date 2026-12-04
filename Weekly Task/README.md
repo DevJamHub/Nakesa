@@ -19,8 +19,8 @@ Perbarui tabel ini setiap kali satu week selesai di-push.
 | 8 | — | — | Tidak ada materi |
 | 9 | Laravel + CRUD + Database | [`week9.pdf`](week9.pdf) | ✅ Selesai |
 | 10 | Controller, Routing & Validation (Request, Validation, REST API) | [`week10.pdf`](week10.pdf) | ✅ Selesai |
-| 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ⏭️ **Berikutnya** |
-| 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ⏳ Setelah Week 11 di-push |
+| 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ✅ Selesai |
+| 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ⏭️ **Berikutnya** |
 
 ## Aturan
 
@@ -111,7 +111,7 @@ Kode Laravel ada di folder [`laravel/`](../laravel/). Langkah lengkapnya ada di 
 
 1. XAMPP: Start MySQL, lalu buat database `nakesa`.
 2. `cd laravel`
-3. Hanya sekali di laptop baru: `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan migrate --seed`
+3. Hanya sekali di laptop baru: `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan jwt:secret` (Week 11), `php artisan migrate --seed`
 4. `php artisan serve` → buka http://127.0.0.1:8000
 
 ## Titik awal tiap week
@@ -119,5 +119,5 @@ Kode Laravel ada di folder [`laravel/`](../laravel/). Langkah lengkapnya ada di 
 | Week | Mulai dari |
 |---|---|
 | 10 | CRUD Layanan dari Week 9: [`LayananController.php`](../laravel/app/Http/Controllers/LayananController.php) (validasinya masih `$request->validate()` di controller), [`routes/web.php`](../laravel/routes/web.php), dan form [`layanan/form.blade.php`](../laravel/resources/views/layanan/form.blade.php). Task 3 (REST API) belum ada `routes/api.php`. |
-| 11 | REST API hasil Week 10. Endpoint API yang mengubah data dilindungi login JWT (`POST /api/login` → token → header `Authorization: Bearer <token>`). |
+| 11 | REST API hasil Week 10. Semua endpoint `/api/layanan` dilindungi login JWT (`POST /api/login` → token → header `Authorization: Bearer <token>`). |
 | 12 | Upload file untuk data NAKESA, misalnya foto/ikon layanan. File disimpan di `storage`, path-nya dicatat di database. |

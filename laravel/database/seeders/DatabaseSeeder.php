@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(LayananSeeder::class);
+        $this->call([
+            UserSeeder::class,   // Week 11: akun login JWT
+            LayananSeeder::class,
+        ]);
     }
 }

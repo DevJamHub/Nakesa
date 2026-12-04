@@ -3,14 +3,25 @@
 namespace Tests\Feature;
 
 use App\Models\Layanan;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 // Bukti Week 10 · Task 03: REST API /api/layanan.
 // Setiap test sama dengan satu langkah "Demo & API Testing" di slide 19 (Postman).
+// Sejak Week 11 semua endpoint /api/layanan dilindungi JWT, jadi setiap request di sini membawa token
+// (Authorization: Bearer <token>). Kasus tanpa token / token salah diuji di JwtAuthTest.
 class LayananApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Login sebagai user baru, lalu token-nya dipasang di header semua request pada test ini.
+        $this->withToken(auth('api')->login(User::factory()->create()));
+    }
 
     private function contoh(array $ubah = []): array
     {

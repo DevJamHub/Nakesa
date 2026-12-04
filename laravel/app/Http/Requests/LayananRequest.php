@@ -14,7 +14,10 @@ use Illuminate\Foundation\Http\FormRequest;
 //                 halaman web kembali ke form dengan pesan error, API membalas JSON 422.
 class LayananRequest extends FormRequest
 {
-    /** Belum ada login (materi Week 11), jadi semua orang boleh mengirim request ini. */
+    /**
+     * Hak akses tidak dicek di sini. Di API, request tanpa JWT yang sah sudah ditolak JwtMiddleware (Week 11)
+     * sebelum sampai ke sini; halaman web /layanan belum memakai login.
+     */
     public function authorize(): bool
     {
         return true;

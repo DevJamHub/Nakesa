@@ -1,14 +1,49 @@
 {
   "info": {
-    "name": "NAKESA · Layanan API (Week 10)",
-    "description": "Week 10 · Task 03 — pengujian RESTful API /api/layanan, urutannya sama dengan slide 19 (Demo & API Testing).\n\nCara pakai: jalankan `php artisan serve` di folder laravel/, lalu di Postman: Import → pilih file ini → Run collection (atau Send satu per satu). Variabel base_url default http://127.0.0.1:8000. Request 02 menyimpan id layanan baru ke variabel layanan_id, dipakai request 03–05.",
+    "name": "NAKESA · Layanan API + JWT (Week 10–11)",
+    "description": "Week 10 · Task 03 — pengujian RESTful API /api/layanan (slide 19 Week 10).\nWeek 11 · Task 03 — Test JWT Authentication: login → token → request dengan token → tanpa token → token palsu.\n\nCara pakai: jalankan `php artisan serve` di folder laravel/ (akun login dari `php artisan db:seed --class=UserSeeder`), lalu di Postman: Import → pilih file ini → Run collection (atau Send satu per satu, mulai dari 00). Request 00 Login menyimpan access_token ke variabel token; semua request lain memakai Authorization: Bearer {{token}} dari pengaturan Auth koleksi ini. Request 02 menyimpan id layanan baru ke variabel layanan_id, dipakai request 03–05.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
   },
   "variable": [
     { "key": "base_url", "value": "http://127.0.0.1:8000" },
-    { "key": "layanan_id", "value": "1" }
+    { "key": "layanan_id", "value": "1" },
+    { "key": "token", "value": "" }
   ],
   "item": [
+    {
+      "name": "00 POST /api/login — login, dapat JWT (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('token_type bearer', () => pm.expect(pm.response.json().token_type).to.eql('bearer'));",
+        "// Task 03 langkah 02 COPY TOKEN: token disimpan otomatis, dipakai request berikutnya.",
+        "pm.collectionVariables.set('token', pm.response.json().access_token);"
+      ] } }],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"siti@nakesa.test\",\n  \"password\": \"nakesa123\"\n}" },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "00b POST /api/login — password salah (401)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 401', () => pm.response.to.have.status(401));",
+        "pm.test('Tidak ada token', () => pm.expect(pm.response.json()).to.not.have.property('access_token'));"
+      ] } }],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"siti@nakesa.test\",\n  \"password\": \"salah123\"\n}" },
+        "url": "{{base_url}}/api/login"
+      }
+    },
     {
       "name": "01 GET /api/layanan — semua layanan (200)",
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -102,6 +137,32 @@
         "method": "POST",
         "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"nama\": \"\",\n  \"deskripsi\": \"\"\n}" },
+        "url": "{{base_url}}/api/layanan"
+      }
+    },
+    {
+      "name": "07 GET /api/layanan tanpa token (401)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 401', () => pm.response.to.have.status(401));",
+        "pm.test('Unauthenticated.', () => pm.expect(pm.response.json().message).to.eql('Unauthenticated.'));"
+      ] } }],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan"
+      }
+    },
+    {
+      "name": "08 GET /api/layanan dengan token palsu (401)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 401', () => pm.response.to.have.status(401));",
+        "pm.test('Token is invalid.', () => pm.expect(pm.response.json().message).to.eql('Token is invalid.'));"
+      ] } }],
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "invalidtoken", "type": "string" }] },
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
         "url": "{{base_url}}/api/layanan"
       }
     }

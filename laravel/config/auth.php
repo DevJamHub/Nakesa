@@ -42,6 +42,13 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Week 11 — guard untuk REST API: user dikenali dari JWT di header Authorization (bukan session).
+        // Driver 'jwt' disediakan paket php-open-source-saver/jwt-auth. Guard bawaan tetap 'web'.
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
     ],
 
     /*

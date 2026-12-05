@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Layanan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
@@ -102,7 +104,9 @@ class LayananValidationTest extends TestCase
 
     public function test_data_valid_tersimpan_ke_database(): void
     {
-        $this->post('/layanan', $this->contoh(['nama' => str_repeat('a', 100)]))
+        Storage::fake('public'); // Week 12: tambah layanan di web wajib menyertakan gambar
+
+        $this->post('/layanan', $this->contoh(['nama' => str_repeat('a', 100), 'gambar' => UploadedFile::fake()->create('a.png', 100, 'image/png')]))
             ->assertRedirect('/layanan')
             ->assertSessionHasNoErrors();
 

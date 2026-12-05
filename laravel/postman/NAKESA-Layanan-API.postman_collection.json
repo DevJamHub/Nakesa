@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "NAKESA · Layanan API + JWT (Week 10–11)",
-    "description": "Week 10 · Task 03 — pengujian RESTful API /api/layanan (slide 19 Week 10).\nWeek 11 · Task 03 — Test JWT Authentication: login → token → request dengan token → tanpa token → token palsu.\n\nCara pakai: jalankan `php artisan serve` di folder laravel/ (akun login dari `php artisan db:seed --class=UserSeeder`), lalu di Postman: Import → pilih file ini → Run collection (atau Send satu per satu, mulai dari 00). Request 00 Login menyimpan access_token ke variabel token; semua request lain memakai Authorization: Bearer {{token}} dari pengaturan Auth koleksi ini. Request 02 menyimpan id layanan baru ke variabel layanan_id, dipakai request 03–05.",
+    "name": "NAKESA · Layanan API + JWT + Upload (Week 10–12)",
+    "description": "Week 10 · Task 03 — pengujian RESTful API /api/layanan (slide 19 Week 10).\nWeek 11 · Task 03 — Test JWT Authentication: login → token → request dengan token → tanpa token → token palsu.\nWeek 12 — request 09 mengunggah gambar layanan lewat form-data (field file `gambar`); pilih file gambar di tab Body sebelum Send.\n\nCara pakai: jalankan `php artisan serve` di folder laravel/ (akun login dari `php artisan db:seed --class=UserSeeder`), lalu di Postman: Import → pilih file ini → Run collection (atau Send satu per satu, mulai dari 00). Request 00 Login menyimpan access_token ke variabel token; semua request lain memakai Authorization: Bearer {{token}} dari pengaturan Auth koleksi ini. Request 02 menyimpan id layanan baru ke variabel layanan_id, dipakai request 03–05.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -163,6 +163,25 @@
         "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "invalidtoken", "type": "string" }] },
         "method": "GET",
         "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/layanan"
+      }
+    },
+    {
+      "name": "09 POST /api/layanan dengan gambar — form-data (201)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 201', () => pm.response.to.have.status(201));",
+        "pm.test('Ada gambar_url kalau file dipilih', () => { const d = pm.response.json().data; if (d.gambar) pm.expect(d.gambar_url).to.include('/storage/layanan/'); });"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "formdata", "formdata": [
+          { "key": "nama", "value": "Senam Hamil", "type": "text" },
+          { "key": "deskripsi", "value": "Kelas senam untuk ibu hamil trimester 2–3.", "type": "text" },
+          { "key": "harga", "value": "60000", "type": "text" },
+          { "key": "durasi_menit", "value": "60", "type": "text" },
+          { "key": "gambar", "type": "file", "src": [], "description": "Pilih file JPG/PNG/WEBP maks. 2 MB" }
+        ] },
         "url": "{{base_url}}/api/layanan"
       }
     }

@@ -20,7 +20,7 @@ Perbarui tabel ini setiap kali satu week selesai di-push.
 | 9 | Laravel + CRUD + Database | [`week9.pdf`](week9.pdf) | ✅ Selesai |
 | 10 | Controller, Routing & Validation (Request, Validation, REST API) | [`week10.pdf`](week10.pdf) | ✅ Selesai |
 | 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ✅ Selesai |
-| 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ⏭️ **Berikutnya** |
+| 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ✅ Selesai |
 
 ## Aturan
 
@@ -111,7 +111,7 @@ Kode Laravel ada di folder [`laravel/`](../laravel/). Langkah lengkapnya ada di 
 
 1. XAMPP: Start MySQL, lalu buat database `nakesa`.
 2. `cd laravel`
-3. Hanya sekali di laptop baru: `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan jwt:secret` (Week 11), `php artisan migrate --seed`
+3. Hanya sekali di laptop baru: `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan jwt:secret` (Week 11), `php artisan migrate --seed`, `php artisan storage:link` (Week 12)
 4. `php artisan serve` → buka http://127.0.0.1:8000
 
 ## Titik awal tiap week

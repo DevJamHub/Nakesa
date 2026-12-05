@@ -5,7 +5,12 @@
      - Form diberi atribut `novalidate`, jadi browser tidak menolak isian duluan. Semua isian dikirim ke server,
        lalu server yang memeriksa dan mengirim pesan error berbahasa Indonesia.
      - Kalau tidak valid, Laravel kembali ke halaman ini dengan $errors (pesan per kolom) dan old() (isian terakhir),
-       dan data tidak masuk database. --}}
+       dan data tidak masuk database.
+
+     Week 12 · Task 02 — form ini juga mengirim FILE gambar:
+     - enctype="multipart/form-data" wajib ada. Tanpa atribut ini browser hanya mengirim nama file (teks),
+       bukan isi filenya, sehingga $request->file('gambar') di controller kosong.
+     - <input type="file" name="gambar">: nama input = nama yang dibaca controller ($request->file('gambar')). --}}
 @extends('layouts.app')
 
 @php($isEdit = $layanan->exists)
@@ -34,6 +39,7 @@
   @php($salah = 'border-red focus:border-red focus:ring-red/30')
 
   <form method="POST" action="{{ $isEdit ? route('layanan.update', $layanan) : route('layanan.store') }}" novalidate
+        enctype="multipart/form-data"
         class="grid gap-4 rounded-xl border border-line bg-surface p-5 shadow-sm">
     @csrf
     @if ($isEdit)
@@ -82,6 +88,33 @@
           <span id="error-durasi_menit" class="text-sm text-red">{{ $message }}</span>
         @enderror
       </label>
+    </div>
+
+    {{-- Week 12 · Task 02 — input file gambar (Task 03: divalidasi LayananRequest, maks. 2048 KB). --}}
+    <div class="grid gap-1.5">
+      <label for="gambar" class="font-semibold text-ink">
+        Gambar layanan
+        <small class="font-normal text-muted">({{ $isEdit ? 'opsional, pilih file baru hanya kalau ingin mengganti' : 'wajib' }} · JPG, PNG, atau WEBP · maks. 2 MB)</small>
+      </label>
+
+      @if ($isEdit && $layanan->gambar_url)
+        <div class="flex items-center gap-3">
+          <img src="{{ $layanan->gambar_url }}" alt="Gambar saat ini: {{ $layanan->nama }}"
+               class="h-20 w-20 rounded-lg border border-line object-cover">
+          <span class="text-sm text-muted">Gambar saat ini<br><code class="text-xs">{{ $layanan->gambar }}</code></span>
+        </div>
+      @endif
+
+      <input type="file" id="gambar" name="gambar" accept="image/jpeg,image/png,image/webp"
+             @error('gambar') aria-invalid="true" aria-describedby="error-gambar" @enderror
+             class="{{ $field }} py-2 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-raised file:px-3 file:py-1.5 file:font-semibold {{ $errors->has('gambar') ? $salah : $normal }}">
+      @error('gambar')
+        <span id="error-gambar" class="text-sm text-red">{{ $message }}</span>
+      @enderror
+      @if ($errors->any())
+        {{-- Browser tidak boleh mengisi ulang input file secara otomatis, jadi file perlu dipilih lagi. --}}
+        <span class="text-sm text-muted">Setelah ada error, pilih file gambarnya lagi sebelum menyimpan.</span>
+      @endif
     </div>
 
     <div class="flex flex-wrap gap-2">

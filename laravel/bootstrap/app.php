@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\JwtMiddleware;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,7 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Week 11 · Task 02 — nama pendek 'jwt' untuk JWT middleware, dipakai di routes/api.php: Route::middleware('jwt').
+        $middleware->alias([
+            'jwt' => JwtMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Semua error di /api/... dibalas JSON, bukan halaman HTML, walaupun client tidak mengirim header Accept: application/json.

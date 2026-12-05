@@ -15,6 +15,7 @@ Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task 
 | 8 | — | Tidak ada materi/tugas (di slide Week 9, urutan materinya Week 7 → Week 9) |
 | [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | CRUD Layanan & Harga dengan Laravel + MySQL |
 | [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
+| [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 
@@ -714,3 +715,230 @@ Siapkan tiga jendela: **browser** (`http://127.0.0.1:8000/layanan`), **Postman**
 - Validasi di browser sengaja dimatikan (`novalidate`) supaya validasi server bisa didemokan. Kolom angka masih memakai `type="number"` dan atribut `required`, jadi keyboard di HP tetap menampilkan angka.
 - Response API mengembalikan kolom tabel apa adanya (`id`, `nama`, `deskripsi`, `harga`, `durasi_menit`, `created_at`, `updated_at`). Belum memakai API Resource class untuk mengatur bentuk JSON-nya.
 - Data Laravel masih **belum tersambung** ke aplikasi NAKESA utama (menu "Layanan & Harga" di `html/` masih memakai API PHP + file JSON).
+
+---
+
+## Week 11 — JWT Authentication (Sprint 09)
+
+**Materi:** Authentication, Session vs Token, JWT (struktur dan alurnya), Login API, JWT Response, Protected Route, mengirim JWT ke API (`Authorization: Bearer <token>`), Laravel JWT Architecture (Client → JWT → Route → Auth Middleware → Controller → Model → Database → JSON).
+**Slide:** [`week11.pdf`](week11.pdf). Di slide contohnya *Build Secure PresidentKu API* dengan `/api/programs`; di NAKESA padanannya adalah **`/api/layanan`** hasil Week 10.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| `POST /api/login` | `POST /api/login` → `Api\AuthController@login` |
+| User di contoh (`user@example.com` / `password`) | Akun demo `siti@nakesa.test` / `nakesa123` (`UserSeeder`) |
+| JWT Middleware | `App\Http\Middleware\JwtMiddleware`, alias `jwt` |
+| Protect Program API (`/api/programs`) | Protect Layanan API (`/api/layanan`: GET, POST, GET detail, PUT/PATCH, DELETE) |
+| Postman / Insomnia | Koleksi Postman `laravel/postman/NAKESA-Layanan-API.postman_collection.json` (request 00–08) |
+
+### Menjelaskan prosesnya
+
+Di Week 10, REST API `/api/layanan` bisa dipakai **siapa saja**: siapa pun yang tahu alamatnya bisa menambah, mengubah, dan menghapus layanan. Week 11 menambahkan **authentication**, yaitu memastikan "siapa yang mengirim request ini". Caranya dengan **JWT (JSON Web Token)**:
+
+```
+1. LOGIN        CLIENT → POST /api/login {email, password}
+                → LoginRequest (validasi) → AuthController@login → cari user + cocokkan hash password
+                → JWT dibuat & ditandatangani dengan JWT_SECRET → JSON {access_token, token_type: "bearer", user}
+
+2. PAKAI TOKEN  CLIENT → GET/POST/PUT/DELETE /api/layanan + header "Authorization: Bearer <access_token>"
+                → ROUTE → JWT MIDDLEWARE ─┬─ tanpa token      → 401 {"message": "Unauthenticated."}
+                                          ├─ token invalid    → 401 {"message": "Token is invalid."}
+                                          ├─ token kedaluwarsa → 401 {"message": "Token has expired."}
+                                          └─ token valid ↓
+                → CONTROLLER → MODEL Layanan → DATABASE → JSON 200/201
+```
+
+**Session vs token.** Halaman web Laravel memakai *session*: setelah login, server menyimpan data login dan browser hanya membawa cookie berisi id session. API memakai *token*: server tidak menyimpan apa pun, semua yang dibutuhkan ada di dalam token, dan client mengirim token itu sendiri di setiap request. Karena itu token cocok untuk REST API yang dipakai Postman, aplikasi mobile, atau web lain yang tidak berbagi cookie dengan server.
+
+**Isi JWT.** Token terdiri dari tiga bagian base64url yang dipisah titik: `header.payload.signature` (selalu diawali `eyJ`, yaitu base64 dari `{"`).
+
+| Bagian | Isi di NAKESA | Fungsi |
+|---|---|---|
+| Header | `{"typ": "JWT", "alg": "HS256"}` | Jenis token dan algoritma tanda tangan |
+| Payload | `sub` (id user), `iat` (dibuat), `exp` (kedaluwarsa, 60 menit), `nbf`, `jti`, `iss` | Data yang dibawa token; bisa dibaca siapa saja, jadi **tidak berisi password** |
+| Signature | HMAC-SHA256 dari header + payload dengan `JWT_SECRET` | Bukti token dibuat server NAKESA dan isinya tidak diubah |
+
+Kalau satu huruf payload diubah (misalnya `sub` diganti id user lain), signature-nya tidak cocok lagi dan token ditolak. Itu sebabnya `JWT_SECRET` hanya ada di `.env` dan tidak di-commit.
+
+**Paket yang dipakai.** Laravel 13 tidak punya JWT bawaan (paket resmi Laravel untuk API, Sanctum, memakai token acak yang disimpan di database, bukan JWT). NAKESA memakai [`php-open-source-saver/jwt-auth`](https://packagist.org/packages/php-open-source-saver/jwt-auth) v2.10, lanjutan dari `tymon/jwt-auth` yang mendukung Laravel 12–13 dan PHP 8.3+. Paket ini menyediakan driver guard `jwt`, pembuatan/pemeriksaan token, dan perintah `php artisan jwt:secret`.
+
+| Perbandingan | Week 10 | Week 11 |
+|---|---|---|
+| Siapa yang boleh memakai `/api/layanan` | Siapa saja | Hanya pembawa JWT yang sah |
+| Cara mendapat akses | — | `POST /api/login` → `access_token` |
+| Request ke `/api/layanan` | Tanpa header khusus | Wajib `Authorization: Bearer <token>` |
+| Tanpa token / token salah | Diproses | **401**, controller tidak dijalankan |
+| Guard Laravel | `web` (session) saja | `web` + `api` (driver `jwt`) |
+
+### Task 1 — Implement JWT Login
+
+`POST /api/login` menerima email dan password, lalu mengembalikan JWT.
+
+- Controller: [`laravel/app/Http/Controllers/Api/AuthController.php`](../laravel/app/Http/Controllers/Api/AuthController.php)
+- Validasi: [`laravel/app/Http/Requests/LoginRequest.php`](../laravel/app/Http/Requests/LoginRequest.php)
+- Route: [`laravel/routes/api.php` baris 16](../laravel/routes/api.php#L16) (`Route::post('login', ...)`, **tanpa** middleware, karena di sinilah token didapat)
+- Guard `api` (driver `jwt`): [`laravel/config/auth.php` baris 48](../laravel/config/auth.php#L48)
+- Model: [`laravel/app/Models/User.php` baris 17](../laravel/app/Models/User.php#L17) (`implements JWTSubject`; `getJWTIdentifier()` mengisi klaim `sub` dengan id user)
+- Akun: [`laravel/database/seeders/UserSeeder.php`](../laravel/database/seeders/UserSeeder.php) (`siti@nakesa.test` / `nakesa123`, password disimpan sebagai hash bcrypt oleh cast `hashed`)
+
+Cara kerja `login()`:
+
+1. `LoginRequest` memeriksa body: `email` wajib dan berformat email, `password` wajib. Tidak valid → **422** dengan pesan bahasa Indonesia (penanganan 422 yang sama dengan Week 10).
+2. [`$guard->attempt(...)`](../laravel/app/Http/Controllers/Api/AuthController.php#L27) mencari user berdasarkan email, lalu mencocokkan password dengan hash di database (VERIFY USER).
+3. **Gagal** (email tidak terdaftar *atau* password salah) → [**401** `{"message": "Email atau password salah."}`](../laravel/app/Http/Controllers/Api/AuthController.php#L31). Kedua kasus sengaja memakai pesan yang sama supaya orang lain tidak bisa mengecek email mana yang terdaftar (anjuran OWASP Authentication Cheat Sheet).
+4. **Berhasil** → JWT dibuat dan ditandatangani, lalu dikembalikan dalam JSON (JWT RESPONSE):
+
+```json
+// 200 — POST /api/login {"email": "siti@nakesa.test", "password": "nakesa123"}
+{
+  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOi…",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": { "id": 1, "name": "Siti Aminah", "email": "siti@nakesa.test" }
+}
+
+// 401 — password salah, atau email tidak terdaftar
+{ "message": "Email atau password salah." }
+
+// 422 — body kosong
+{ "message": "Data yang dikirim tidak valid.", "errors": { "email": ["Email wajib diisi."], "password": ["Password wajib diisi."] } }
+```
+
+`expires_in` dalam detik (`JWT_TTL=60` menit di `.env`). Data `user` hanya berisi `id`, `name`, `email`; password dan hash-nya tidak pernah dikirim.
+
+### Task 2 — Protect Layanan API (di slide: Protect Program API)
+
+Semua endpoint Week 10 sekarang hanya bisa dipakai dengan token yang sah.
+
+- Middleware: [`laravel/app/Http/Middleware/JwtMiddleware.php`](../laravel/app/Http/Middleware/JwtMiddleware.php)
+- Nama alias `jwt`: [`laravel/bootstrap/app.php` baris 25](../laravel/bootstrap/app.php#L25)
+- Dipasang di route: [`laravel/routes/api.php` baris 30](../laravel/routes/api.php#L30) (`Route::middleware('jwt')->group(...)` membungkus `apiResource('layanan', ...)`)
+
+| HTTP method | Endpoint | Tanpa token | Token invalid | Token valid |
+|---|---|---|---|---|
+| GET | `/api/layanan` | 401 | 401 | 200 |
+| POST | `/api/layanan` | 401 | 401 | 201 (atau 422) |
+| GET | `/api/layanan/{id}` | 401 | 401 | 200 (atau 404) |
+| PUT / PATCH | `/api/layanan/{id}` | 401 | 401 | 200 (atau 404, 422) |
+| DELETE | `/api/layanan/{id}` | 401 | 401 | 200 (atau 404) |
+
+Langkah di `JwtMiddleware::handle()` (berjalan **sebelum** controller):
+
+1. [Ambil token](../laravel/app/Http/Middleware/JwtMiddleware.php#L34) dari header `Authorization: Bearer <token>`. Tidak ada → **401 "Unauthenticated."**
+2. [Periksa token](../laravel/app/Http/Middleware/JwtMiddleware.php#L46): harus 3 bagian, signature cocok dengan `JWT_SECRET`, dan belum lewat `exp`. Kedaluwarsa → **401 "Token has expired."**; rusak, palsu, atau isinya diubah → **401 "Token is invalid."**
+3. [Ambil user pemilik token](../laravel/app/Http/Middleware/JwtMiddleware.php#L54) dari klaim `sub`. Akun sudah dihapus → **401 "Token is invalid."**
+4. Token sah → [`auth()->shouldUse('api')`](../laravel/app/Http/Middleware/JwtMiddleware.php#L59), sehingga `auth()->user()` di controller berisi user tersebut, lalu request diteruskan ke `Api\LayananController` (yang isinya tidak berubah dari Week 10).
+
+Hal-hal yang diperhatikan:
+
+- **Pesan 401 mengikuti slide** (Demo langkah 05 dan 06): `"Unauthenticated."` dan `"Token is invalid."`. Response 401 juga membawa header `WWW-Authenticate: Bearer`, cara standar HTTP memberi tahu client bahwa yang diminta adalah Bearer token (RFC 6750).
+- **401 sebelum 404.** [`JwtMiddleware` mengimplementasikan `AuthenticatesRequests`](../laravel/app/Http/Middleware/JwtMiddleware.php#L29), sehingga Laravel menjalankannya sebelum route model binding. Akibatnya `GET /api/layanan/999` tanpa token dibalas 401, bukan 404, jadi orang tanpa token tidak bisa mengecek id mana yang ada.
+- **Controller tidak berubah.** Perlindungan cukup dipasang di route. Inilah fungsi middleware: penjaga di antara route dan controller.
+- **Halaman web `/layanan` tidak ikut dikunci.** Slide Week 11 hanya meminta API dilindungi JWT; halaman web memakai session dan belum punya halaman login.
+
+### Task 3 — Test JWT Authentication (Postman)
+
+Koleksi Postman Week 10 diperbarui: [`laravel/postman/NAKESA-Layanan-API.postman_collection.json`](../laravel/postman/NAKESA-Layanan-API.postman_collection.json).
+
+- Di tab **Authorization** koleksi, tipe **Bearer Token** berisi `{{token}}`, jadi semua request otomatis mengirim `Authorization: Bearer <token>`.
+- Request **00 Login** menyimpan `access_token` ke variabel `token` (langkah *Copy Token* di slide dilakukan otomatis oleh script Tests).
+
+| Langkah slide Task 03 | Request di koleksi | Hasil |
+|---|---|---|
+| 01 Login | `00 POST /api/login` | 200, dapat `access_token` |
+| (login gagal) | `00b POST /api/login` password salah | 401 |
+| 02 Copy token | otomatis ke variabel `{{token}}` | — |
+| 03 GET dengan token | `01 GET /api/layanan` (dan 02–06 dari Week 10) | 200 (201, 404, 422 sesuai request) |
+| 04 Remove token | `07 GET /api/layanan tanpa token` (Auth: No Auth) | 401 "Unauthenticated." |
+| 05 Invalid token | `08 GET /api/layanan dengan token palsu` (Bearer `invalidtoken`) | 401 "Token is invalid." |
+
+**Bukti otomatis:**
+
+- [`laravel/tests/Feature/JwtAuthTest.php`](../laravel/tests/Feature/JwtAuthTest.php) berisi 13 test: login benar dapat JWT (format `header.payload.signature`, `sub` = id user, tanpa password), password salah 401, user tidak ditemukan 401 dengan pesan yang sama, body login tidak valid 422, semua endpoint tanpa token 401 dan database tidak berubah, 4 macam token invalid 401, token kedaluwarsa 401, token milik akun yang sudah dihapus 401, token valid bisa GET/POST/PUT/DELETE, controller mengenali user pemilik token, route login terbuka dan semua route layanan memakai middleware `jwt`, halaman web `/layanan` tidak berubah, dan alur Postman di slide (login → GET dengan token → hapus token → token palsu).
+- [`laravel/tests/Feature/LayananApiTest.php`](../laravel/tests/Feature/LayananApiTest.php): 10 test Week 10 tetap lolos, sekarang dengan token di setiap request (`withToken(...)` di `setUp()`).
+- `phpunit.xml` memakai `JWT_SECRET` khusus test, jadi test tidak bergantung pada `.env` di laptop.
+
+### Cara menjalankan
+
+Week 11 memasang satu paket Composer baru. Di laptop yang sudah menjalankan Week 10, cukup sekali:
+
+```bash
+cd laravel
+composer install                          # memasang php-open-source-saver/jwt-auth dari composer.lock (butuh PHP 8.4 + ekstensi sodium & openssl)
+php artisan jwt:secret                    # membuat JWT_SECRET di .env (jawab "yes" kalau ditanya menimpa)
+php artisan db:seed --class=UserSeeder    # akun siti@nakesa.test / nakesa123 (data layanan tidak dihapus)
+php artisan serve                         # http://127.0.0.1:8000
+php artisan test                          # semua test Week 9 + 10 + 11
+```
+
+Tidak ada migration baru: tabel `users` bawaan Laravel sudah ada sejak Week 9.
+
+### Cara mendemokan
+
+Siapkan **Postman** (impor ulang `laravel/postman/NAKESA-Layanan-API.postman_collection.json`), **VS Code**, dan **phpMyAdmin** (database `nakesa` → tabel `users` dan `layanan`).
+
+1. **Akun di database:** buka tabel `users` di phpMyAdmin. Kolom `password` berisi hash `$2y$...`, bukan `nakesa123`.
+2. **Login (Task 1):** kirim `00 POST /api/login` → **200**. Tunjukkan `access_token` (diawali `eyJ`), `token_type: "bearer"`, dan `user`. Tempel token di [jwt.io](https://jwt.io) untuk memperlihatkan header dan payload (`sub` = id Siti, `exp`).
+3. **Login gagal:** kirim `00b` (password salah) → **401** "Email atau password salah." Ubah email menjadi email yang tidak ada → pesannya sama.
+4. **Token valid (Task 2):** kirim `01 GET /api/layanan` → **200**. Di tab Headers request, tunjukkan `Authorization: Bearer eyJ...`. Lanjutkan `02 POST` (201), `04 PUT` (200), `05 DELETE` (200), lalu refresh phpMyAdmin.
+5. **Tanpa token:** kirim `07` → **401** `{"message": "Unauthenticated."}`, dan tidak ada data yang berubah.
+6. **Token palsu:** kirim `08` → **401** `{"message": "Token is invalid."}`. Bisa juga: di request `01`, ubah satu huruf token lalu Send → 401.
+7. **Kode:** tunjukkan [`routes/api.php`](../laravel/routes/api.php) (login terbuka, layanan di dalam `middleware('jwt')`), lalu [`JwtMiddleware.php`](../laravel/app/Http/Middleware/JwtMiddleware.php) langkah 1–4. Di terminal: `php artisan route:list --path=api -v` memperlihatkan middleware `jwt` pada 5 route layanan.
+8. **Test:** `php artisan test` → semua hijau.
+
+### Review (jawaban pertanyaan di slide)
+
+1. **Apa itu authentication?** Proses memastikan identitas pengirim request, yaitu "kamu siapa". Di NAKESA: membuktikan bahwa yang login benar pemilik akun `siti@nakesa.test` dengan mencocokkan password-nya. (Berbeda dengan *authorization*, yaitu "kamu boleh melakukan apa".)
+2. **Apa perbedaan session dan token?** Session: data login disimpan **di server**, client hanya membawa cookie berisi id session (dipakai halaman web Laravel). Token: data login dibawa **oleh client** di dalam token, server tidak menyimpan apa-apa dan cukup memeriksa tanda tangannya (dipakai `/api/layanan`).
+3. **Apa itu JWT?** JSON Web Token (RFC 7519): token berbentuk `header.payload.signature`. Payload berisi klaim seperti `sub` (id user) dan `exp` (waktu kedaluwarsa), dan signature membuktikan token dibuat server serta isinya tidak diubah.
+4. **Mengapa JWT digunakan pada REST API?** REST API bersifat *stateless*: setiap request berdiri sendiri. JWT membawa identitas user di setiap request, sehingga server tidak perlu menyimpan session dan API bisa dipakai client apa saja (Postman, web, aplikasi mobile).
+5. **Dari mana JWT diperoleh?** Dari endpoint login `POST /api/login` (`AuthController@login`), setelah email dan password cocok. Token ada di field `access_token` pada response.
+6. **Bagaimana client mengirim JWT?** Lewat header HTTP `Authorization: Bearer <access_token>` di setiap request ke endpoint yang dilindungi. Di Postman: tab Authorization → Bearer Token.
+7. **Apa fungsi middleware?** Penjaga yang berjalan di antara route dan controller. `JwtMiddleware` memeriksa token sebelum `Api\LayananController` dijalankan: token sah diteruskan, token tidak sah langsung dibalas 401.
+8. **Apa yang terjadi jika token tidak valid?** Middleware membalas **401 Unauthorized** dengan `{"message": "Token is invalid."}` (atau `"Token has expired."` jika sudah lewat 60 menit). Controller tidak dijalankan, jadi database tidak tersentuh.
+9. **Apa hubungan JWT dengan protected route?** Protected route adalah route yang dibungkus middleware JWT (`Route::middleware('jwt')`). JWT adalah "kunci"-nya: route itu hanya bisa diakses jika request membawa JWT yang sah.
+10. **Bagaimana alur login sampai API dapat diakses?** User → `POST /api/login` (email + password) → verifikasi user → JWT dibuat → client menyimpan token → request `GET /api/layanan` + `Authorization: Bearer <token>` → JWT middleware memeriksa token → controller → model → database → JSON response.
+
+**Apa yang berubah ketika REST API NAKESA mulai menggunakan JWT authentication?** Sebelumnya: Request → Controller → Database, siapa saja bisa mengubah data layanan. Sekarang: User → Login → JWT → Request + token → **Middleware** → Controller → Model → Database → Response. API tahu siapa pengirim setiap request, dan request tanpa token atau dengan token palsu ditolak sebelum menyentuh data.
+
+### Checklist Sprint 09
+
+**Authentication**
+- [x] Login API dibuat (`POST /api/login`)
+- [x] Credential diverifikasi (email + hash password)
+- [x] JWT berhasil dibuat
+- [x] JWT dikembalikan (`access_token`, `token_type: bearer`)
+
+**JWT**
+- [x] Token dapat digunakan
+- [x] Bearer token digunakan
+- [x] Token dikirim pada request (header `Authorization`)
+
+**Middleware**
+- [x] Protected route dibuat (`/api/layanan`)
+- [x] JWT middleware (`JwtMiddleware`, alias `jwt`)
+- [x] Token valid diterima
+- [x] Token invalid ditolak
+- [x] Request tanpa token ditolak
+
+**API Testing**
+- [x] Login berhasil
+- [x] Protected API berhasil
+- [x] No token diuji
+- [x] Invalid token diuji
+- [x] Response diperiksa (Postman Tests + feature test)
+
+**Git**
+- [ ] Commit
+- [ ] Push
+- [ ] Repository ter-update
+
+### Catatan / batasan
+
+- **Paket baru:** `php-open-source-saver/jwt-auth` (disetujui tim). Setelah `git pull`, setiap anggota perlu `composer install` dan `php artisan jwt:secret` sekali.
+- **Belum ada logout, refresh token, atau register.** Token berlaku 60 menit; setelah itu login lagi. Slide Week 11 tidak memintanya.
+- **Login belum dibatasi jumlah percobaannya** (rate limiting). Untuk aplikasi sungguhan, `POST /api/login` sebaiknya diberi `throttle` supaya password tidak bisa ditebak berulang-ulang.
+- Belum ada pembagian hak akses (*authorization*/role): semua user yang login boleh mengubah semua layanan.
+- Halaman web `/layanan` masih tanpa login (lihat Task 2).
+
+**Referensi:** [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519), [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750), [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Laravel 13 — Middleware](https://laravel.com/docs/13.x/middleware), [php-open-source-saver/jwt-auth](https://github.com/PHP-Open-Source-Saver/jwt-auth).

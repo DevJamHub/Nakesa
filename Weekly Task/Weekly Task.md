@@ -16,6 +16,7 @@ Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task 
 | [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | CRUD Layanan & Harga dengan Laravel + MySQL |
 | [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
 | [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
+| [12](#week-12--file-storage--file-upload-sprint-10) | File Storage & File Upload | Gambar layanan: kolom `gambar`, upload + validasi (gambar, maks. 2 MB), file di `storage/app/public/layanan`, tampil di daftar Layanan |
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 
@@ -942,3 +943,164 @@ Siapkan **Postman** (impor ulang `laravel/postman/NAKESA-Layanan-API.postman_col
 - Halaman web `/layanan` masih tanpa login (lihat Task 2).
 
 **Referensi:** [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519), [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750), [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Laravel 13 — Middleware](https://laravel.com/docs/13.x/middleware), [php-open-source-saver/jwt-auth](https://github.com/PHP-Open-Source-Saver/jwt-auth).
+
+---
+
+## Week 12 — File Storage & File Upload (Sprint 10)
+
+**Materi:** perbedaan database dan file storage, file upload (client → request → controller → storage), struktur `storage/app/public` dan file path, `$request->file()`, validasi file (`required|image|max:2048`), `store()` yang mengembalikan path, menampilkan file dengan `asset('storage/' . path)` dan `php artisan storage:link`.
+**Slide:** [`week12.html`](week12.html) (buka di browser). Di slide contohnya kolom `image` di tabel `programs`; di NAKESA padanannya adalah kolom **`gambar`** di tabel **`layanan`**, dan folder **`layanan/`** di disk `public`.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| Kolom `image` di tabel `programs` | Kolom `gambar` di tabel `layanan` |
+| `<input type="file" name="image">` | `<input type="file" name="gambar">` di form Tambah/Edit Layanan |
+| `$request->file('image')->store('programs', 'public')` | `$request->file('gambar')->store('layanan', 'public')` |
+| `'image' => 'required\|image\|max:2048'` | `'gambar' => ['bail', 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']` |
+| `asset('storage/' . $program->image)` | `asset('storage/' . $item->gambar)` di daftar Layanan |
+
+### Menjelaskan prosesnya
+
+Week 9–11 mengelola **data** layanan (nama, deskripsi, harga, durasi) di database. Week 12 menambahkan **file**, yaitu gambar layanan. File tidak disimpan di dalam tabel: database hanya menyimpan **path**-nya, sedangkan file fisiknya ada di **storage**.
+
+```
+1. PILIH FILE   Form Tambah Layanan (enctype="multipart/form-data") → <input type="file" name="gambar">
+                (file masih di laptop pengguna, belum di server)
+2. UPLOAD       Simpan → POST /layanan membawa isian teks + isi file
+3. VALIDASI     LayananRequest: wajib ada, harus gambar (JPG/PNG/WEBP), maks. 2048 KB
+                  └─ gagal → kembali ke form + pesan error, tidak ada file atau baris yang disimpan
+4. STORE        LayananController@store: $request->file('gambar')->store('layanan', 'public')
+                  → file fisik: storage/app/public/layanan/Xk3…9a.jpg   (nama acak 40 karakter)
+                  → mengembalikan path: "layanan/Xk3…9a.jpg"
+5. DATABASE     Layanan::create([... 'gambar' => 'layanan/Xk3…9a.jpg'])
+6. TAMPIL       Daftar Layanan: <img src="{{ asset('storage/' . $item->gambar) }}">
+                  → http://127.0.0.1:8000/storage/layanan/Xk3…9a.jpg
+                  → public/storage (symbolic link dari php artisan storage:link) → storage/app/public/layanan/Xk3…9a.jpg
+```
+
+| | Database (tabel `layanan`) | File storage (disk `public`) |
+|---|---|---|
+| Yang disimpan | `id`, `nama`, `deskripsi`, `harga`, `durasi_menit`, **`gambar` (path)** | File gambar asli |
+| Contoh | `gambar = "layanan/Xk3…9a.jpg"` | `storage/app/public/layanan/Xk3…9a.jpg` |
+| Kenapa di sini | Data kecil terstruktur yang dicari, diurutkan, dan di-join | File besar (biner) yang cukup dikirim apa adanya ke browser |
+
+**Kenapa foto tidak disimpan langsung di tabel?** Isi gambar berukuran ratusan KB sampai beberapa MB. Kalau disimpan di tabel, database cepat membengkak, backup dan query jadi lambat, dan setiap kali gambar ditampilkan isinya harus diambil dari database lalu dikirim lewat PHP. Dengan path, database tetap kecil dan browser mengambil file langsung dari folder publik.
+
+**Record dan file dikelola bersama.** Record bisa tetap ada walaupun filenya hilang, dan sebaliknya. Karena itu di NAKESA: file lama ikut dihapus saat gambar diganti di Edit, dan file ikut dihapus saat layanan dihapus.
+
+### Task 1 — Add Image Field
+
+- Migration: [`laravel/database/migrations/2026_12_05_000000_add_gambar_to_layanan_table.php` baris 17](../laravel/database/migrations/2026_12_05_000000_add_gambar_to_layanan_table.php#L17): `$table->string('gambar')->nullable()`. Migration baru (`Schema::table`), bukan mengubah migration Week 9, supaya database yang sudah berisi data cukup menjalankan `php artisan migrate`.
+- `nullable`: 4 layanan contoh dan layanan lama dari Week 9–11 belum punya gambar, dan tetap sah. Di daftar Layanan mereka tampil dengan kotak "Belum ada gambar".
+- Model: [`laravel/app/Models/Layanan.php` baris 25](../laravel/app/Models/Layanan.php#L25), `gambar` masuk `$fillable` supaya bisa diisi lewat `create()`/`update()`. Accessor [`gambar_url` (baris 51)](../laravel/app/Models/Layanan.php#L51) membentuk URL publik dari path, dan [ikut dikirim di JSON API (baris 29)](../laravel/app/Models/Layanan.php#L29).
+
+### Task 2 — Build File Upload
+
+- Form: [`laravel/resources/views/layanan/form.blade.php`](../laravel/resources/views/layanan/form.blade.php):
+  - [baris 42](../laravel/resources/views/layanan/form.blade.php#L42) `enctype="multipart/form-data"`. Tanpa atribut ini, browser hanya mengirim **nama** file sebagai teks, bukan isinya, sehingga `$request->file('gambar')` kosong.
+  - [baris 108](../laravel/resources/views/layanan/form.blade.php#L108) `<input type="file" name="gambar" accept="image/jpeg,image/png,image/webp">`. Atribut `accept` hanya membantu memfilter pilihan file di dialog; pemeriksaan sebenarnya tetap di server (Task 3).
+  - Di halaman Edit, gambar saat ini ditampilkan beserta path-nya. Input file boleh dikosongkan kalau gambar tidak ingin diganti.
+- Controller: [`laravel/app/Http/Controllers/LayananController.php`](../laravel/app/Http/Controllers/LayananController.php):
+  - [`store()` baris 44–47](../laravel/app/Http/Controllers/LayananController.php#L44): `$request->safe()->except('gambar')` mengambil isian teks yang sudah valid, lalu `$request->file('gambar')->store('layanan', 'public')` menyimpan file ke `storage/app/public/layanan/` dengan nama acak dan mengembalikan path-nya. Path itulah yang disimpan ke kolom `gambar`.
+  - [`update()` baris 64–77](../laravel/app/Http/Controllers/LayananController.php#L64): kalau ada file baru, file baru disimpan dulu, data diperbarui, lalu file lama dihapus dari storage. Tanpa file baru, gambar lama tetap dipakai.
+  - [`destroy()` baris 91](../laravel/app/Http/Controllers/LayananController.php#L91): file gambar ikut dihapus bersama record-nya.
+- **Nama file acak.** `store()` memakai nama acak 40 karakter (misal `layanan/Xk3…9a.jpg`), bukan nama asli dari laptop pengguna. Dua orang yang mengunggah `foto.jpg` tidak saling menimpa, dan nama file asli yang aneh atau berbahaya tidak dipakai di server.
+- **REST API ikut mendukung**, tetapi gambar di API bersifat opsional: client JSON Week 10–11 (Postman 01–08) tetap jalan, dan request baru `09 POST /api/layanan dengan gambar` mengirim `form-data` dengan field file `gambar`. JSON setiap layanan sekarang membawa `gambar` dan `gambar_url`.
+
+### Task 3 — Add File Validation
+
+- Aturan: [`laravel/app/Http/Requests/LayananRequest.php` baris 46](../laravel/app/Http/Requests/LayananRequest.php#L46). Validasi berjalan **sebelum** controller, jadi file yang ditolak tidak pernah disimpan.
+
+| Aturan | Arti | Pesan kalau gagal |
+|---|---|---|
+| `required` (Tambah di web) / `nullable` (Edit, API) | File wajib dipilih saat menambah layanan | "Gambar layanan wajib dipilih." |
+| `image` | Harus file gambar (dicek dari isi file, bukan hanya nama/ekstensinya) | "Gambar layanan harus berupa file gambar." |
+| `mimes:jpg,jpeg,png,webp` | Hanya format yang pasti tampil di semua browser (`image` saja juga menerima HEIC/AVIF) | "Gambar layanan harus berformat JPG, PNG, atau WEBP." |
+| `max:2048` | Ukuran maksimal 2048 KB = 2 MB | "Gambar layanan maksimal 2048 KB (2 MB)." |
+| `bail` | Berhenti di aturan pertama yang gagal | Hanya satu pesan per file |
+
+- [`$gambarWajib` (baris 36)](../laravel/app/Http/Requests/LayananRequest.php#L36): wajib hanya untuk Tambah di halaman web. Saat Edit, kosong berarti "tidak mengganti gambar".
+- **Batas dari PHP.** Laragon memakai `upload_max_filesize = 2M` di `php.ini`. File yang lebih besar dari itu ditolak PHP sebelum sampai ke Laravel, dan yang gagal adalah aturan `uploaded`, jadi pesannya diatur juga: [baris 76](../laravel/app/Http/Requests/LayananRequest.php#L76) "Gambar layanan gagal diunggah. Ukuran maksimal 2048 KB (2 MB)."
+- Pesan error tampil di kotak merah atas form dan di bawah input file, dengan pengingat untuk memilih file lagi (browser tidak boleh mengisi ulang input file secara otomatis, berbeda dengan isian teks yang dipulihkan `old()`).
+
+### Task 4 — Display Uploaded Image
+
+- Daftar Layanan: [`laravel/resources/views/layanan/index.blade.php` baris 42](../laravel/resources/views/layanan/index.blade.php#L42): kolom baru **Gambar** berisi `<img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama }}">` (thumbnail 64×64). Layanan tanpa gambar menampilkan kotak "Belum ada gambar".
+- `asset('storage/' . path)` → `http://127.0.0.1:8000/storage/layanan/Xk3…9a.jpg`. Folder `public/storage` adalah **symbolic link** ke `storage/app/public`, dibuat sekali dengan `php artisan storage:link`. Tanpa link ini record dan file tetap ada, tetapi gambar tidak tampil (404).
+- File yang diunggah tidak ikut ke Git: `storage/app/public` sudah punya `.gitignore` sendiri, dan `public/storage` ada di `laravel/.gitignore`.
+
+**Bukti otomatis:** [`laravel/tests/Feature/LayananUploadTest.php`](../laravel/tests/Feature/LayananUploadTest.php) berisi 14 test dengan disk palsu (`Storage::fake('public')`) dan file palsu (`UploadedFile::fake()->create(nama, ukuranKB, mime)`):
+
+- **Task 1:** kolom `gambar` ada dan boleh kosong.
+- **Task 2:** form memakai `multipart/form-data` dan input file `gambar`; upload menyimpan file di `layanan/` dengan nama acak dan path-nya di database.
+- **Task 3:** tanpa file, PDF, dan gambar 3 MB ditolak tanpa menyimpan apa pun; gambar tepat 2048 KB diterima; pesan error tampil di form.
+- **Task 4:** `<img src=".../storage/layanan/...">` dan placeholder tampil di daftar.
+- **CRUD lama:** Edit tanpa file baru mempertahankan gambar, Edit dengan file baru mengganti dan menghapus file lama, Edit dengan file tidak valid tidak mengubah apa pun, Hapus ikut menghapus file, dan REST API (dengan JWT) tetap menerima JSON tanpa gambar serta form-data dengan gambar.
+
+`LayananCrudTest` dan `LayananValidationTest` disesuaikan: menambah layanan lewat web sekarang menyertakan file gambar.
+
+### Cara menjalankan
+
+Tidak ada paket Composer baru. Ada satu migration baru, dan symbolic link storage perlu dibuat sekali:
+
+```bash
+cd laravel
+php artisan migrate        # menambah kolom gambar ke tabel layanan (data lama tidak hilang)
+php artisan storage:link   # membuat public/storage → storage/app/public (sekali saja per laptop)
+php artisan serve          # http://127.0.0.1:8000/layanan
+php artisan test           # 54 test: Week 9–12
+```
+
+### Cara mendemokan
+
+Siapkan **browser** (`http://127.0.0.1:8000/layanan`), **File Explorer** di `laravel\storage\app\public\layanan`, **phpMyAdmin** (tabel `layanan`), dan dua file uji: satu gambar JPG/PNG di bawah 2 MB dan satu file PDF (atau gambar di atas 2 MB).
+
+1. **Task 1 · kolom gambar:** di phpMyAdmin buka struktur tabel `layanan` → kolom `gambar` VARCHAR(255) NULL. Tunjukkan migration-nya. Di daftar Layanan, 4 layanan lama tampil dengan "Belum ada gambar".
+2. **Task 3 · validasi:** tekan "+ Tambah Layanan", isi nama, deskripsi, harga, dan durasi:
+   - tanpa memilih gambar → Simpan → "Gambar layanan wajib dipilih."
+   - pilih file PDF → "Gambar layanan harus berupa file gambar."
+   - pilih gambar di atas 2 MB → "… gagal diunggah. Ukuran maksimal 2048 KB (2 MB)."
+   - Di phpMyAdmin dan folder `storage\app\public\layanan` tidak ada yang bertambah.
+3. **Task 2 · upload:** pilih gambar yang benar → Simpan → kembali ke daftar dengan pesan hijau.
+   - Folder `storage\app\public\layanan` berisi file baru bernama acak.
+   - Di phpMyAdmin kolom `gambar` berisi `layanan/<nama acak>.jpg` (path, bukan isi gambar).
+4. **Task 4 · tampil:** gambar muncul di kolom Gambar. Klik kanan gambar → *Open image in new tab* → alamatnya `http://127.0.0.1:8000/storage/layanan/...`. Tunjukkan `index.blade.php` baris 42 dan jelaskan `storage:link`.
+5. **CRUD lama tetap jalan:** Edit layanan tadi → gambar saat ini tampil → ubah harga tanpa memilih file → Update → gambar tetap. Edit lagi dan pilih gambar lain → Update → gambar berganti, dan file lama hilang dari folder. Hapus layanan → baris dan filenya sama-sama hilang.
+6. **API (opsional):** Postman → `00 Login` → `09 POST /api/layanan dengan gambar`, pilih file di tab Body → 201 dengan `gambar_url`.
+7. **Test:** `php artisan test` → 54 passed.
+
+### Review (jawaban pertanyaan di slide)
+
+1. **Apa itu file upload?** Proses mengirim file dari client (browser) ke server lewat HTTP request. Di NAKESA: memilih gambar di form Tambah Layanan lalu menekan Simpan.
+2. **Apa fungsi file storage?** Tempat menyimpan dan mengelola file fisik di luar database. Di NAKESA: disk `public` Laravel, folder `storage/app/public/layanan/`.
+3. **Bagaimana Laravel menerima file?** Lewat HTTP request yang dikirim dengan `multipart/form-data`. File tersedia di controller sebagai object `UploadedFile`.
+4. **Apa fungsi `file()`?** Mengambil file dari input request berdasarkan namanya: `$request->file('gambar')` mengambil file dari `<input type="file" name="gambar">`.
+5. **Apa fungsi `store()`?** Menyimpan file ke folder dan disk tertentu dengan nama acak, lalu mengembalikan path-nya: `->store('layanan', 'public')` → `"layanan/Xk3…9a.jpg"`.
+6. **Mengapa file perlu divalidasi?** Supaya hanya file yang sesuai yang disimpan (benar-benar gambar dan tidak terlalu besar). Validasi mencegah error tampilan, menghemat storage, dan menolak file berbahaya yang menyamar sebagai gambar.
+7. **Apa fungsi rule `image`?** Memastikan file yang dikirim dikenali sebagai gambar dari isinya (jpg, png, gif, bmp, webp, dll.), sehingga PDF atau file lain yang diberi nama `.jpg` ditolak.
+8. **Apa fungsi `max:2048`?** Membatasi ukuran file maksimal 2048 KB (2 MB). Untuk file, angka `max` dihitung dalam kilobyte.
+9. **Mengapa file tidak disimpan di database?** File berukuran besar akan membuat database membengkak dan lambat. Database cukup menyimpan data dan path; file fisik disimpan di storage dan dikirim langsung ke browser.
+10. **Apa hubungan path dan storage?** Path adalah alamat relatif file di dalam storage disk (`layanan/Xk3…9a.jpg` di disk `public` = `storage/app/public/layanan/Xk3…9a.jpg`). Path disimpan di database supaya file bisa ditemukan dan ditampilkan lagi.
+
+**Apa yang berubah ketika Layanan NAKESA mulai memiliki gambar?** Request tidak hanya membawa teks tetapi juga file. Alurnya menjadi: Form (multipart) → Request → **Validasi file** → Controller → **Storage** (file fisik) → **Database** (path) → View membentuk URL dari path → gambar tampil di browser.
+
+### Checklist Sprint 10
+
+- [x] Migration image tersedia (kolom `gambar`, nullable)
+- [x] Form menerima input file (`multipart/form-data`, `name="gambar"`)
+- [x] File divalidasi (wajib, gambar JPG/PNG/WEBP, maks. 2048 KB)
+- [x] File tersimpan di storage (`storage/app/public/layanan/`)
+- [x] Path tersimpan di database (kolom `gambar`)
+- [x] Image tampil di halaman (kolom Gambar di daftar Layanan + preview di Edit)
+- [x] CRUD lama tetap berjalan (web dan REST API + JWT, semua test Week 9–11 lolos)
+- [ ] Commit dan push dilakukan
+
+### Catatan / batasan
+
+- **Satu gambar per layanan.** Belum ada galeri, crop, atau resize otomatis; thumbnail di daftar hanya dikecilkan lewat CSS (`object-cover`).
+- **Gambar tidak bisa dihapus tanpa diganti.** Di Edit, gambar hanya bisa diganti dengan file lain.
+- **File di atas 8 MB** (batas `post_max_size` Laragon) membuat seluruh isi form tidak terkirim, sehingga Laravel menampilkan halaman "419 Page Expired", bukan pesan validasi. Untuk demo, pakai gambar 2–8 MB sebagai contoh file terlalu besar.
+- Di REST API, update yang membawa file dikirim sebagai `POST /api/layanan/{id}` dengan field `_method=PUT`, karena PHP hanya membaca file dari request POST.
+- Halaman web `/layanan` masih tanpa login (sama seperti Week 11).
+
+**Referensi:** [Laravel 13 — File Storage](https://laravel.com/docs/13.x/filesystem), [Laravel 13 — Requests: Files](https://laravel.com/docs/13.x/requests#files), [Laravel 13 — Validation: File](https://laravel.com/docs/13.x/validation#rule-image), [PHP — Handling file uploads](https://www.php.net/manual/en/features.file-upload.php), [MDN — `<input type="file">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file).

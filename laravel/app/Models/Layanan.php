@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 // Week 9 · Task 02 — Build Model (padanan Model Program di contoh PresidentKu).
@@ -21,7 +22,11 @@ class Layanan extends Model
         'deskripsi',
         'harga',
         'durasi_menit',
+        'gambar', // Week 12: path file gambar di disk public, misal "layanan/Xk3…9a.jpg"
     ];
+
+    // Week 12: gambar_url ikut dikirim di JSON REST API, supaya client langsung tahu alamat gambarnya.
+    protected $appends = ['gambar_url'];
 
     protected function casts(): array
     {
@@ -35,5 +40,16 @@ class Layanan extends Model
     public function hargaRupiah(): string
     {
         return 'Rp ' . number_format($this->harga, 0, ',', '.');
+    }
+
+    /**
+     * Week 12 · Task 04 — URL publik gambar, dibentuk dari path di database:
+     *   "layanan/Xk3…9a.jpg" → http://127.0.0.1:8000/storage/layanan/Xk3…9a.jpg
+     * /storage di URL adalah symbolic link public/storage → storage/app/public (php artisan storage:link).
+     * null kalau layanan belum punya gambar.
+     */
+    protected function gambarUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->gambar ? asset('storage/' . $this->gambar) : null);
     }
 }

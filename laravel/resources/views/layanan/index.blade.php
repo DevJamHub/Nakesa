@@ -1,4 +1,6 @@
-{{-- READ: daftar layanan. $layanan dikirim LayananController::index() dari Layanan::orderBy('id')->get(). --}}
+{{-- READ: daftar layanan. $layanan dikirim LayananController::index() dari Layanan::orderBy('id')->get().
+     Week 12 · Task 04 — Display Uploaded Image: kolom Gambar membaca path dari database ($item->gambar),
+     lalu asset('storage/' . path) membentuk URL publiknya (lewat symbolic link public/storage). --}}
 @extends('layouts.app')
 
 @section('title', 'Layanan & Harga')
@@ -19,10 +21,11 @@
         <p>Belum ada layanan. Tekan <strong>+ Tambah Layanan</strong> untuk membuat yang pertama.</p>
       </div>
     @else
-      <table class="w-full min-w-[720px] text-left text-[15px]">
+      <table class="w-full min-w-[820px] text-left text-[15px]">
         <thead class="border-b border-line bg-raised/60 text-xs uppercase tracking-wider text-muted">
           <tr>
             <th class="px-4 py-3 font-semibold">No</th>
+            <th class="px-4 py-3 font-semibold">Gambar</th>
             <th class="px-4 py-3 font-semibold">Nama Layanan</th>
             <th class="px-4 py-3 font-semibold">Deskripsi</th>
             <th class="px-4 py-3 font-semibold">Harga</th>
@@ -34,6 +37,14 @@
           @foreach ($layanan as $item)
             <tr class="align-top">
               <td class="px-4 py-3 text-muted">{{ $loop->iteration }}</td>
+              <td class="px-4 py-3">
+                @if ($item->gambar)
+                  <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama }}" loading="lazy"
+                       class="h-16 w-16 rounded-lg border border-line object-cover">
+                @else
+                  <div class="grid h-16 w-16 place-items-center rounded-lg border border-dashed border-line text-center text-[11px] leading-tight text-muted">Belum ada gambar</div>
+                @endif
+              </td>
               <td class="px-4 py-3 font-semibold text-ink">{{ $item->nama }}</td>
               <td class="max-w-sm px-4 py-3">{{ $item->deskripsi }}</td>
               <td class="whitespace-nowrap px-4 py-3">{{ $item->hargaRupiah() }}</td>

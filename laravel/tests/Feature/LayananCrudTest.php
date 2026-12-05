@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Layanan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 // Bukti Week 9: Model + Eloquent + CRUD Layanan bekerja terhadap database.
@@ -57,9 +59,12 @@ class LayananCrudTest extends TestCase
 
     public function test_create_menyimpan_layanan_baru(): void
     {
+        Storage::fake('public'); // Week 12: file upload ditulis ke disk palsu, bukan ke storage/ asli
+
         $this->get('/layanan/create')->assertOk()->assertSee('Tambah Layanan');
 
-        $this->post('/layanan', $this->contoh())
+        // Sejak Week 12, tambah layanan di halaman web wajib menyertakan gambar.
+        $this->post('/layanan', $this->contoh(['gambar' => UploadedFile::fake()->create('periksa.jpg', 300, 'image/jpeg')]))
             ->assertRedirect('/layanan')
             ->assertSessionHas('status');
 

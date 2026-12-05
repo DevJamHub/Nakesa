@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\LayananRequest;
 use App\Models\Layanan;
+use Illuminate\Support\Facades\Storage;
 
 // Week 10 · Task 01 — Move CRUD into Controller (padanan ProgramController di contoh PresidentKu).
 // Semua proses CRUD halaman Layanan ada di class ini. routes/web.php hanya menunjuk ke method di sini,
@@ -11,6 +12,12 @@ use App\Models\Layanan;
 //
 // Week 10 · Task 02 — store() dan update() menerima LayananRequest, bukan Request biasa.
 // Validasinya sudah dijalankan Laravel sebelum method ini dipanggil, jadi yang sampai ke sini pasti data valid.
+//
+// Week 12 — File Storage & File Upload. Gambar layanan dikirim dari form (multipart/form-data), lalu:
+//   $request->file('gambar')           ambil file dari request
+//   ->store('layanan', 'public')       simpan file fisik ke storage/app/public/layanan/ dengan nama acak
+//                                      dan kembalikan PATH-nya, misal "layanan/Xk3…9a.jpg"
+//   Layanan::create([... 'gambar' => $path])   yang masuk database hanya path tersebut
 class LayananController extends Controller
 {
     /** READ: GET /layanan — semua layanan dari database. */
@@ -33,7 +40,13 @@ class LayananController extends Controller
      */
     public function store(LayananRequest $request)
     {
-        $layanan = Layanan::create($request->validated());
+        // Kolom teks dan angka yang sudah lolos validasi. 'gambar' dipisah karena isinya file, bukan teks.
+        $data = $request->safe()->except('gambar');
+
+        // Week 12 · Task 02 — file fisik → storage, path → database.
+        $data['gambar'] = $request->file('gambar')->store('layanan', 'public');
+
+        $layanan = Layanan::create($data);
 
         return redirect()->route('layanan.index')
             ->with('status', "Layanan \"{$layanan->nama}\" berhasil ditambahkan.");
@@ -48,7 +61,21 @@ class LayananController extends Controller
     /** UPDATE (simpan): PUT /layanan/{layanan} — UPDATE baris yang ada, setelah lolos validasi. */
     public function update(LayananRequest $request, Layanan $layanan)
     {
-        $layanan->update($request->validated());
+        $data = $request->safe()->except('gambar');
+        $gambarLama = null;
+
+        // Week 12 — gambar boleh tidak diganti. Kalau ada file baru: simpan yang baru, lalu hapus file lama
+        // supaya storage tidak berisi file yang sudah tidak dipakai record mana pun.
+        if ($request->hasFile('gambar')) {
+            $gambarLama = $layanan->gambar;
+            $data['gambar'] = $request->file('gambar')->store('layanan', 'public');
+        }
+
+        $layanan->update($data);
+
+        if ($gambarLama) {
+            Storage::disk('public')->delete($gambarLama);
+        }
 
         return redirect()->route('layanan.index')
             ->with('status', "Layanan \"{$layanan->nama}\" berhasil diperbarui.");
@@ -58,6 +85,11 @@ class LayananController extends Controller
     public function destroy(Layanan $layanan)
     {
         $layanan->delete();
+
+        // Week 12 — record dan file dikelola bersama: record dihapus, file gambarnya ikut dihapus.
+        if ($layanan->gambar) {
+            Storage::disk('public')->delete($layanan->gambar);
+        }
 
         return redirect()->route('layanan.index')
             ->with('status', "Layanan \"{$layanan->nama}\" sudah dihapus.");

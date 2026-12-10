@@ -17,6 +17,7 @@ Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task 
 | [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
 | [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
 | [12](#week-12--file-storage--file-upload-sprint-10) | File Storage & File Upload | Gambar layanan: kolom `gambar`, upload + validasi (gambar, maks. 2 MB), file di `storage/app/public/layanan`, tampil di daftar Layanan |
+| [13](#week-13--cors--api-integration-sprint-11) | CORS & API Integration | `config/cors.php` untuk origin `localhost:3000`; halaman frontend `html/layanan-api.html`: login JWT + CRUD Layanan lewat `/api/layanan` |
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 
@@ -1104,3 +1105,204 @@ Siapkan **browser** (`http://127.0.0.1:8000/layanan`), **File Explorer** di `lar
 - Halaman web `/layanan` masih tanpa login (sama seperti Week 11).
 
 **Referensi:** [Laravel 13 — File Storage](https://laravel.com/docs/13.x/filesystem), [Laravel 13 — Requests: Files](https://laravel.com/docs/13.x/requests#files), [Laravel 13 — Validation: File](https://laravel.com/docs/13.x/validation#rule-image), [PHP — Handling file uploads](https://www.php.net/manual/en/features.file-upload.php), [MDN — `<input type="file">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file).
+
+---
+
+## Week 13 — CORS & API Integration (Sprint 11)
+
+**Materi:** API integration (frontend → HTTP request → REST API → backend → JSON response), CORS dan origin (protocol + host + port, same-origin vs cross-origin), alasan browser memeriksa CORS, GET dengan Fetch API, POST data dari frontend, JWT pada request ke protected API (`Authorization: Bearer`), upload file dengan `FormData`, demo dan pengujian integrasi.
+**Slide:** [`week13.html`](week13.html) (buka di browser). Di slide contohnya frontend PresidentKu di `http://localhost:3000` yang memanggil `/api/programs` di `http://localhost:8000`; di NAKESA padanannya adalah halaman frontend **Layanan & Harga** yang memanggil **`/api/layanan`** hasil Week 10–12.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| Frontend `http://localhost:3000` | Frontend NAKESA (folder utama) dijalankan `php -S localhost:3000 router.php`, halaman [`html/layanan-api.html`](../html/layanan-api.html) |
+| Laravel API `http://localhost:8000` | `php artisan serve` di folder `laravel/` |
+| `'allowed_origins' => ['http://localhost:3000']` | [`laravel/config/cors.php`](../laravel/config/cors.php): `http://localhost:3000` dan `http://127.0.0.1:3000` |
+| `GET/POST/PUT/DELETE /api/programs` | `GET/POST/PUT/DELETE /api/layanan` |
+| `renderProgramList(data.data)` | `renderList()` di [`js/pages/layanan-api.js`](../js/pages/layanan-api.js) |
+| Login demo (token tiruan) | Login sungguhan `POST /api/login` → JWT dari Week 11 |
+| Upload gambar program dengan `FormData` | Upload gambar layanan (Week 12) dengan `FormData` |
+
+### Menjelaskan prosesnya
+
+Week 9–12 membangun backend: database, CRUD, REST API, JWT, dan upload file. Sampai Week 12, REST API `/api/layanan` hanya dicoba dengan Postman. Week 13 menghubungkannya ke **frontend** yang berjalan di **origin lain**, sehingga NAKESA menjadi aplikasi full-stack:
+
+```
+FRONTEND  http://localhost:3000/html/layanan-api.html   (HTML + JavaScript, php -S localhost:3000 router.php)
+   │  fetch('http://localhost:8000/api/layanan', { headers: { Authorization: 'Bearer <JWT>' } })
+   ▼
+BROWSER   origin halaman (:3000) ≠ origin API (:8000)  → request LINTAS ORIGIN
+   │  method/header "tidak sederhana" (PUT, DELETE, Authorization, JSON) → kirim PREFLIGHT dulu:
+   │  OPTIONS /api/layanan/5   Origin: http://localhost:3000   Access-Control-Request-Method: PUT
+   ▼
+LARAVEL   HandleCors (config/cors.php) → 204 + Access-Control-Allow-Origin: http://localhost:3000
+   │  browser mengirim request aslinya → JwtMiddleware → Api\LayananController → Model → Database
+   ▼
+RESPONSE  JSON + Access-Control-Allow-Origin: http://localhost:3000
+   ▼
+BROWSER   header cocok → JavaScript boleh membaca response → response.json() → daftar layanan di layar
+          header tidak ada/tidak cocok → response DIBLOKIR, fetch() gagal, error CORS di tab Console
+```
+
+**Origin** adalah gabungan **protocol + host + port**. `http://localhost:3000` dan `http://localhost:8000` hanya berbeda port, tetapi bagi browser keduanya origin berbeda (cross-origin). `http://localhost:3000` dan `http://127.0.0.1:3000` juga berbeda, karena host-nya berbeda.
+
+**CORS bukan autentikasi dan bukan firewall.** Header CORS hanya dibaca browser. Postman dan curl tidak memeriksa CORS, jadi API tetap harus dilindungi JWT. Sebaliknya, request dari origin yang diizinkan tetap ditolak 401 kalau tidak membawa token.
+
+| Perbandingan | Week 10–12 | Week 13 |
+|---|---|---|
+| Client API | Postman | Halaman frontend NAKESA di browser (+ Postman tetap bisa) |
+| Origin client | — (Postman tidak punya origin) | `http://localhost:3000`, lintas origin dengan API di `:8000` |
+| CORS | Bawaan Laravel: semua origin (`*`) | `config/cors.php`: hanya origin frontend NAKESA |
+| Token JWT | Disalin manual ke Postman | Disimpan frontend setelah login, dikirim otomatis di setiap request |
+| Data di layar | Response JSON mentah | Dibentuk jadi daftar layanan oleh JavaScript |
+
+### Task 1 — Configure CORS
+
+- Config: [`laravel/config/cors.php`](../laravel/config/cors.php), dibuat dengan `php artisan config:publish cors`, lalu origin `*` bawaan diganti daftar origin frontend. Middleware `HandleCors` sudah aktif bawaan Laravel 13, jadi tidak ada middleware yang perlu didaftarkan.
+
+| Pengaturan | Isi di NAKESA | Alasan |
+|---|---|---|
+| [`paths`](../laravel/config/cors.php#L31) | `['api/*']` | Hanya REST API yang dipanggil dari origin lain. Halaman web `/layanan` dibuka dari origin Laravel sendiri. |
+| [`allowed_methods`](../laravel/config/cors.php#L34) | `GET, POST, PUT, PATCH, DELETE, OPTIONS` | Semua method CRUD + preflight |
+| [`allowed_origins`](../laravel/config/cors.php#L39) | `http://localhost:3000`, `http://127.0.0.1:3000` | Origin frontend saja. Bisa diubah lewat `CORS_ALLOWED_ORIGINS` di `.env` (dipisah koma). |
+| [`allowed_headers`](../laravel/config/cors.php#L50) | `Accept, Authorization, Content-Type, X-Requested-With` | `Authorization` untuk JWT, `Content-Type` untuk body JSON |
+| [`max_age`](../laravel/config/cors.php#L56) | `0` | Preflight dikirim setiap kali, supaya terlihat di tab Network saat demo |
+| [`supports_credentials`](../laravel/config/cors.php#L59) | `false` | Login API memakai JWT di header, bukan cookie |
+
+- Karena ada **dua** origin, Laravel tidak memasang satu origin tetap, tetapi **mengembalikan origin pengirim** kalau origin itu ada di daftar, ditambah header `Vary: Origin`. Origin lain (misalnya Live Server VS Code `http://127.0.0.1:5500`) tidak mendapat header `Access-Control-Allow-Origin`, sehingga browser memblokir response-nya.
+- `.env.example` diberi `CORS_ALLOWED_ORIGINS`, dan `phpunit.xml` diberi nilai yang sama supaya test tidak bergantung pada `.env` di laptop.
+- **Bukti di halaman:** kartu *Koneksi frontend → Laravel API* ([`checkCors()`](../js/pages/layanan-api.js#L102)) menampilkan origin frontend dan origin API, lalu mengirim `GET /api/layanan` tanpa token. Jawaban 401 yang **bisa dibaca** berarti CORS mengizinkan, dan badge berubah menjadi "CORS diizinkan". Dari origin yang tidak diizinkan, badge menjadi "Diblokir / tidak terhubung" dan tab Console menampilkan *"has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header…"*.
+
+### Task 2 — Consume Layanan API (di slide: Consume Program API)
+
+Daftar layanan dibentuk dari JSON `GET /api/layanan`, bukan data hard-code di HTML/JavaScript.
+
+- Client API: [`js/laravel-api.js`](../js/laravel-api.js), satu-satunya tempat yang memanggil `fetch()`:
+  - [`API_BASE_URL`](../js/laravel-api.js#L14) = `http://localhost:8000/api`.
+  - [`request()`](../js/laravel-api.js#L90) memasang `Accept: application/json` dan [`Authorization: Bearer <token>`](../js/laravel-api.js#L106), lalu membaca body dengan [`response.json()`](../js/laravel-api.js#L127).
+  - [`listLayanan()`](../js/laravel-api.js#L190) mengembalikan `data` dari response (`{ message, data: [...] }`).
+- Tampilan: [`loadLayanan()`](../js/pages/layanan-api.js#L187) → [`renderList()`](../js/pages/layanan-api.js#L204) → [`renderItem()`](../js/pages/layanan-api.js#L216) membuat kartu per layanan: gambar (`gambar_url` dari Week 12) atau "Belum ada gambar", nama, harga rupiah, durasi, dan deskripsi.
+- Teks dari API dimasukkan lewat `textContent`, bukan `innerHTML`, sehingga nama layanan berisi `<script>` tampil sebagai teks biasa (aman dari XSS).
+- **Login JWT dari frontend** ([`login()`](../js/laravel-api.js#L162)): form login mengirim `POST /api/login`. Token disimpan di `sessionStorage` bersama waktu kedaluwarsanya (`expires_in`), dan [`getSession()`](../js/laravel-api.js#L59) membuang token yang sudah kedaluwarsa.
+- **State dan error ditangani:** saat memuat tampil spinner; daftar kosong menampilkan "Belum ada layanan"; server mati atau CORS menolak (fetch gagal tanpa response, [baris 114](../js/laravel-api.js#L114)) menampilkan petunjuk "Pastikan `php artisan serve` berjalan dan origin … diizinkan di `laravel/config/cors.php`". JavaScript memang tidak diberi tahu penyebab persisnya; detail CORS hanya ada di Console.
+
+### Task 3 — Connect CRUD to Frontend
+
+Setiap tombol di halaman memanggil endpoint REST API yang sesuai, lalu menampilkan pesan dari API.
+
+| Aksi di halaman | Request | Body | Response yang ditangani |
+|---|---|---|---|
+| Buka halaman / ↻ Muat ulang | `GET /api/layanan` | — | 200 → daftar; 401 → kembali ke login |
+| Isi form → **Simpan** | `POST /api/layanan` | JSON, atau `FormData` kalau ada gambar | 201 → toast + daftar dimuat ulang; 422 → pesan di bawah input |
+| **Edit** → ubah → **Simpan** | `PUT /api/layanan/{id}` | JSON | 200 → toast; 422 → pesan per kolom; 404 → daftar dimuat ulang |
+| **Edit** + pilih gambar baru → **Simpan** | `POST /api/layanan/{id}` + `_method=PUT` | `FormData` | 200 → gambar berganti |
+| **Hapus** → konfirmasi | `DELETE /api/layanan/{id}` | — | 200 → toast "Layanan "…" berhasil dihapus."; 404 → daftar dimuat ulang |
+| Keluar | — | — | Token dihapus dari `sessionStorage` |
+
+- Fungsi client: [`createLayanan()`](../js/laravel-api.js#L195), [`updateLayanan()`](../js/laravel-api.js#L200), [`deleteLayanan()`](../js/laravel-api.js#L207). [`layananBody()`](../js/laravel-api.js#L143) memilih **JSON** (tanpa file, `Content-Type: application/json`) atau **FormData** (dengan file). Untuk FormData, header `Content-Type` sengaja tidak ditulis sendiri, karena browser yang mengisi `multipart/form-data; boundary=…` (anjuran slide 08).
+- Update dengan gambar dikirim sebagai `POST` + [`_method=PUT`](../js/laravel-api.js#L152), karena PHP hanya membaca file dari request POST (sama seperti Postman di Week 12).
+- Form: [submit](../js/pages/layanan-api.js#L285) memanggil create atau update; [`startEdit()`](../js/pages/layanan-api.js#L257) mengisi form dari data layanan dan menampilkan gambar saat ini; [`removeLayanan()`](../js/pages/layanan-api.js#L314) meminta konfirmasi lalu menghapus.
+- **Validasi tetap di Laravel** (`LayananRequest`), tidak diduplikasi di JavaScript. Error 422 `{ errors: { nama: [...] } }` ditampilkan di bawah input yang bersangkutan oleh [`setFieldErrors()`](../js/pages/layanan-api.js#L65).
+- **401** (token kedaluwarsa atau palsu): client [membuang token](../js/laravel-api.js#L132), lalu halaman kembali ke form login dengan pesan "API menolak token…" ([`handleUnauthorized()`](../js/pages/layanan-api.js#L179)).
+- **Log request API** (panel di bawah halaman, [`addLog()`](../js/pages/layanan-api.js#L80)) mencatat method, URL, status, jenis body, pemakaian Bearer token, durasi, dan response JSON terakhir. Token di log dipotong, tidak ditampilkan utuh.
+
+**Bukti otomatis:**
+
+- [`laravel/tests/Feature/CorsTest.php`](../laravel/tests/Feature/CorsTest.php) berisi 8 test. Test mengirim header `Origin` seperti browser:
+  - config hanya berisi origin frontend (bukan `*`);
+  - preflight `OPTIONS` dari `localhost:3000` dan `127.0.0.1:3000` dijawab 204 dengan method dan header yang diizinkan;
+  - origin lain (`:5173`, domain lain, `:8000`) tidak mendapat izin;
+  - `GET` dengan token membawa JSON + `Access-Control-Allow-Origin` + `Vary: Origin`;
+  - tanpa token tetap 401 (CORS bukan autentikasi);
+  - alur CRUD lengkap (login → POST → PUT → upload `FormData` + `_method=PUT` → GET → DELETE) membawa header CORS;
+  - response error 401, 404, dan 422 juga membawa header CORS;
+  - halaman web `/layanan` dan request tanpa `Origin` (Postman) tidak berubah.
+- [`tests/laravel-api.test.mjs`](../tests/laravel-api.test.mjs) berisi 18 unit test untuk `js/laravel-api.js` dengan `fetch` dan `sessionStorage` palsu: URL dan method setiap endpoint, header `Authorization`, JSON vs `FormData`, `_method=PUT`, token disimpan/kedaluwarsa/dibuang saat 401, error 422 per kolom, dan pesan saat fetch gagal (server mati/CORS).
+- Total: `php artisan test` → 62 test (Week 9–13); `node --test "tests/**/*.test.mjs"` → 90 test.
+
+### Cara menjalankan
+
+Tidak ada paket Composer/npm baru dan tidak ada migration baru. Dibutuhkan **dua terminal**, karena frontend dan API memang berjalan di origin berbeda:
+
+```bash
+# Terminal 1 — Laravel API (port 8000)
+cd laravel
+php artisan config:clear   # hanya kalau pernah menjalankan config:cache
+php artisan serve          # http://127.0.0.1:8000
+
+# Terminal 2 — frontend NAKESA (port 3000), dari folder utama NAKESA
+php -S localhost:3000 router.php
+# buka http://localhost:3000/html/layanan-api.html
+```
+
+Syarat dari week sebelumnya: `composer install` + `php artisan jwt:secret` + `php artisan db:seed --class=UserSeeder` (Week 11), `php artisan migrate` + `php artisan storage:link` (Week 12).
+
+- Kalau `composer install` gagal dengan pesan *"lcobucci/jwt requires ext-sodium"*, PHP yang dipakai (misalnya PHP XAMPP di macOS) tidak punya ekstensi `sodium`. Aktifkan `extension=sodium` di `php.ini`, atau jalankan `composer install` sekali dengan PHP lain yang punya `sodium`. Setelah `vendor/` lengkap, `php artisan serve` dan `php artisan test` tetap jalan dengan PHP XAMPP.
+- `.env` tidak wajib diubah: tanpa `CORS_ALLOWED_ORIGINS`, origin bawaannya sudah `http://localhost:3000` dan `http://127.0.0.1:3000`.
+
+### Cara mendemokan
+
+Siapkan **browser** dengan **DevTools** terbuka (tab **Network** dan **Console**), **phpMyAdmin** (tabel `layanan`), **VS Code**, dan satu gambar JPG/PNG di bawah 2 MB. Urutan di bawah mengikuti 6 skenario demo di slide 10.
+
+1. **CORS (Task 1):** buka `http://localhost:3000/html/layanan-api.html`.
+   - Kartu Koneksi menampilkan origin frontend `http://localhost:3000`, Laravel API `http://localhost:8000/api`, dan badge "CORS diizinkan".
+   - Di Network klik request `layanan`: Response Headers berisi `Access-Control-Allow-Origin: http://localhost:3000`.
+   - Tunjukkan [`config/cors.php`](../laravel/config/cors.php) baris 39.
+2. **JWT:** login dengan password salah → "Email atau password salah." Login `siti@nakesa.test` / `nakesa123` → daftar muncul.
+   - Di Network: `POST /api/login` → `access_token`.
+   - Request berikutnya membawa `Authorization: Bearer eyJ…`. Ada juga request `OPTIONS` (preflight) sebelum request yang memakai header `Authorization`.
+3. **GET (Task 2):** daftar layanan sama dengan isi tabel `layanan` di phpMyAdmin.
+   - Buka panel *Log request API*: `GET http://localhost:8000/api/layanan → 200` dan JSON-nya.
+   - Tunjukkan [`listLayanan()`](../js/laravel-api.js#L190) dan [`renderItem()`](../js/pages/layanan-api.js#L216): tidak ada data hard-code.
+4. **CREATE (Task 3):**
+   - Tekan Simpan dengan form kosong → pesan 422 di bawah setiap input.
+   - Isi form dan pilih gambar → Simpan → toast "Layanan berhasil ditambahkan." dan kartu baru dengan gambar. Log: `POST … FormData (nama, deskripsi, harga, durasi_menit, gambar) → 201`.
+   - Refresh phpMyAdmin: baris baru ada.
+5. **UPDATE:** Edit layanan tadi → ubah harga → Simpan → `PUT /api/layanan/{id} → 200`, harga di kartu berubah.
+6. **DELETE:** Hapus → konfirmasi → `DELETE /api/layanan/{id} → 200`, kartu hilang, baris di phpMyAdmin hilang.
+7. **Protected API:** di DevTools → Application → Session Storage, ubah satu huruf token `nakesa-laravel-jwt` → ↻ Muat ulang → `401 "Token is invalid."` → halaman kembali ke form login.
+8. **CORS ditolak (pembanding):** jalankan frontend di port lain, `php -S localhost:3001 router.php`, lalu buka `http://localhost:3001/html/layanan-api.html`.
+   - Badge menjadi "Diblokir / tidak terhubung".
+   - Console: *"Access to fetch … from origin 'http://localhost:3001' has been blocked by CORS policy"*.
+   - Di Postman, request yang sama tetap berhasil: CORS hanya berlaku di browser.
+9. **Test:** `php artisan test` → 62 passed; `node --test "tests/**/*.test.mjs"` → 90 passed.
+
+### Review (jawaban pertanyaan di slide)
+
+1. **Apa itu CORS?** Cross-Origin Resource Sharing: mekanisme berbasis response header yang memberi tahu browser origin mana yang boleh membaca response. Di NAKESA: Laravel membalas `Access-Control-Allow-Origin: http://localhost:3000` untuk `/api/*`.
+2. **Apa yang dimaksud origin?** Gabungan protocol, host, dan port, misalnya `http` + `localhost` + `3000`.
+3. **Same-origin vs cross-origin?** Same-origin: protocol, host, dan port sama. Jika salah satu berbeda, request lintas origin. `http://localhost:3000` → `http://localhost:8000` adalah cross-origin karena port berbeda.
+4. **Mengapa browser melakukan CORS check?** Browser menerapkan *same-origin policy* supaya JavaScript di satu situs tidak bisa membaca data situs lain (yang mungkin login sebagai pengguna). Untuk request lintas origin, browser baru memberikan response ke JavaScript kalau server mengizinkan lewat header CORS.
+5. **Apa fungsi `fetch()`?** Mengirim HTTP request dari JavaScript dan menghasilkan Promise yang berisi response. Di NAKESA dipakai di [`request()`](../js/laravel-api.js#L90) untuk semua endpoint.
+6. **Bagaimana frontend menerima JSON?** Dengan `response.json()`, yang mengubah body JSON menjadi object JavaScript, lalu `data` dipakai untuk membentuk daftar layanan di DOM.
+7. **Bagaimana frontend mengirim POST?** Siapkan payload, `method: 'POST'`, header `Content-Type: application/json`, dan `body: JSON.stringify(data)`. Kalau ada file, body diganti `FormData` tanpa menulis `Content-Type`.
+8. **Bagaimana JWT digunakan?** Frontend menerima `access_token` dari `POST /api/login`, menyimpannya, lalu mengirimnya di header `Authorization: Bearer <token>` pada setiap request ke `/api/layanan`. `JwtMiddleware` memeriksa token itu.
+9. **Apa hubungan CORS dan API integration?** CORS menentukan apakah browser mengizinkan frontend membaca response API lintas origin. Tanpa konfigurasi CORS yang benar, API yang berfungsi di Postman tetap tidak bisa dipakai frontend di browser.
+10. **Bagaimana frontend dan backend berkomunikasi?** Frontend mengirim HTTP request (method, URL endpoint, header, body) ke REST API. Backend memprosesnya (CORS → JWT → validasi → controller → database) dan mengembalikan response JSON beserta status code, lalu frontend memperbarui tampilan.
+
+### Checklist Sprint 11
+
+- [x] CORS dipahami dan dikonfigurasi (`config/cors.php`)
+- [x] Origin frontend dikenali (`http://localhost:3000`, `http://127.0.0.1:3000`)
+- [x] Frontend dapat mengakses API (badge "CORS diizinkan")
+- [x] GET API berhasil
+- [x] POST API berhasil (JSON dan `FormData` dengan gambar)
+- [x] UPDATE API berhasil (`PUT`, dan `POST` + `_method=PUT` untuk gambar)
+- [x] DELETE API berhasil
+- [x] JSON response diproses (`response.json()`, error 401/404/422)
+- [x] Data tampil di frontend (daftar dari API, bukan hard-code)
+- [x] Login API berhasil
+- [x] Bearer token digunakan
+- [x] Protected API dapat diakses (tanpa token/token palsu → 401 → login lagi)
+- [ ] Commit dan Push selesai
+
+### Catatan / batasan
+
+- **Token di `sessionStorage`.** Token hilang saat tab ditutup, tetapi bisa dibaca JavaScript di halaman yang sama, sehingga halaman harus bebas XSS. Karena itu semua teks dari API ditulis lewat `textContent`. Cara yang lebih aman (cookie `HttpOnly` + `supports_credentials` + CSRF) di luar materi slide.
+- **Logout hanya di sisi frontend.** Token dihapus dari browser, tetapi tetap sah sampai kedaluwarsa (60 menit), karena belum ada endpoint logout/blacklist (sama seperti Week 11).
+- **Halaman ini terpisah dari aplikasi NAKESA Week 1–7.** Aplikasi lama (`html/*.html`) masih memakai backend PHP `api/*.php` dengan session; data di halaman Layanan lama (`services.html`) bukan tabel `layanan` Laravel. Menu aplikasi lama tidak diubah.
+- **`max_age` = 0** supaya preflight terlihat saat demo. Untuk produksi sebaiknya diisi (misalnya `600`) supaya browser tidak mengirim `OPTIONS` sebelum setiap request.
+- **Alamat API ditulis tetap** (`http://localhost:8000/api` di `js/laravel-api.js`). `php artisan serve` mendengarkan di `127.0.0.1:8000`, dan browser mengarahkan `localhost` ke alamat yang sama. Kalau port API diganti, ubah `API_BASE_URL`; kalau frontend dibuka dari origin lain (misalnya Live Server `:5500`), tambahkan origin itu ke `CORS_ALLOWED_ORIGINS`.
+- Console menampilkan peringatan "cdn.tailwindcss.com should not be used in production", sama seperti halaman NAKESA lain sejak Week 3.
+
+**Referensi:** [MDN — Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), [MDN — Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy), [MDN — Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), [MDN — FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData), [Laravel 13 — CORS](https://laravel.com/docs/13.x/routing#cors), [fruitcake/php-cors](https://github.com/fruitcake/php-cors).

@@ -28,7 +28,7 @@ Aturan lengkap untuk manusia: [`Weekly Task/README.md`](Weekly%20Task/README.md)
 ## Cara mengerjakan satu week
 
 - **Slide:**
-  - Slide ada di `Weekly Task/weekN.pdf`. Isinya gambar, jadi baca halamannya secara visual. Week 12 berupa `Weekly Task/week12.html`.
+  - Slide ada di `Weekly Task/weekN.pdf`. Isinya gambar, jadi baca halamannya secara visual. Week 12 dan 13 berupa `Weekly Task/week12.html` dan `Weekly Task/week13.html`.
   - Contoh di slide memakai aplikasi *PresidentKu*. Terapkan ke NAKESA, misalnya "Program" di slide = "Layanan" di NAKESA.
 - **Lokasi kode:**
   - Week 1–7: aplikasi NAKESA di folder utama (`html/`, `js/`, `api/`, `app/`, `php/`).

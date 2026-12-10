@@ -1,6 +1,6 @@
 # Weekly Task — aturan kerja
 
-Folder ini berisi slide tiap pertemuan (`weekN.pdf`, `week12.html`) dan analisis tugasnya di **[`Weekly Task.md`](Weekly%20Task.md)**.
+Folder ini berisi slide tiap pertemuan (`weekN.pdf`, `week12.html`, `week13.html`) dan analisis tugasnya di **[`Weekly Task.md`](Weekly%20Task.md)**.
 Tugas mingguan dikerjakan **satu week per putaran**. Setiap putaran ditutup dengan **update `Weekly Task.md`**, lalu **commit + push yang diketik sendiri**.
 
 ```
@@ -21,6 +21,7 @@ Perbarui tabel ini setiap kali satu week selesai di-push.
 | 10 | Controller, Routing & Validation (Request, Validation, REST API) | [`week10.pdf`](week10.pdf) | ✅ Selesai |
 | 11 | JWT Authentication (Login, Token, Middleware) | [`week11.pdf`](week11.pdf) | ✅ Selesai |
 | 12 | File Storage & File Upload | [`week12.html`](week12.html) (buka di browser) | ✅ Selesai |
+| 13 | CORS & API Integration (CORS, Fetch, JWT, FormData dari frontend) | [`week13.html`](week13.html) (buka di browser) | ✅ Selesai |
 
 ## Aturan
 
@@ -121,3 +122,4 @@ Kode Laravel ada di folder [`laravel/`](../laravel/). Langkah lengkapnya ada di 
 | 10 | CRUD Layanan dari Week 9: [`LayananController.php`](../laravel/app/Http/Controllers/LayananController.php) (validasinya masih `$request->validate()` di controller), [`routes/web.php`](../laravel/routes/web.php), dan form [`layanan/form.blade.php`](../laravel/resources/views/layanan/form.blade.php). Task 3 (REST API) belum ada `routes/api.php`. |
 | 11 | REST API hasil Week 10. Semua endpoint `/api/layanan` dilindungi login JWT (`POST /api/login` → token → header `Authorization: Bearer <token>`). |
 | 12 | Upload file untuk data NAKESA, misalnya foto/ikon layanan. File disimpan di `storage`, path-nya dicatat di database. |
+| 13 | REST API `/api/layanan` + JWT + upload gambar dari Week 10–12, sejauh ini hanya dipakai lewat Postman. CORS masih bawaan Laravel (semua origin), belum ada frontend di origin lain yang memakai API. |

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Layanan & Harga NAKESA dari REST API Laravel (Week 13 · CORS & API Integration).">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Layanan &amp; Harga (Laravel API) — NAKESA</title>
+  <!-- Week 13 · CORS & API Integration.
+       Halaman ini dibuka dari origin frontend http://localhost:3000 (php -S localhost:3000 router.php)
+       dan mengambil/mengubah data dari REST API Laravel di http://localhost:8000/api.
+       Semua data layanan di halaman ini berasal dari API, tidak ada data hard-code. -->
+  <script src="../js/theme.js"></script> <!-- light/dark before the page is drawn -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../js/tailwind-setup.js"></script> <!-- shared Tailwind config + components -->
+  <script type="module" src="../js/pages/layanan-api.js"></script>
+</head>
+<body>
+  <button type="button" class="icon-btn theme-toggle theme-fab" data-theme-toggle></button>
+
+  <main class="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-16 pt-10 sm:px-6">
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="mb-3 text-5xl leading-none" aria-hidden="true">🩺</div>
+        <h1>Layanan &amp; Harga</h1>
+        <p class="mt-1 max-w-[640px] text-muted">
+          Frontend NAKESA yang memakai REST API Laravel: login JWT, lalu tambah, lihat, ubah, dan hapus layanan.
+        </p>
+      </div>
+      <div class="row" id="session-bar" hidden>
+        <span class="text-sm text-muted" id="session-info"></span>
+        <button type="button" class="btn btn-ghost btn-small" id="reload">↻ Muat ulang</button>
+        <button type="button" class="btn btn-ghost btn-small" id="logout">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Task 01 · CORS: origin frontend vs origin API, dan hasil pemeriksaan browser. -->
+    <section class="card grid gap-3" aria-labelledby="connection-title">
+      <div class="row-between flex-wrap">
+        <h2 class="text-base font-sans font-semibold" id="connection-title">Koneksi frontend → Laravel API</h2>
+        <span class="badge badge-gray" id="cors-badge">Memeriksa…</span>
+      </div>
+      <dl class="grid gap-2 text-sm sm:grid-cols-2">
+        <div class="rounded-lg bg-raised px-3.5 py-2.5">
+          <dt class="text-muted">Origin frontend (halaman ini)</dt>
+          <dd class="m-0 break-all font-mono text-ink" id="frontend-origin">—</dd>
+        </div>
+        <div class="rounded-lg bg-raised px-3.5 py-2.5">
+          <dt class="text-muted">Laravel API</dt>
+          <dd class="m-0 break-all font-mono text-ink" id="api-base">—</dd>
+        </div>
+      </dl>
+      <p class="text-sm text-muted" id="cors-detail">Mengirim GET /api/layanan tanpa token untuk memeriksa izin CORS.</p>
+    </section>
+
+    <!-- Login JWT (Week 11) dari frontend. -->
+    <section class="card mx-auto grid w-full max-w-[440px] gap-5 p-6 sm:p-8" id="login-view" aria-labelledby="login-title" hidden>
+      <header>
+        <h2 id="login-title">Masuk ke API</h2>
+        <p class="mt-1 text-sm text-muted">Token JWT dari <code>POST /api/login</code> dikirim di setiap request layanan.</p>
+      </header>
+      <form class="grid gap-4" id="login-form" novalidate>
+        <div id="login-alert" hidden></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="username" placeholder="siti@nakesa.test">
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" name="password" autocomplete="current-password">
+          <p class="field-error" id="password-error" hidden></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Masuk</span>
+        </button>
+        <p class="field-hint">Akun demo: <strong>siti@nakesa.test</strong> / <strong>nakesa123</strong> (UserSeeder Laravel).</p>
+      </form>
+    </section>
+
+    <!-- CRUD Layanan lewat REST API. -->
+    <section class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]" id="app-view" hidden>
+      <div class="grid gap-3">
+        <div class="row-between">
+          <h2>Daftar layanan</h2>
+          <span class="badge badge-gray" id="count"></span>
+        </div>
+        <div class="list" id="list" aria-live="polite"></div>
+      </div>
+
+      <form class="card grid gap-4 lg:sticky lg:top-6" id="layanan-form" novalidate>
+        <div class="row-between">
+          <h2 id="form-title">Tambah Layanan</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="cancel-edit" hidden>Batal</button>
+        </div>
+        <div id="form-alert" hidden></div>
+        <div class="field">
+          <label for="nama">Nama layanan</label>
+          <input class="input" type="text" id="nama" name="nama" maxlength="100" placeholder="Periksa Kehamilan">
+          <p class="field-error" id="nama-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea class="input" id="deskripsi" name="deskripsi" maxlength="1000" placeholder="Pemeriksaan rutin ibu hamil."></textarea>
+          <p class="field-error" id="deskripsi-error" hidden></p>
+        </div>
+        <div class="two-cols">
+          <div class="field">
+            <label for="harga">Harga (Rp)</label>
+            <input class="input" type="number" id="harga" name="harga" min="0" step="1000" inputmode="numeric" placeholder="75000">
+            <p class="field-error" id="harga-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="durasi_menit">Durasi (menit)</label>
+            <input class="input" type="number" id="durasi_menit" name="durasi_menit" min="5" max="480" inputmode="numeric" placeholder="30">
+            <p class="field-error" id="durasi_menit-error" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gambar">Gambar layanan <span class="font-normal text-muted">(opsional)</span></label>
+          <div class="flex items-center gap-3" id="current-image" hidden>
+            <img class="h-14 w-14 rounded-lg border border-line object-cover" id="current-image-img" alt="">
+            <span class="field-hint">Gambar saat ini. Kosongkan input file jika tidak ingin mengganti.</span>
+          </div>
+          <input class="input py-2" type="file" id="gambar" name="gambar" accept="image/jpeg,image/png,image/webp">
+          <p class="field-hint" id="gambar-info">JPG, PNG, atau WEBP, maksimal 2 MB. Dengan gambar, data dikirim sebagai FormData.</p>
+          <p class="field-error" id="gambar-error" hidden></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="form-submit">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Simpan</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Bukti integrasi: setiap request yang dikirim frontend dan response JSON terakhir. -->
+    <details class="card" id="log-panel">
+      <summary class="font-semibold text-ink">Log request API <span class="badge badge-gray" id="log-count">0</span></summary>
+      <ol class="mt-3 grid gap-1.5 font-mono text-[13px]" id="log" reversed></ol>
+      <h3 class="mb-1.5 mt-4 text-sm">Response JSON terakhir</h3>
+      <pre class="max-h-72 overflow-auto rounded-lg bg-raised px-3.5 py-3 text-[13px] leading-snug text-ink" id="last-json">—</pre>
+    </details>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

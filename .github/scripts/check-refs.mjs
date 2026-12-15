@@ -13,6 +13,8 @@ const walk = (d) => readdirSync(d).flatMap((n) => {
 const isLocal = (u) => u && !/^(https?:|\/\/|#|mailto:|tel:|data:|javascript:|\$\{|<\?|\{\{)/.test(u);
 const missing = [];
 for (const file of walk('.')) {
+  // Slide dosen (Weekly Task/weekN.html) berisi contoh kode seperti src="gedung.webp" sebagai teks, bukan link sungguhan.
+  if (/^Weekly Task[\\/]week\d+\.html$/.test(file)) continue;
   let refs = [];
   const src = readFileSync(file, 'utf8');
   if (/\.(html|php)$/.test(file)) refs = [...src.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
@@ -22,7 +24,7 @@ for (const file of walk('.')) {
     if (!clean) continue;
     // Template di folder View/ di-include oleh front controller satu folder di atasnya (php/View → php/praktik.php),
     // jadi link relatifnya dibaca browser dari folder itu.
-    const base = /(^|\/)View\//.test(file) ? dirname(dirname(file)) : dirname(file);
+    const base = /(^|[\\/])View[\\/]/.test(file) ? dirname(dirname(file)) : dirname(file);
     const target = clean.startsWith('/') ? resolve('.' + clean) : resolve(base, clean);
     if (!existsSync(target)) missing.push(`${file}: ${ref}`);
   }

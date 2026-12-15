@@ -18,6 +18,7 @@ Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task 
 | [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
 | [12](#week-12--file-storage--file-upload-sprint-10) | File Storage & File Upload | Gambar layanan: kolom `gambar`, upload + validasi (gambar, maks. 2 MB), file di `storage/app/public/layanan`, tampil di daftar Layanan |
 | [13](#week-13--cors--api-integration-sprint-11) | CORS & API Integration | `config/cors.php` untuk origin `localhost:3000`; halaman frontend `html/layanan-api.html`: login JWT + CRUD Layanan lewat `/api/layanan` |
+| [14](#week-14--seo--frontend-optimization-sprint-12) | SEO & Frontend Optimization | Halaman publik `/layanan/` dari `GET /api/layanan-publik`: title/meta, heading & semantic HTML, URL deskriptif, gambar (alt, ukuran, lazy), `robots.txt`, `sitemap.xml`, canonical, uji Lighthouse |
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 
@@ -778,7 +779,7 @@ Kalau satu huruf payload diubah (misalnya `sub` diganti id user lain), signature
 
 - Controller: [`laravel/app/Http/Controllers/Api/AuthController.php`](../laravel/app/Http/Controllers/Api/AuthController.php)
 - Validasi: [`laravel/app/Http/Requests/LoginRequest.php`](../laravel/app/Http/Requests/LoginRequest.php)
-- Route: [`laravel/routes/api.php` baris 16](../laravel/routes/api.php#L16) (`Route::post('login', ...)`, **tanpa** middleware, karena di sinilah token didapat)
+- Route: [`laravel/routes/api.php` baris 17](../laravel/routes/api.php#L17) (`Route::post('login', ...)`, **tanpa** middleware, karena di sinilah token didapat)
 - Guard `api` (driver `jwt`): [`laravel/config/auth.php` baris 48](../laravel/config/auth.php#L48)
 - Model: [`laravel/app/Models/User.php` baris 17](../laravel/app/Models/User.php#L17) (`implements JWTSubject`; `getJWTIdentifier()` mengisi klaim `sub` dengan id user)
 - Akun: [`laravel/database/seeders/UserSeeder.php`](../laravel/database/seeders/UserSeeder.php) (`siti@nakesa.test` / `nakesa123`, password disimpan sebagai hash bcrypt oleh cast `hashed`)
@@ -814,7 +815,7 @@ Semua endpoint Week 10 sekarang hanya bisa dipakai dengan token yang sah.
 
 - Middleware: [`laravel/app/Http/Middleware/JwtMiddleware.php`](../laravel/app/Http/Middleware/JwtMiddleware.php)
 - Nama alias `jwt`: [`laravel/bootstrap/app.php` baris 25](../laravel/bootstrap/app.php#L25)
-- Dipasang di route: [`laravel/routes/api.php` baris 30](../laravel/routes/api.php#L30) (`Route::middleware('jwt')->group(...)` membungkus `apiResource('layanan', ...)`)
+- Dipasang di route: [`laravel/routes/api.php` baris 31](../laravel/routes/api.php#L31) (`Route::middleware('jwt')->group(...)` membungkus `apiResource('layanan', ...)`)
 
 | HTTP method | Endpoint | Tanpa token | Token invalid | Token valid |
 |---|---|---|---|---|
@@ -1306,3 +1307,241 @@ Siapkan **browser** dengan **DevTools** terbuka (tab **Network** dan **Console**
 - Console menampilkan peringatan "cdn.tailwindcss.com should not be used in production", sama seperti halaman NAKESA lain sejak Week 3.
 
 **Referensi:** [MDN — Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), [MDN — Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy), [MDN — Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), [MDN — FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData), [Laravel 13 — CORS](https://laravel.com/docs/13.x/routing#cors), [fruitcake/php-cors](https://github.com/fruitcake/php-cors).
+
+---
+
+## Week 14 — SEO & Frontend Optimization (Sprint 12)
+
+**Materi:** cara kerja search engine (crawling → indexing → ranking), metadata (`<title>` dan meta description), hierarki heading dan semantic HTML, URL yang deskriptif, optimasi gambar dan alt text, technical SEO (`sitemap.xml`, `robots.txt`, canonical, HTTPS), performa frontend (Core Web Vitals: LCP, INP, CLS), dan audit SEO sebelum halaman dinyatakan siap.
+**Slide:** [`week14.html`](week14.html) (buka di browser). Di slide contohnya *halaman program PresidentKu*; di NAKESA padanannya adalah halaman publik **Layanan & Harga** di `/layanan/`, yang datanya diambil dari REST API Laravel.
+
+| Contoh di slide (PresidentKu) | Di NAKESA |
+|---|---|
+| Halaman program (`/program/pendidikan`) | Halaman publik Layanan & Harga: [`layanan/index.html`](../layanan/index.html) → `http://localhost:3000/layanan/` |
+| Data program dari API | `GET /api/layanan-publik` ([`LayananPublikController`](../laravel/app/Http/Controllers/Api/LayananPublikController.php)), tanpa login |
+| `<title>Program Pendidikan \| PresidentKu</title>` | `<title>Layanan & Harga Praktik Kesehatan \| NAKESA</title>` |
+| H1 Program → H2 Program Pendidikan → H3 Beasiswa | H1 Layanan & Harga Praktik → H2 Daftar layanan → H3 nama tiap layanan |
+| `<img src="gedung.webp" alt="…" loading="lazy">` | Gambar layanan Week 12: `alt`, `width`/`height`, `loading="lazy"` |
+| `sitemap.xml`, `robots.txt`, canonical, HTTPS | [`sitemap.xml`](../sitemap.xml), [`robots.txt`](../robots.txt), [`laravel/public/robots.txt`](../laravel/public/robots.txt), `<link rel="canonical">`; HTTPS saat deployment (Week 15) |
+
+### Menjelaskan prosesnya
+
+Sampai Week 13, semua halaman Layanan NAKESA adalah halaman **kerja staf**: halaman admin Laravel `/layanan` dan halaman frontend `html/layanan-api.html` yang baru menampilkan data setelah login JWT. Search engine tidak bisa login, jadi tidak ada satu pun halaman Layanan yang bisa ditemukan calon pasien di hasil pencarian.
+
+Week 14 menambahkan **satu halaman publik** yang bisa dibaca siapa saja, lalu mengoptimalkannya mengikuti checklist slide:
+
+```
+CRAWLING   search engine membaca robots.txt → menemukan http://localhost:3000/layanan/ dari sitemap.xml
+           dan dari link di Beranda (html/index.html)
+   ▼
+HALAMAN    layanan/index.html: <title>, meta description, canonical, H1/H2, header/nav/main/section/footer
+           (semua ini sudah ada di HTML, sebelum JavaScript berjalan)
+   ▼
+DATA       js/pages/layanan-publik.js → GET http://localhost:8000/api/layanan-publik (tanpa token, CORS Week 13)
+           → setiap layanan menjadi <article id="slug"> berisi <h3>, gambar (alt, width/height, lazy), harga, durasi
+   ▼
+INDEXING   search engine yang menjalankan JavaScript melihat daftar layanan lengkap;
+           halaman staf (layanan-api.html, admin Laravel) ditandai noindex supaya tidak ikut muncul
+```
+
+Tiga istilah dari slide 02 yang perlu dibedakan:
+
+| Tahap | Artinya | Di NAKESA |
+|---|---|---|
+| Crawling | Search engine menemukan dan membuka URL | `robots.txt` mengizinkan, `sitemap.xml` dan link Beranda memberi tahu alamatnya |
+| Indexing | Isi halaman dipahami dan disimpan | `<title>`, description, heading, dan isi kartu layanan; halaman staf `noindex` |
+| Ranking | Halaman dinilai relevan untuk sebuah pencarian | Konten yang jelas (layanan, harga, durasi), halaman cepat dan stabil (Core Web Vitals) |
+
+Halaman yang di-crawl belum tentu terindeks, dan yang terindeks belum tentu mendapat ranking tinggi (slide 02).
+
+**Kenapa endpoint baru, bukan `/api/layanan`?** `/api/layanan` dilindungi JWT sejak Week 11 dan dipakai untuk tambah/ubah/hapus. Daftar layanan dan harga memang informasi untuk umum, jadi dibuat endpoint baca-saja yang terbuka: [`GET /api/layanan-publik`](../laravel/routes/api.php#L39). Endpoint ini hanya mengirim kolom publik (tanpa path file, tanpa `created_at`/`updated_at`), hanya menerima GET, dan dibatasi 60 request per menit per IP (`throttle:60,1`). Endpoint lama tetap wajib token.
+
+| Perbandingan | Week 13 (`html/layanan-api.html`) | Week 14 (`/layanan/`) |
+|---|---|---|
+| Untuk siapa | Staf (login JWT) | Pasien dan search engine (tanpa login) |
+| Data | `GET /api/layanan` + token | `GET /api/layanan-publik` tanpa token, baca saja |
+| URL | `/html/layanan-api.html` | `/layanan/` (deskriptif, `/layanan` diarahkan 301) |
+| Diindeks search engine | Tidak (`noindex`) | Ya (`index, follow`, ada di `sitemap.xml`) |
+| CSS | Tailwind CDN (dikompilasi di browser) | CSS biasa (`css/index.css` + `css/layanan.css`) |
+
+### Task 1 — Perbaiki title dan meta description
+
+- [`layanan/index.html` baris 11](../layanan/index.html#L11): `<title>Layanan & Harga Praktik Kesehatan | NAKESA</title>`, 42 karakter: topik halaman di depan, nama situs di belakang, dan tidak sama dengan title halaman lain.
+- [Baris 12](../layanan/index.html#L12): meta description 157 karakter yang merangkum isi halaman (jenis layanan, tarif, dan durasi), di bawah batas yang biasanya terlihat utuh di hasil pencarian.
+- [Baris 22](../layanan/index.html#L22): tag Open Graph (`og:title`, `og:description`, `og:url`) untuk pratinjau saat link dibagikan, misalnya di WhatsApp.
+- Contoh snippet di hasil pencarian (slide 03):
+
+```
+localhost:3000 › layanan
+Layanan & Harga Praktik Kesehatan | NAKESA
+Daftar layanan dan harga praktik NAKESA: periksa kehamilan, KB, imunisasi anak, periksa bayi dan balita,
+serta nifas. Lihat tarif dan durasi sebelum booking.
+```
+
+Seperti catatan di slide, ini hanya contoh: search engine bisa memilih snippet sendiri.
+
+### Task 2 — Rapikan heading dan semantic HTML
+
+```
+<header>   logo + <nav aria-label="Navigasi utama"> (Beranda · Layanan · Cara booking)
+<main>
+  <section>  <nav class="breadcrumb">  Beranda › Layanan
+             H1  Layanan & Harga Praktik
+  <section>  H2  Daftar layanan
+             <ul> <li><article id="periksa-kehamilan">  H3 Periksa Kehamilan  … </article></li> …
+  <section>  H2  Tiga langkah memesan layanan
+             <ol> H3 Pilih layanan · H3 Pilih jadwal · H3 Datang sesuai jadwal
+</main>
+<footer>   <nav aria-label="Link footer">
+```
+
+- Tepat **satu H1** ([baris 83](../layanan/index.html#L83)), lalu H2 per bagian dan H3 per layanan, tanpa melompati tingkat.
+- [`<header>` baris 44](../layanan/index.html#L44), [`<main>` baris 73](../layanan/index.html#L73), [`<section>` daftar baris 92](../layanan/index.html#L92), [`<footer>` baris 126](../layanan/index.html#L126). Tidak ada struktur halaman yang hanya terdiri dari `<div>`.
+- Setiap layanan adalah [`<article aria-labelledby="slug-judul">`](../js/pages/layanan-publik.js#L30) dengan harga dan durasi dalam `<dl>` (pasangan label → nilai).
+- Breadcrumb ([baris 77](../layanan/index.html#L77)) dan `aria-current="page"` menunjukkan posisi halaman. Link "Langsung ke daftar layanan" membantu pengguna keyboard dan pembaca layar.
+
+### Task 3 — Gunakan URL yang deskriptif
+
+- Halaman ada di folder [`layanan/index.html`](../layanan/index.html), jadi alamatnya `http://localhost:3000/layanan/`: huruf kecil, satu kata yang menjelaskan isi, tanpa `.html` dan tanpa parameter seperti `?page=3`.
+- [`router.php` baris 18](../router.php#L18): `/layanan` (tanpa garis miring) diarahkan **301 Moved Permanently** ke `/layanan/`, supaya satu halaman hanya punya satu alamat (slide 05: "gunakan redirect saat URL berubah"). Alamat yang sama dipakai di `<link rel="canonical">` dan `sitemap.xml`.
+- Setiap layanan punya **slug** dari namanya: `Str::slug()` di [`LayananPublikController` baris 25](../laravel/app/Http/Controllers/Api/LayananPublikController.php#L25) dan [`slugify()`](../js/layanan-publik.js#L17) di frontend. "Periksa Bayi & Balita" → `periksa-bayi-balita`, dipakai sebagai `id` kartu, sehingga `http://localhost:3000/layanan/#periksa-bayi-balita` langsung menuju kartu itu ([`scrollIntoView`](../js/pages/layanan-publik.js#L93)) dan kartunya diberi garis oranye (`:target`).
+
+### Task 4 — Optimalkan gambar dan alt text
+
+Gambar layanan berasal dari upload Week 12 (`gambar_url`). Atributnya diatur [`toKartu()`](../js/layanan-publik.js#L39):
+
+| Optimasi | Isi | Alasan |
+|---|---|---|
+| `alt` | `Gambar layanan Periksa Kehamilan` ([baris 52](../js/layanan-publik.js#L52)) | Gambar memberi informasi, jadi alt-nya deskriptif; layanan tanpa gambar menampilkan kotak "Belum ada gambar" |
+| `width="480" height="360"` | [`UKURAN_GAMBAR`](../js/layanan-publik.js#L11), rasio 4:3, ditambah [`aspect-ratio: 4 / 3`](../css/layanan.css#L39) | Browser menyiapkan ruang gambar sebelum file selesai diunduh, jadi layout tidak bergeser (CLS) |
+| `loading` | 2 gambar pertama `eager` (yang pertama `fetchpriority="high"`), sisanya `lazy` ([`GAMBAR_LANGSUNG`](../js/layanan-publik.js#L14)) | Gambar yang langsung terlihat dimuat duluan; gambar di bawah baru diunduh saat hampir terlihat |
+| `decoding="async"` | [`renderKartu()`](../js/pages/layanan-publik.js#L30) | Gambar didekode tanpa menahan tampilan teks |
+| Gambar gagal dimuat | Diganti kotak "Gambar tidak tersedia" | Tidak ada ikon gambar rusak (misalnya `storage:link` belum dibuat) |
+| Format | Upload sudah dibatasi JPG/PNG/**WEBP** maks. 2 MB (Week 12) | WEBP biasanya jauh lebih kecil untuk kualitas yang sama |
+
+### Task 5 — Periksa sitemap, robots.txt, canonical, HTTPS
+
+| Komponen | File | Isi |
+|---|---|---|
+| `sitemap.xml` | [`sitemap.xml`](../sitemap.xml) | 2 halaman publik: Beranda (`/html/index.html`) dan `/layanan/`. Halaman yang butuh login sengaja tidak dicantumkan. |
+| `robots.txt` frontend | [`robots.txt`](../robots.txt) | `Allow: /`, `Disallow: /api/` (backend PHP lama), dan `Sitemap: http://localhost:3000/sitemap.xml` |
+| `robots.txt` Laravel | [`laravel/public/robots.txt`](../laravel/public/robots.txt) | `Disallow: /` untuk backend, kecuali `Allow: /api/layanan-publik` dan `/storage/layanan/`: halaman publik butuh data dan gambar dari sana untuk ditampilkan |
+| Canonical | [`layanan/index.html` baris 16](../layanan/index.html#L16), [`html/index.html`](../html/index.html) | Alamat utama setiap halaman publik, sama dengan `<loc>` di sitemap |
+| `noindex` | [`html/layanan-api.html` baris 9](../html/layanan-api.html#L9), [`laravel/resources/views/layouts/app.blade.php` baris 8](../laravel/resources/views/layouts/app.blade.php#L8) | Halaman kerja staf dan admin tidak muncul di hasil pencarian |
+| HTTPS | — | Di laptop masih `http://localhost`. Saat deployment (Week 15), canonical, sitemap, dan robots diganti ke domain `https://`, dan HTTP diarahkan ke HTTPS. |
+
+- `robots.txt` hanya instruksi untuk crawler yang patuh, **bukan pengaman** (slide 07). Data tetap dilindungi JWT.
+- **Temuan keamanan saat audit:** `php -S localhost:3000 router.php` dari Week 13 ternyata ikut melayani `http://localhost:3000/laravel/.env` (berisi `APP_KEY`, `JWT_SECRET`, password database) dan `/.git/config`. [`router.php` baris 11](../router.php#L11) sekarang juga memblokir folder `laravel/` dan semua file/folder berawalan titik (404). Laravel tetap dibuka lewat `php artisan serve` di port 8000.
+
+### Task 6 — Uji performa halaman
+
+Optimasi performa yang dipasang:
+
+- **Tanpa Tailwind CDN.** Halaman lain memuat `cdn.tailwindcss.com`, yang menyusun CSS di browser setiap halaman dibuka. Halaman publik memakai CSS biasa yang sudah jadi ([`css/index.css`](../css/index.css) dari Beranda + [`css/layanan.css`](../css/layanan.css)), sehingga tidak ada JavaScript besar sebelum halaman tampil.
+- **Script `type="module"`** ([baris 38](../layanan/index.html#L38)) otomatis `defer`: HTML digambar dulu, JavaScript jalan setelahnya.
+- **`preconnect` ke Laravel API** ([baris 32](../layanan/index.html#L32)) dan server font: koneksi dibuka lebih awal, sebelum `fetch()` dijalankan.
+- **Kerangka 3 kartu** ([baris 100](../layanan/index.html#L100)) dengan ukuran sama dengan kartu asli, ditambah ukuran gambar tetap: saat data datang, isi halaman tidak meloncat (CLS).
+- **Cache jawaban API 60 detik** ([`Cache-Control: public, max-age=60`](../laravel/app/Http/Controllers/Api/LayananPublikController.php#L36)): membuka halaman lagi dalam semenit tidak perlu bertanya ke server.
+- **Kontras warna** teks abu-abu di bagian Cara booking dan footer dinaikkan dari 4,3:1 menjadi 5,6:1 ([`css/layanan.css` baris 12](../css/layanan.css#L12)), memenuhi WCAG AA.
+
+Hasil **Lighthouse** di laptop (Chrome DevTools → tab Lighthouse → Mode *Navigation*, Device *Mobile*, jendela **Incognito** supaya ekstensi Chrome tidak ikut memperlambat; Laravel API dan MySQL Laragon berjalan, 15 Desember 2026):
+
+| Halaman | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Week 13 `html/layanan-api.html` (halaman staf) | 68 | 95 | 96 | 63 |
+| **Week 14 `/layanan/`** (halaman publik) | **91** | **100** | **100** | **100** |
+
+| Metrik | Week 13 `layanan-api.html` | Week 14 `/layanan/` |
+|---|---|---|
+| First Contentful Paint (teks pertama tampil) | 3,1 s 🔴 | **1,4 s** 🟢 |
+| Largest Contentful Paint (konten utama tampil) | 3,5 s 🟠 | 3,4 s 🟠 |
+| Total Blocking Time (halaman "macet" karena JavaScript; wakil INP di Lighthouse, karena INP butuh interaksi nyata) | 🔴 buruk | 🟢 baik |
+| Cumulative Layout Shift (layout bergeser) | — | 🟢 baik |
+
+- **SEO 63 → 100:** halaman staf memang sengaja `noindex` (tidak untuk hasil pencarian), sedangkan halaman publik lolos semua pemeriksaan SEO Lighthouse (title, description, canonical, link yang bisa di-crawl, `robots.txt` valid, dll.).
+- **First Contentful Paint 3,1 s → 1,4 s** dan Total Blocking Time merah → hijau: dampak terbesar dari membuang Tailwind CDN (CSS tidak lagi disusun JavaScript di browser).
+- **Largest Contentful Paint masih ±3,4 s (oranye).** Elemen terbesarnya adalah gambar kartu pertama, dan gambar itu baru diketahui alamatnya setelah `fetch()` ke API selesai (data dirender JavaScript). Perbaikan berikutnya, di luar materi minggu ini: mengecilkan/mengubah gambar ke WEBP, atau merender data di server.
+- Angka Lighthouse berubah sedikit di setiap pengukuran, tergantung kondisi laptop. Pengukuran di jendela biasa (dengan ekstensi aktif) memberi Performance 89 untuk `/layanan/` dan 63 untuk halaman yang salah dibuka, sehingga yang dicatat adalah hasil Incognito.
+
+**Bukti otomatis:**
+
+- [`tests/seo.test.mjs`](../tests/seo.test.mjs) berisi 13 test, mengikuti audit slide 09:
+  - title unik dan relevan (30–60 karakter) dan description 70–160 karakter;
+  - `lang`, viewport, canonical, `index, follow`;
+  - tepat satu H1 lalu H2/H3; `header`, `nav`, `main`, `section`, `footer`, breadcrumb;
+  - tanpa Tailwind CDN, script module, `preconnect`; kerangka kartu;
+  - `noindex` di halaman staf; link dari Beranda;
+  - `robots.txt` (Allow, Sitemap) dan `sitemap.xml` (XML valid, hanya halaman publik, sama dengan canonical);
+  - `router.php` dijalankan sungguhan: `/layanan` → 301, `/layanan/` → 200, `/laravel/.env.example`, `/.git/config`, `/app/`, `/data/` → 404.
+- [`tests/layanan-publik.test.mjs`](../tests/layanan-publik.test.mjs) berisi 7 test: `slugify()`, `durasiText()`, `toKartu()` (alt, width/height 4:3, eager/lazy, tanpa gambar), dan `listLayananPublik()` tanpa header `Authorization`.
+- [`laravel/tests/Feature/LayananPublikTest.php`](../laravel/tests/Feature/LayananPublikTest.php) berisi 9 test: tanpa token 200, hanya kolom publik, slug, urutan, POST/PUT/PATCH/DELETE → 405 dan `/api/layanan` tetap 401, CORS untuk `localhost:3000`, `Cache-Control`, throttle (request ke-61 → 429), isi `laravel/public/robots.txt`, dan `noindex` di halaman admin.
+- Total: `php artisan test` → 71 test (Week 9–14); `node --test "tests/**/*.test.mjs"` → 110 test.
+
+### Cara menjalankan
+
+Tidak ada paket Composer/npm baru dan tidak ada migration baru. Dua terminal, sama seperti Week 13:
+
+```bash
+# Terminal 1 — Laravel API (port 8000)
+cd laravel
+php artisan serve
+
+# Terminal 2 — frontend NAKESA (port 3000), dari folder utama NAKESA
+php -S localhost:3000 router.php
+# buka http://localhost:3000/layanan/
+```
+
+Syarat dari week sebelumnya tetap berlaku: `composer install`, `php artisan jwt:secret`, `php artisan db:seed --class=UserSeeder` (Week 11), `php artisan migrate`, `php artisan storage:link` (Week 12).
+
+### Cara mendemokan
+
+Siapkan **Chrome** dengan **DevTools** terbuka, **VS Code**, dan tab kedua berisi `http://localhost:3000/html/layanan-api.html` sebagai pembanding.
+
+1. **URL (Task 3):** ketik `http://localhost:3000/layanan` → alamat berubah sendiri menjadi `/layanan/` (tab Network: `301` → `200`). Klik link "Layanan & Harga" di Beranda: halaman yang sama.
+2. **Data dari API tanpa login:** daftar layanan dengan gambar tampil tanpa login. Network: `GET http://localhost:8000/api/layanan-publik → 200`, tanpa header `Authorization`, dengan `Cache-Control: max-age=60, public`. Bandingkan dengan isi tabel `layanan` di phpMyAdmin.
+3. **Metadata (Task 1):** klik kanan → *View page source* (Ctrl+U): baris 11–22 berisi title, description, robots, canonical, dan Open Graph. Judul tab browser = title.
+4. **Struktur (Task 2):** DevTools → Elements, tunjukkan `header` → `nav` → `main` → `section` → `article` → `footer`, satu `h1`, dan `h3` per layanan.
+5. **Gambar (Task 4):** inspect satu gambar: `alt="Gambar layanan …"`, `width="480" height="360"`, `loading="lazy"` mulai kartu ketiga. Network → filter *Img*, gulir pelan-pelan: gambar di bawah baru diunduh saat mendekati layar.
+6. **Slug:** buka `http://localhost:3000/layanan/#nifas` → halaman langsung menuju kartu Nifas yang bergaris oranye.
+7. **Technical SEO (Task 5):** buka `http://localhost:3000/robots.txt`, `http://localhost:3000/sitemap.xml`, dan `http://localhost:8000/robots.txt`. Di tab `layanan-api.html`, View source: `<meta name="robots" content="noindex, nofollow">`. Buka `http://localhost:3000/laravel/.env` → 404 (sebelumnya terbuka).
+8. **Performa (Task 6):** DevTools → Lighthouse → Mobile → *Analyze page load* untuk `/layanan/`, lalu untuk `html/layanan-api.html`. Pakai jendela Incognito (Ctrl+Shift+N) dan bandingkan dengan tabel di Task 6.
+9. **Test:** `php artisan test` → 71 passed; `node --test "tests/**/*.test.mjs"` → 110 passed.
+
+### Audit SEO (checklist slide 09)
+
+Slide Week 14 tidak memuat pertanyaan review; sebagai gantinya, audit halaman `/layanan/` mengikuti checklist slide 09:
+
+| Item audit | Status | Bukti |
+|---|---|---|
+| Title unik dan relevan | ✅ | "Layanan & Harga Praktik Kesehatan \| NAKESA" (42 karakter), beda dari halaman lain |
+| Meta description sesuai konten | ✅ | 157 karakter tentang layanan, tarif, dan durasi |
+| Heading terstruktur | ✅ | 1× H1 → H2 Daftar layanan / Cara booking → H3 per layanan dan per langkah |
+| Semantic HTML digunakan | ✅ | `header`, `nav` (utama, breadcrumb, footer), `main`, `section`, `article`, `dl`, `ol`, `footer` |
+| URL mudah dibaca | ✅ | `/layanan/`, `#periksa-bayi-balita`; `/layanan` → 301 |
+| Alt text gambar tersedia | ✅ | `alt="Gambar layanan <nama>"`; tanpa gambar → kotak teks |
+| Sitemap & robots.txt diperiksa | ✅ | `sitemap.xml`, `robots.txt` frontend dan Laravel |
+| Canonical & HTTPS diperiksa | ✅ / ⏭️ | Canonical ada; HTTPS menunggu deployment Week 15 |
+| Gambar dan aset dioptimalkan | ✅ | width/height, lazy, eager untuk gambar pertama, tanpa Tailwind CDN, cache API 60 detik |
+| Performa diuji | ✅ | Lighthouse Incognito: Performance 68 → 91, SEO 63 → 100, FCP 3,1 s → 1,4 s (tabel di Task 6) |
+
+**Apa yang berubah ketika halaman Layanan NAKESA dioptimalkan untuk SEO?** Sebelumnya data layanan hanya bisa dilihat staf yang login, di halaman yang tidak punya alamat publik. Sekarang ada halaman `/layanan/` yang bisa ditemukan (sitemap, robots, link dari Beranda), dipahami (title, description, heading, semantic HTML, alt), dan dibuka dengan cepat dan stabil (CSS tanpa CDN, ukuran gambar tetap, lazy loading). Halaman staf ditandai `noindex`, sehingga yang muncul di hasil pencarian hanya halaman untuk pasien.
+
+### Definition of Done Sprint 12
+
+- [x] Metadata sesuai isi halaman
+- [x] Struktur HTML dapat ditinjau (heading dan semantic HTML)
+- [x] Halaman program (Layanan) menggunakan data API (`GET /api/layanan-publik`)
+- [x] Aset dan performa telah diperiksa (Lighthouse)
+- [ ] Perubahan sudah di-commit dan di-push
+
+### Catatan / batasan
+
+- **Data dirender JavaScript.** Search engine modern menjalankan JavaScript sebelum mengindeks, tetapi prosesnya bisa lebih lambat daripada HTML yang sudah berisi data. Title, description, heading, dan teks pengantar sudah ada di HTML tanpa JavaScript, dan `<noscript>` memberi pesan kalau JavaScript mati.
+- **Belum ada halaman detail per layanan.** Setiap layanan punya alamat `#slug` di satu halaman, bukan halaman sendiri (misalnya `/layanan/nifas/`), karena frontend ini berupa file statis tanpa server render.
+- **Alamat masih `localhost`.** Canonical, sitemap, dan `robots.txt` memakai `http://localhost:3000`; diganti domain `https://` saat deployment (Week 15).
+- **Gambar tidak diubah ke WEBP otomatis.** Upload sudah menerima WEBP, tetapi gambar JPG/PNG disimpan apa adanya. Konversi atau resize otomatis membutuhkan ekstensi GD/Imagick.
+- **`/api/layanan-publik` terbuka untuk umum.** Isinya memang informasi publik dan hanya bisa dibaca; throttle 60 request per menit membatasi penyalahgunaan.
+- Halaman staf dan halaman lain NAKESA (Week 1–13) masih memakai Tailwind CDN; optimasi Week 14 difokuskan pada halaman publik.
+- **`check-refs.mjs` disesuaikan:** slide `week14.html` berisi contoh kode `src="gedung.webp"` sebagai teks, jadi file slide `Weekly Task/weekN.html` tidak ikut diperiksa. Pengecekan folder `View/` juga kini mengenali path Windows (`php\View\…`), sehingga `node .github/scripts/check-refs.mjs` di laptop Windows tidak lagi salah melaporkan `practice-page.php`.
+
+**Referensi:** [Google Search Central — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [Google — Title links](https://developers.google.com/search/docs/appearance/title-link), [Google — Meta description / snippets](https://developers.google.com/search/docs/appearance/snippet), [Google — Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Google — robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [Google — Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), [Google — JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [web.dev — Core Web Vitals](https://web.dev/articles/vitals), [web.dev — Browser-level image lazy loading](https://web.dev/articles/browser-level-image-lazy-loading), [MDN — `<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [WCAG 2.2 — Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).

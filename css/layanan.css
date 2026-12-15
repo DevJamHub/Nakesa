@@ -1,0 +1,66 @@
+/* Week 14 · SEO & Frontend Optimization — halaman publik Layanan & Harga (layanan/index.html).
+   Dipakai bersama css/index.css (warna, header, tombol, footer). CSS biasa, tanpa Tailwind CDN. */
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 50; padding: 10px 14px; border-radius: 8px;
+  color: #fff; background: var(--accent); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+/* Aksesibilitas: di latar --soft (bagian Cara booking dan footer), abu-abu bawaan hanya berkontras 4,3:1.
+   Di halaman ini dibuat sedikit lebih gelap supaya memenuhi WCAG AA (minimal 4,5:1). Mode gelap sudah cukup. */
+:root:not([data-theme='dark']) .section-soft,
+:root:not([data-theme='dark']) .site-footer { --muted: #62615b; }
+
+.layanan-hero { padding: 48px 0 8px; }
+.layanan-hero h1 { font: 500 clamp(2.2rem, 4.6vw, 3.4rem)/1.08 var(--serif); letter-spacing: -0.025em; }
+.layanan-hero .lead { max-width: 640px; margin-top: 14px; color: var(--muted); font-size: 1.08rem; }
+
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 0.9rem; color: var(--muted); }
+.breadcrumb li + li::before { content: '›'; margin-right: 6px; }
+.breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+.layanan-section { padding-top: 40px; }
+.layanan-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.layanan-count { color: var(--body); background: var(--raised); } /* kontras teks cukup (WCAG AA) di mode terang dan gelap */
+.layanan-heading h2 { font: 500 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--serif); }
+
+.layanan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.layanan-grid > li { display: flex; }
+
+.layanan-card {
+  display: flex; flex-direction: column; width: 100%; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
+  scroll-margin-top: 84px; /* /layanan/#nifas: kartu tidak tertutup header yang menempel di atas */
+}
+.layanan-card:target, .layanan-card.is-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--clay-soft); }
+
+/* Gambar 4:3. width/height di <img> + aspect-ratio di sini = ruang gambar sudah disiapkan (tidak ada layout shift). */
+.layanan-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--raised); }
+.layanan-img-kosong { display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }
+
+.layanan-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+.layanan-body h3 { font: 600 1.25rem/1.25 var(--serif); }
+.layanan-desc { color: var(--muted); font-size: 0.95rem; }
+.layanan-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: auto 0 0; padding-top: 12px; }
+.layanan-meta div { padding: 8px 12px; border-radius: 10px; background: var(--soft); }
+.layanan-meta dt { color: var(--body); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.layanan-meta dd { margin: 0; color: var(--ink); font-weight: 600; }
+
+.layanan-status[hidden] { display: none; }
+.layanan-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--raised); }
+
+/* Kerangka saat memuat: ukurannya sama dengan kartu asli. */
+.layanan-skeleton { flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.layanan-skeleton .layanan-body span { display: block; height: 14px; border-radius: 6px; background: var(--raised); animation: skeleton 1.2s ease-in-out infinite; }
+.layanan-skeleton .layanan-body span:first-child { width: 60%; height: 20px; }
+.layanan-skeleton .layanan-body span:last-child { width: 40%; margin-top: 28px; }
+@keyframes skeleton { 50% { opacity: 0.45; } }
+
+.steps-card h3 { color: var(--ink); font-size: 1rem; font-weight: 600; }
+
+@media (max-width: 960px) { .layanan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .layanan-grid { grid-template-columns: 1fr; }
+  .layanan-hero { padding-top: 32px; }
+}

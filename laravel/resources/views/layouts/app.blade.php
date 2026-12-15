@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf9f5">
+  {{-- Week 14: halaman admin CRUD tidak untuk hasil pencarian. Halaman publiknya: frontend /layanan/. --}}
+  <meta name="robots" content="noindex, nofollow">
   <title>@yield('title') · NAKESA</title>
   {{-- Tailwind Play CDN, sama seperti halaman NAKESA lain (tanpa build step). Warna dan font mengikuti js/tailwind-setup.js. --}}
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>

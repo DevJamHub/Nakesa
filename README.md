@@ -143,6 +143,6 @@ Tugas mingguan dikerjakan **satu week per putaran**: selesaikan satu week, **waj
 
 ## Dokumentasi tugas
 
-- [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md): analisis tiap task dan cara mendemokannya (Week 1–12).
+- [`Weekly Task/Weekly Task.md`](Weekly%20Task/Weekly%20Task.md): analisis tiap task dan cara mendemokannya (Week 1–14).
 - [`Weekly Task/README.md`](Weekly%20Task/README.md): aturan kerja mingguan (satu week → commit manual → push) dan status tiap week.
 - [`AGENTS.md`](AGENTS.md): aturan yang sama untuk AI agent (Claude Code, Codex, Copilot, Cursor), termasuk larangan commit/push otomatis.

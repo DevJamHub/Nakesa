@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LayananController;
+use App\Http\Controllers\Api\LayananPublikController;
 use Illuminate\Support\Facades\Route;
 
 // Week 10 · Task 03 — RESTful API Layanan.
@@ -30,3 +31,11 @@ Route::post('login', [AuthController::class, 'login'])->name('api.login');
 Route::middleware('jwt')->group(function () {
     Route::apiResource('layanan', LayananController::class)->names('api.layanan');
 });
+
+// Week 14 — SEO & Frontend Optimization. Halaman publik "Layanan & Harga" (frontend /layanan/) dibaca pasien
+// dan search engine tanpa login, jadi datanya diambil dari endpoint baca-saja yang terbuka:
+//   GET        /api/layanan-publik     api.layanan-publik   LayananPublikController  TERBUKA, maks. 60 request/menit
+// Tambah/ubah/hapus tetap lewat /api/layanan di atas, yang dilindungi JWT.
+Route::get('layanan-publik', [LayananPublikController::class, 'index'])
+    ->middleware('throttle:60,1')
+    ->name('api.layanan-publik');

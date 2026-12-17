@@ -1,2 +1,13 @@
+# Week 14 — robots.txt untuk Laravel (http://localhost:8000).
+# Server ini adalah backend: REST API (/api) dan halaman admin CRUD (/layanan), jadi tidak perlu di-crawl.
+# Halaman yang ingin ditemukan search engine ada di frontend: http://localhost:3000/layanan/
+# (lihat robots.txt dan sitemap.xml di folder utama NAKESA).
+#
+# Dua pengecualian: halaman publik itu mengambil datanya dari /api/layanan-publik dan menampilkan gambar dari
+# /storage/layanan/. Search engine yang menjalankan JavaScript perlu mengambil keduanya untuk melihat isi halaman.
+#
+# Catatan: robots.txt hanya instruksi untuk crawler, BUKAN pengaman. Data tetap dilindungi JWT.
 User-agent: *
-Disallow:
+Allow: /api/layanan-publik
+Allow: /storage/layanan/
+Disallow: /

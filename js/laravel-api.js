@@ -207,6 +207,14 @@ export function createLaravelApi({
     deleteLayanan(id) {
       return request('DELETE', `layanan/${id}`);
     },
+
+    /**
+     * Week 14: GET /api/layanan-publik → array layanan untuk halaman publik /layanan/ (tanpa token).
+     * Isinya hanya kolom publik: id, slug, nama, deskripsi, harga, durasi_menit, gambar_url.
+     */
+    async listLayananPublik() {
+      return (await request('GET', 'layanan-publik', { auth: false })).data;
+    },
   };
 }
 

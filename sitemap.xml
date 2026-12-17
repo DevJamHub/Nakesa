@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Week 14 — daftar halaman publik NAKESA yang ingin ditemukan search engine.
+     Halaman yang butuh login (dashboard, pasien, layanan-api, dll.) sengaja tidak dicantumkan.
+     Alamat masih localhost; saat deployment (Week 15) diganti domain HTTPS yang sebenarnya. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://localhost:3000/html/index.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:3000/layanan/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+</urlset>

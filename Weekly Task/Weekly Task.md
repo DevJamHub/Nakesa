@@ -3,22 +3,24 @@
 Catatan dan analisis tugas mingguan mata kuliah **Pemrograman Web**, diterapkan ke aplikasi NAKESA (manajemen praktik mandiri tenaga kesehatan).
 Di slide, contoh latihannya memakai aplikasi *PresidentKu*; di sini setiap task diterapkan ke NAKESA.
 
-| Week | Materi | Diterapkan di NAKESA |
-|---|---|---|
-| [1](#week-1--kickoff-define-your-product) | Kickoff: Define Your Product | Product Canvas, repository GitHub, halaman pertama |
-| [2](#week-2--html--css-sprint-01) | HTML & CSS | 18 halaman HTML semantic + responsive |
-| [3](#week-3--javascript-dom--tailwind-sprint-02) | JavaScript, DOM & Tailwind | Interaksi halaman Keuangan, Tailwind, JavaScript Beranda |
-| [4](#week-4--rest-api--fetch-api-sprint-03) | REST API & Fetch API | Libur nasional di Beranda + semua data lewat `fetch` |
-| [5](#week-5--php-prosedural-sprint-04) | PHP Prosedural (server-side) | Halaman Profil Praktik dan Fitur & Profesi dibuat PHP |
-| [6](#week-6--php-oop-sprint-05) | PHP OOP | Class Model aplikasi + object profil praktik |
-| [7](#week-7--mvc-sprint-06) | MVC | Model / View / Controller untuk aplikasi dan profil praktik |
-| 8 | — | Tidak ada materi/tugas (di slide Week 9, urutan materinya Week 7 → Week 9) |
-| [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | CRUD Layanan & Harga dengan Laravel + MySQL |
-| [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
-| [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
-| [12](#week-12--file-storage--file-upload-sprint-10) | File Storage & File Upload | Gambar layanan: kolom `gambar`, upload + validasi (gambar, maks. 2 MB), file di `storage/app/public/layanan`, tampil di daftar Layanan |
-| [13](#week-13--cors--api-integration-sprint-11) | CORS & API Integration | `config/cors.php` untuk origin `localhost:3000`; halaman frontend `html/layanan-api.html`: login JWT + CRUD Layanan lewat `/api/layanan` |
-| [14](#week-14--seo--frontend-optimization-sprint-12) | SEO & Frontend Optimization | Halaman publik `/layanan/` dari `GET /api/layanan-publik`: title/meta, heading & semantic HTML, URL deskriptif, gambar (alt, ukuran, lazy), `robots.txt`, `sitemap.xml`, canonical, uji Lighthouse |
+| Week | Materi | Dikerjakan | Diterapkan di NAKESA |
+|---|---|---|---|
+| [1](#week-1--kickoff-define-your-product) | Kickoff: Define Your Product | Sigit & Bayhaqy | Product Canvas, repository GitHub, halaman pertama |
+| [2](#week-2--html--css-sprint-01) | HTML & CSS | Bayhaqy | 18 halaman HTML semantic + responsive |
+| [3](#week-3--javascript-dom--tailwind-sprint-02) | JavaScript, DOM & Tailwind | Bayhaqy | Interaksi halaman Keuangan, Tailwind, JavaScript Beranda |
+| [4](#week-4--rest-api--fetch-api-sprint-03) | REST API & Fetch API | Bayhaqy | Libur nasional di Beranda + semua data lewat `fetch` |
+| [5](#week-5--php-prosedural-sprint-04) | PHP Prosedural (server-side) | Sigit (Profil Praktik), Bayhaqy (Fitur & Profesi) | Halaman Profil Praktik dan Fitur & Profesi dibuat PHP |
+| [6](#week-6--php-oop-sprint-05) | PHP OOP | Sigit | Class Model aplikasi + object profil praktik |
+| [7](#week-7--mvc-sprint-06) | MVC | Sigit | Model / View / Controller untuk aplikasi dan profil praktik |
+| 8 | — | — | Tidak ada materi/tugas (di slide Week 9, urutan materinya Week 7 → Week 9) |
+| [9](#week-9--laravel--crud--database-sprint-07) | Laravel + CRUD + Database | Sigit | CRUD Layanan & Harga dengan Laravel + MySQL |
+| [10](#week-10--controller-routing--validation-sprint-08) | Controller, Routing & Validation | Bayhaqy | CRUD Layanan lewat Controller, validasi `LayananRequest`, REST API `/api/layanan` |
+| [11](#week-11--jwt-authentication-sprint-09) | JWT Authentication | Bayhaqy | Login `POST /api/login` → JWT, `/api/layanan` dilindungi JWT middleware, diuji di Postman |
+| [12](#week-12--file-storage--file-upload-sprint-10) | File Storage & File Upload | Bayhaqy | Gambar layanan: kolom `gambar`, upload + validasi (gambar, maks. 2 MB), file di `storage/app/public/layanan`, tampil di daftar Layanan |
+| [13](#week-13--cors--api-integration-sprint-11) | CORS & API Integration | Sigit | `config/cors.php` untuk origin `localhost:3000`; halaman frontend `html/layanan-api.html`: login JWT + CRUD Layanan lewat `/api/layanan` |
+| [14](#week-14--seo--frontend-optimization-sprint-12) | SEO & Frontend Optimization | Bayhaqy | Halaman publik `/layanan/` dari `GET /api/layanan-publik`: title/meta, heading & semantic HTML, URL deskriptif, gambar (alt, ukuran, lazy), `robots.txt`, `sitemap.xml`, canonical, uji Lighthouse |
+
+Kolom **Dikerjakan** diambil dari GitHub: assignee issue di milestone Week 1–7 (bagian Fitur & Profesi di Week 5 dari PR #74), dan pembuat pull request Week 9–14 (#90–#95).
 
 ### Menjalankan aplikasi NAKESA (untuk demo Week 1–7)
 

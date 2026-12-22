@@ -6,4 +6,4 @@
 .DS_Store
 
 # Data yang tersimpan saat aplikasi dipakai (akun, pasien, …). Data awal ada di app/data/contoh/.
-data/
+/data/

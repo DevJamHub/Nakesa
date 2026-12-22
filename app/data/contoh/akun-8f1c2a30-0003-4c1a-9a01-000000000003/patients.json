@@ -1,0 +1,62 @@
+[
+    {
+        "id": "cc2566e9-ea88-4bca-bc57-f67656deb25b",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "full_name": "Ani Wulandari",
+        "gender": "P",
+        "birth_date": "1995-04-12",
+        "phone": "0857-2000-1001",
+        "address": "Jl. Kenanga 3, Sleman",
+        "notes": null,
+        "created_at": "hari-2 10:00",
+        "updated_at": "hari-2 10:00"
+    },
+    {
+        "id": "b518d62d-ee94-44e9-b441-c0c97251c6ee",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "full_name": "Rudi Hartono",
+        "gender": "L",
+        "birth_date": "1988-09-30",
+        "phone": "0857-2000-1002",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-3 10:00",
+        "updated_at": "hari-3 10:00"
+    },
+    {
+        "id": "3f90593c-d86e-4ec5-b57e-bcd0ca9d4832",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "full_name": "Lina Marlina",
+        "gender": "P",
+        "birth_date": "2001-01-22",
+        "phone": "0857-2000-1003",
+        "address": "Jl. Anggrek 7, Depok",
+        "notes": null,
+        "created_at": "hari-34 10:00",
+        "updated_at": "hari-34 10:00"
+    },
+    {
+        "id": "29ae0bbc-b35f-4930-93ca-d09464f3a6a3",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "full_name": "Joko Susilo",
+        "gender": "L",
+        "birth_date": "1972-06-05",
+        "phone": "0857-2000-1004",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-31 10:00",
+        "updated_at": "hari-31 10:00"
+    },
+    {
+        "id": "bea5d768-a141-45e7-903f-ec99e51d1557",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "full_name": "Putri Ayu",
+        "gender": "P",
+        "birth_date": "2019-11-17",
+        "phone": "0857-2000-1005",
+        "address": "Jl. Mawar 1, Sleman",
+        "notes": null,
+        "created_at": "hari-28 10:00",
+        "updated_at": "hari-28 10:00"
+    }
+]

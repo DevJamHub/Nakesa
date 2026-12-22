@@ -1,0 +1,38 @@
+[
+    {
+        "id": "64208fa0-b842-47eb-ac18-41157be723e5",
+        "practice_id": "fde1f2d6-ca05-42c1-b273-5e50249a1ddc",
+        "name": "Konseling",
+        "description": null,
+        "price": 200000,
+        "duration_minutes": 60,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "ca28d445-b26f-43fe-b91f-d068b9593e63",
+        "practice_id": "fde1f2d6-ca05-42c1-b273-5e50249a1ddc",
+        "name": "Asesmen",
+        "description": null,
+        "price": 350000,
+        "duration_minutes": 90,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "4ba86e62-b466-4951-8a84-34149918a494",
+        "practice_id": "fde1f2d6-ca05-42c1-b273-5e50249a1ddc",
+        "name": "Konsultasi Online",
+        "description": null,
+        "price": 150000,
+        "duration_minutes": 45,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

@@ -1,0 +1,292 @@
+[
+    {
+        "id": "890ef30c-3500-4566-bbc8-bce9f006e2d9",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-39",
+        "created_at": "hari-39 18:00"
+    },
+    {
+        "id": "e15795cc-c269-489a-bff0-c4dacc9e5a3b",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "0027625c-a862-474f-8ed5-83202cd9865b",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-33",
+        "created_at": "hari-33 18:00"
+    },
+    {
+        "id": "c8962bef-27e9-453f-bf53-ffb5bca86584",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-32",
+        "created_at": "hari-32 18:00"
+    },
+    {
+        "id": "d0fd4612-3feb-4d83-809d-7ef0e1d0e65d",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-31",
+        "created_at": "hari-31 18:00"
+    },
+    {
+        "id": "d7b2c524-2b7c-47b8-b78d-16bb3d2a8bd0",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Surat Keterangan Sehat",
+        "note": null,
+        "occurred_on": "hari-29",
+        "created_at": "hari-29 18:00"
+    },
+    {
+        "id": "59544afa-742e-4c9c-8a5b-79f9a2dae512",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Umum",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "feed01d9-235a-43aa-b23b-b28c44299c9c",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "b06541c4-f85c-43cd-88b7-e9d6096edee9",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Umum",
+        "note": null,
+        "occurred_on": "hari-26",
+        "created_at": "hari-26 18:00"
+    },
+    {
+        "id": "c1f62327-6aaf-4ce0-ae1b-637bc4a4dcdf",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 75000,
+        "category": "Surat Keterangan Sehat",
+        "note": null,
+        "occurred_on": "hari-25",
+        "created_at": "hari-25 18:00"
+    },
+    {
+        "id": "25ee6be1-bd34-4828-b850-d2e44ba5d075",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-24",
+        "created_at": "hari-24 18:00"
+    },
+    {
+        "id": "7e06feb9-28e9-433e-9b8f-74900b28922b",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 160000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-21",
+        "created_at": "hari-21 18:00"
+    },
+    {
+        "id": "a34fa45a-9139-4a98-99f9-e654c7633857",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Umum",
+        "note": null,
+        "occurred_on": "hari-20",
+        "created_at": "hari-20 18:00"
+    },
+    {
+        "id": "8613fc66-a5ef-4773-b058-e8ceada34f15",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-19",
+        "created_at": "hari-19 18:00"
+    },
+    {
+        "id": "8cd642c0-b48c-447e-85a1-66af29175239",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Alat & Bahan",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "3853f837-8fcf-40b7-a4ae-212b97a7537a",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-17",
+        "created_at": "hari-17 18:00"
+    },
+    {
+        "id": "80a04ce1-2177-4b44-b9d5-8aa153e00fab",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-15",
+        "created_at": "hari-15 18:00"
+    },
+    {
+        "id": "74546f9e-8aa1-4b79-99ee-4240a05a876d",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-14",
+        "created_at": "hari-14 18:00"
+    },
+    {
+        "id": "9ae0517c-ccc0-4949-a7bf-3941d8a25df9",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-13",
+        "created_at": "hari-13 18:00"
+    },
+    {
+        "id": "bfe0cb41-aab3-48fe-a5d6-3dfcb3ded690",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Surat Keterangan Sehat",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "84de611a-caa2-43a1-bd30-a1c4439927d4",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Beli Obat",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "d7c07f61-2028-40c3-95cc-88cc45c50020",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Umum",
+        "note": null,
+        "occurred_on": "hari-8",
+        "created_at": "hari-8 18:00"
+    },
+    {
+        "id": "9c452f1f-ad8b-4eb1-b55d-8ca7991ccefe",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Surat Keterangan Sehat",
+        "note": null,
+        "occurred_on": "hari-6",
+        "created_at": "hari-6 18:00"
+    },
+    {
+        "id": "fc3024ea-fc87-4008-9b56-d3560cb92167",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-5",
+        "created_at": "hari-5 18:00"
+    },
+    {
+        "id": "52d12b7c-8f89-4884-9e14-5184ffd64664",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-4",
+        "created_at": "hari-4 18:00"
+    },
+    {
+        "id": "7f15ac63-3bfb-479d-9161-98b7acd04d5d",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-3",
+        "created_at": "hari-3 18:00"
+    },
+    {
+        "id": "6d5fd276-42d8-4e9c-bfe5-89fcc87dc937",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cek Kesehatan",
+        "note": null,
+        "occurred_on": "hari-2",
+        "created_at": "hari-2 18:00"
+    },
+    {
+        "id": "927458f9-23c4-4fd9-868a-eeeeb92b03a3",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "masuk",
+        "amount": 240000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    },
+    {
+        "id": "5c952b08-03f9-4349-9992-c4a395e564a0",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    }
+]

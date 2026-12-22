@@ -1,0 +1,74 @@
+[
+    {
+        "id": "1884e72c-9b72-4dbc-b1dd-b95324dd8ca4",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "54a7725e-37ba-4817-b802-f49dbe786029",
+        "batch_number": "B2400",
+        "expires_on": "hari+400",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 700,
+        "received_on": "hari-45",
+        "quantity": 110,
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "88d6ed69-c11a-493f-bb3d-9de58acd66b2",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "db8968a9-627c-487e-992f-a7a6dc233de0",
+        "batch_number": "B2410",
+        "expires_on": "hari+200",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 1050,
+        "received_on": "hari-45",
+        "quantity": 18,
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "8c6ab974-5e52-43d6-adc1-5f6a442d11dc",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "f4f86bf9-e6e4-4665-942e-02c8e78dbfa6",
+        "batch_number": "B2420",
+        "expires_on": "hari+60",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 560,
+        "received_on": "hari-45",
+        "quantity": 90,
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "b0378d92-f54d-41cc-95a5-ef8aea7275ab",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "2ff578f4-7690-46a0-86fd-5c31dd672830",
+        "batch_number": "B2430",
+        "expires_on": "hari+300",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 1750,
+        "received_on": "hari-45",
+        "quantity": 40,
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "091121dd-c6aa-4464-832c-902b3a1895a8",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "2ff578f4-7690-46a0-86fd-5c31dd672830",
+        "batch_number": "B2431",
+        "expires_on": "hari-5",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 1750,
+        "received_on": "hari-35",
+        "quantity": 10,
+        "created_at": "hari-35 11:00"
+    },
+    {
+        "id": "595b14b5-f687-4479-8aa2-6d8bf6512f5c",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "medicine_id": "140ec6be-602a-41af-8ed2-d0f0b3c635fa",
+        "batch_number": "B2450",
+        "expires_on": "hari+500",
+        "supplier_id": "fca27534-3058-46ee-be3f-fe32d7d746d2",
+        "buy_price": 350,
+        "received_on": "hari-45",
+        "quantity": 60,
+        "created_at": "hari-45 11:00"
+    }
+]

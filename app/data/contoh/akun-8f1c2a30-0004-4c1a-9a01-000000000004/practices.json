@@ -1,0 +1,22 @@
+[
+    {
+        "id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "booking_slug": "rawat-luka-home-care-budi",
+        "name": "Rawat Luka & Home Care Budi",
+        "specialty": null,
+        "address": "Jl. Magelang Km 5, Sleman",
+        "phone": "0812-1111-2004",
+        "is_open": true,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "hari-48 09:10",
+        "updated_at": "hari-48 09:10"
+    }
+]

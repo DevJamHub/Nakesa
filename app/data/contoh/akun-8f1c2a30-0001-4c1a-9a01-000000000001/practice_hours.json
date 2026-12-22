@@ -1,0 +1,66 @@
+[
+    {
+        "id": "669af086-fd83-4ac4-a379-948cc6cec404",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 1,
+        "opens_at": "08:00:00",
+        "closes_at": "12:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "dcbdd0d6-4c8c-4e40-9aa0-78deb21b7610",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 1,
+        "opens_at": "16:00:00",
+        "closes_at": "20:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "97fbd74f-59e0-40ac-85ac-9c2c30c3541c",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 2,
+        "opens_at": "08:00:00",
+        "closes_at": "12:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "73db31ed-3fb2-4822-baaf-fc92f84246ac",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 3,
+        "opens_at": "08:00:00",
+        "closes_at": "12:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "3d8d17d8-f290-410e-9199-5a0f08ee6b65",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 3,
+        "opens_at": "16:00:00",
+        "closes_at": "20:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "b8109d5a-71bd-49d4-8cc7-b334710e978b",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 4,
+        "opens_at": "16:00:00",
+        "closes_at": "20:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "beca47ec-604c-4914-9d7a-736188553177",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 5,
+        "opens_at": "08:00:00",
+        "closes_at": "11:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "5cdafe79-e7b8-4207-b407-db59bb81cbd7",
+        "owner_id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "day_of_week": 6,
+        "opens_at": "08:00:00",
+        "closes_at": "12:00:00",
+        "created_at": "hari-59 09:00"
+    }
+]

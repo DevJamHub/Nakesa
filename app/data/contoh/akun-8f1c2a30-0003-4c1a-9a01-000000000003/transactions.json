@@ -1,0 +1,292 @@
+[
+    {
+        "id": "cbead63c-55dd-4a52-be0f-f696cafe876b",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 100000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari-40",
+        "created_at": "hari-40 18:00"
+    },
+    {
+        "id": "e50c545b-35a4-4fb5-8834-788a2afa8878",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 900000,
+        "category": "Cabut Gigi",
+        "note": null,
+        "occurred_on": "hari-37",
+        "created_at": "hari-37 18:00"
+    },
+    {
+        "id": "688601ea-5356-4be9-8949-70bf698b8888",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 250000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "6f77043a-e1f6-42d5-9f22-3b2657c46348",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "c3c4eb69-a575-4bd2-82a1-7109780ceaa5",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 100000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari-35",
+        "created_at": "hari-35 18:00"
+    },
+    {
+        "id": "c6960c5d-9256-4842-a5c6-4f86007e7f02",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 200000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari-31",
+        "created_at": "hari-31 18:00"
+    },
+    {
+        "id": "a225a899-de12-4332-9d61-ba5d3f318c1f",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-29",
+        "created_at": "hari-29 18:00"
+    },
+    {
+        "id": "fda48a4d-4754-43b8-a099-7d54a73fec78",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 600000,
+        "category": "Cabut Gigi",
+        "note": null,
+        "occurred_on": "hari-28",
+        "created_at": "hari-28 18:00"
+    },
+    {
+        "id": "42ad38bd-0a61-4b09-90cc-86483d3ae121",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Scaling",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "c24062c6-63d2-428b-bff0-fe64492017ce",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Beli Obat",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "9ed33ae3-feee-4e4c-b864-d3d68f6565af",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 700000,
+        "category": "Scaling",
+        "note": null,
+        "occurred_on": "hari-25",
+        "created_at": "hari-25 18:00"
+    },
+    {
+        "id": "44289411-46fc-45f9-a67f-6f64b7b5e5e0",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-24",
+        "created_at": "hari-24 18:00"
+    },
+    {
+        "id": "207244bb-041e-49fb-8094-383a7b7680f1",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-23",
+        "created_at": "hari-23 18:00"
+    },
+    {
+        "id": "8083e671-103c-4d02-a5a6-fadd3665f132",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 700000,
+        "category": "Scaling",
+        "note": null,
+        "occurred_on": "hari-21",
+        "created_at": "hari-21 18:00"
+    },
+    {
+        "id": "0d047a24-fe02-49c2-9fe7-f94b14e07790",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 250000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-20",
+        "created_at": "hari-20 18:00"
+    },
+    {
+        "id": "6a4ee720-e05a-4fa3-8221-bf42c733da68",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cabut Gigi",
+        "note": null,
+        "occurred_on": "hari-19",
+        "created_at": "hari-19 18:00"
+    },
+    {
+        "id": "3976c43c-a360-4a9f-b705-c7fd7c08fe26",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "89db011c-2d4a-4142-8283-4ae512377c89",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 250000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-17",
+        "created_at": "hari-17 18:00"
+    },
+    {
+        "id": "ffc4ad36-0b37-455d-8411-14ee760403ec",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 350000,
+        "category": "Scaling",
+        "note": null,
+        "occurred_on": "hari-15",
+        "created_at": "hari-15 18:00"
+    },
+    {
+        "id": "ffb52d92-b628-4509-8d69-e9a394d67249",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cabut Gigi",
+        "note": null,
+        "occurred_on": "hari-14",
+        "created_at": "hari-14 18:00"
+    },
+    {
+        "id": "bf92cc3a-e65d-4d79-a000-7e161c31c936",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-13",
+        "created_at": "hari-13 18:00"
+    },
+    {
+        "id": "36b97ded-9ed7-4802-bae0-4ba5e79e8d31",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 250000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-12",
+        "created_at": "hari-12 18:00"
+    },
+    {
+        "id": "9934bca9-4e94-4b99-b313-6ec640ebe241",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 200000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "b261263a-18cf-47a9-b98a-c9d66a0bd480",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "88e07603-e4cb-498e-bdc6-d650fa4825b4",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Cabut Gigi",
+        "note": null,
+        "occurred_on": "hari-7",
+        "created_at": "hari-7 18:00"
+    },
+    {
+        "id": "f41e7539-cb10-477d-873b-435067ad7008",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Tambal Gigi",
+        "note": null,
+        "occurred_on": "hari-4",
+        "created_at": "hari-4 18:00"
+    },
+    {
+        "id": "97c8d274-d397-41bd-a5af-6b67bf311772",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari-3",
+        "created_at": "hari-3 18:00"
+    },
+    {
+        "id": "6b077e0a-33fc-4a12-a67f-ba3cff9f6ba2",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "masuk",
+        "amount": 200000,
+        "category": "Periksa Gigi",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    },
+    {
+        "id": "b287fb04-5bd1-470f-bd1f-f4d3f7162727",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    }
+]

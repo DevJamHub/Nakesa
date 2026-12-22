@@ -1,0 +1,302 @@
+[
+    {
+        "id": "1a873d85-8498-4edc-b793-d7616beab784",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Suntik / Injeksi",
+        "note": null,
+        "occurred_on": "hari-39",
+        "created_at": "hari-39 18:00"
+    },
+    {
+        "id": "d820b42a-6cdf-47c2-acb9-ac51df9f89b6",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 60000,
+        "category": "Cek Tensi & Gula Darah",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "a971d5f7-6890-4141-a15e-61fa83b092d3",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "keluar",
+        "amount": 150000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "8773fdc0-6165-419f-87ec-1b3d53a5cfab",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Suntik / Injeksi",
+        "note": null,
+        "occurred_on": "hari-35",
+        "created_at": "hari-35 18:00"
+    },
+    {
+        "id": "bb671e44-ef79-4fdc-9d2e-e1e3f06e25ba",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 90000,
+        "category": "Cek Tensi & Gula Darah",
+        "note": null,
+        "occurred_on": "hari-34",
+        "created_at": "hari-34 18:00"
+    },
+    {
+        "id": "e60e10e9-acab-472b-b0b2-d3655f62b48a",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-32",
+        "created_at": "hari-32 18:00"
+    },
+    {
+        "id": "b05b3fc7-3ee4-4827-bc61-3687245d4b05",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-31",
+        "created_at": "hari-31 18:00"
+    },
+    {
+        "id": "28820d2e-2797-4291-8b64-0fcf8623a60f",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 90000,
+        "category": "Cek Tensi & Gula Darah",
+        "note": null,
+        "occurred_on": "hari-29",
+        "created_at": "hari-29 18:00"
+    },
+    {
+        "id": "8c9052a3-3069-49b9-a094-2eab6a209cd3",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "4c6778f2-1a1c-4424-834b-ca01bb3b8d7e",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "keluar",
+        "amount": 150000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "cec5e142-7ff8-44f7-9f94-4bf351ebf86f",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 80000,
+        "category": "Suntik / Injeksi",
+        "note": null,
+        "occurred_on": "hari-25",
+        "created_at": "hari-25 18:00"
+    },
+    {
+        "id": "1e8cae53-4929-4a7a-a5e5-a283bad22c1e",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-24",
+        "created_at": "hari-24 18:00"
+    },
+    {
+        "id": "1d73285d-d24e-4687-a752-4fa580f55c85",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-23",
+        "created_at": "hari-23 18:00"
+    },
+    {
+        "id": "e54ee20a-e784-4591-9de0-f73fa54298bf",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 120000,
+        "category": "Suntik / Injeksi",
+        "note": null,
+        "occurred_on": "hari-22",
+        "created_at": "hari-22 18:00"
+    },
+    {
+        "id": "6de6487b-1789-4bc7-8403-473bf45b6600",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 75000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-21",
+        "created_at": "hari-21 18:00"
+    },
+    {
+        "id": "4aad9ecf-c0e9-40c4-85fc-a5c9327f5ff6",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 90000,
+        "category": "Cek Tensi & Gula Darah",
+        "note": null,
+        "occurred_on": "hari-20",
+        "created_at": "hari-20 18:00"
+    },
+    {
+        "id": "cc9f09bb-39de-4132-9b75-00f3517b1db7",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "bf34a39d-5e9e-400f-a63a-3684acca51f5",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-17",
+        "created_at": "hari-17 18:00"
+    },
+    {
+        "id": "7ef075c3-80a2-4181-b0e1-82d2c0bc52b5",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 40000,
+        "category": "Suntik / Injeksi",
+        "note": null,
+        "occurred_on": "hari-16",
+        "created_at": "hari-16 18:00"
+    },
+    {
+        "id": "0bbd5b15-d909-49bf-945d-ae3c44121d51",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-13",
+        "created_at": "hari-13 18:00"
+    },
+    {
+        "id": "662a5ce2-8e41-487f-9121-dd607896d339",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 60000,
+        "category": "Cek Tensi & Gula Darah",
+        "note": null,
+        "occurred_on": "hari-11",
+        "created_at": "hari-11 18:00"
+    },
+    {
+        "id": "c98c2184-845d-4191-8240-ef670e4c616d",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 75000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-10",
+        "created_at": "hari-10 18:00"
+    },
+    {
+        "id": "c9b75c76-7bba-46e8-bc91-ce8a51ebb8c4",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Beli Obat",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "2d9aba86-8931-4820-a4c7-3274526af4af",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-8",
+        "created_at": "hari-8 18:00"
+    },
+    {
+        "id": "fdd35ef9-fd5b-49fe-8d13-29129e697d08",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-6",
+        "created_at": "hari-6 18:00"
+    },
+    {
+        "id": "8ce5b1ed-0f32-46a9-ae8d-8ad04ad1b105",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-4",
+        "created_at": "hari-4 18:00"
+    },
+    {
+        "id": "8d73f35e-7177-4ef0-b930-457c31db3968",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Rawat Luka",
+        "note": null,
+        "occurred_on": "hari-3",
+        "created_at": "hari-3 18:00"
+    },
+    {
+        "id": "887fbedb-a01c-43f2-b692-349ca69ccdda",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-2",
+        "created_at": "hari-2 18:00"
+    },
+    {
+        "id": "11f39b0d-3653-488d-8154-59750c3101d6",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Home Care",
+        "note": null,
+        "occurred_on": "hari-1",
+        "created_at": "hari-1 18:00"
+    },
+    {
+        "id": "e37ae998-505d-4ac5-8b42-e75315f9e3c5",
+        "owner_id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Alat & Bahan",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    }
+]

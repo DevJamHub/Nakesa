@@ -1,0 +1,50 @@
+[
+    {
+        "id": "bca04d46-8453-4346-8841-dc2f9d675e0d",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "name": "Rawat Luka",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "15c60302-5322-4b1a-9af0-efb28422a51d",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "name": "Cek Tensi & Gula Darah",
+        "description": null,
+        "price": 30000,
+        "duration_minutes": 10,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "64005ffa-1437-4dae-9279-77ab27c86ccd",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "name": "Home Care",
+        "description": null,
+        "price": 150000,
+        "duration_minutes": 60,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "000f56f6-cb37-4f93-a0a0-25ab73f88742",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "name": "Suntik / Injeksi",
+        "description": null,
+        "price": 40000,
+        "duration_minutes": 10,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

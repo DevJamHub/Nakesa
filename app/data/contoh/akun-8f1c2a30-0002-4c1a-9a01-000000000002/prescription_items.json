@@ -1,0 +1,28 @@
+[
+    {
+        "id": "92f49a99-5105-4004-a59a-03b75926ce31",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "prescription_id": "2da9d15d-ac9d-4160-9b3c-f1ae12dec571",
+        "medicine_id": "54a7725e-37ba-4817-b802-f49dbe786029",
+        "dose": "1 tablet",
+        "frequency": "3x sehari",
+        "duration": "3 hari",
+        "quantity": 10,
+        "route": "Oral",
+        "instructions": "Sesudah makan",
+        "created_at": "hari-3 16:41"
+    },
+    {
+        "id": "91d7e27e-eed3-429b-8aad-568aa10439b5",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "prescription_id": "2196103d-9751-4475-b609-c06c446040a3",
+        "medicine_id": "140ec6be-602a-41af-8ed2-d0f0b3c635fa",
+        "dose": "1 tablet",
+        "frequency": "1x sehari",
+        "duration": "7 hari",
+        "quantity": 7,
+        "route": "Oral",
+        "instructions": null,
+        "created_at": "hari 08:21"
+    }
+]

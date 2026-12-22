@@ -1,0 +1,34 @@
+[
+    {
+        "id": "d5e0ed42-9a47-4a58-916c-02fd064a8504",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "day_of_week": 1,
+        "opens_at": "09:00:00",
+        "closes_at": "15:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "fd48c9bd-9d43-4818-b5af-ae8de0c30aa0",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "day_of_week": 3,
+        "opens_at": "09:00:00",
+        "closes_at": "15:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "d977f2e7-0bef-4935-a291-d0c48b70d0e4",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "day_of_week": 5,
+        "opens_at": "09:00:00",
+        "closes_at": "15:00:00",
+        "created_at": "hari-59 09:00"
+    },
+    {
+        "id": "8a8337c6-b686-434a-bd07-7867f02d0a67",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "day_of_week": 6,
+        "opens_at": "09:00:00",
+        "closes_at": "13:00:00",
+        "created_at": "hari-59 09:00"
+    }
+]

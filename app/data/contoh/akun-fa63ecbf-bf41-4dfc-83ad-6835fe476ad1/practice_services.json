@@ -1,0 +1,62 @@
+[
+    {
+        "id": "af3a80ac-3527-4f47-9a2e-f64c5387ca40",
+        "practice_id": "ec9e2f72-0346-4dd7-b023-57a87c608617",
+        "name": "Rawat Luka",
+        "description": null,
+        "price": 100000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    },
+    {
+        "id": "5fd395cf-cbde-4cab-b1ff-9a2d06767fda",
+        "practice_id": "ec9e2f72-0346-4dd7-b023-57a87c608617",
+        "name": "Suntik / Injeksi",
+        "description": null,
+        "price": 50000,
+        "duration_minutes": 10,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    },
+    {
+        "id": "a1a3f52c-35b3-40d4-9b40-eb4878663250",
+        "practice_id": "ec9e2f72-0346-4dd7-b023-57a87c608617",
+        "name": "Cek Tensi & Gula Darah",
+        "description": null,
+        "price": 25000,
+        "duration_minutes": 10,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    },
+    {
+        "id": "1630e8bb-f28d-4ee2-b879-0aa92b1cf495",
+        "practice_id": "ec9e2f72-0346-4dd7-b023-57a87c608617",
+        "name": "Home Care",
+        "description": null,
+        "price": 200000,
+        "duration_minutes": 60,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    },
+    {
+        "id": "0409b79f-4a13-4e9c-9553-1b510fefc133",
+        "practice_id": "ec9e2f72-0346-4dd7-b023-57a87c608617",
+        "name": "Pasang Infus",
+        "description": null,
+        "price": 150000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 50,
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    }
+]

@@ -1,0 +1,22 @@
+[
+    {
+        "id": "38f90461-70b4-4128-8675-e5759f6397ef",
+        "owner_id": "a76ebf91-cc4d-482a-9c2e-346e67f29463",
+        "booking_slug": "ruang-cerita-maya",
+        "name": "Ruang Cerita Maya",
+        "specialty": null,
+        "address": "Jl. Seturan Raya No. 30, Sleman",
+        "phone": null,
+        "is_open": false,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "2026-12-22T18:49:45+07:00",
+        "updated_at": "2026-12-22T18:49:45+07:00"
+    }
+]

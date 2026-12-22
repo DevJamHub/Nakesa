@@ -1,0 +1,22 @@
+[
+    {
+        "id": "4cf39459-ba5f-4231-b63f-85c34a57399f",
+        "owner_id": "bc78a4cc-5291-4ba2-b55f-1ad4f2aa037f",
+        "booking_slug": "klinik-sehat-pratama",
+        "name": "Klinik Sehat Pratama",
+        "specialty": null,
+        "address": "Jl. Kaliurang Km 5 No. 21, Sleman",
+        "phone": null,
+        "is_open": true,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    }
+]

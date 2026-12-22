@@ -1,0 +1,86 @@
+[
+    {
+        "id": "0a155aac-c16a-4edf-8e94-bce5b01869d2",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Periksa Kehamilan",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "1db0cc7f-c884-47cf-91d8-3ae3b3501710",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "KB",
+        "description": null,
+        "price": 50000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "6a7ee3f6-4731-4e08-a394-726a30c9ba93",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Imunisasi Anak",
+        "description": null,
+        "price": 60000,
+        "duration_minutes": 15,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "4fb339b0-c538-40aa-8636-ccd5ecb2484a",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Periksa Bayi & Balita",
+        "description": null,
+        "price": 50000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "914d7e86-c857-466c-80b4-905e815c9ad7",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Persalinan",
+        "description": null,
+        "price": 1500000,
+        "duration_minutes": 240,
+        "is_active": true,
+        "sort_order": 50,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "76bf8de6-0cfa-4ee2-a01b-2adf79f2e16d",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Nifas",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 60,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "5cd096bb-a6ae-4672-a9c2-c4b7dce89784",
+        "practice_id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "name": "Konsultasi",
+        "description": null,
+        "price": 40000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 70,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    }
+]

@@ -1,0 +1,62 @@
+[
+    {
+        "id": "ea6ab835-f05f-4021-9309-3e05e7f067ed",
+        "email": "siti@nakesa.test",
+        "full_name": "Siti Aminah",
+        "profession": "bidan",
+        "avatar_url": null,
+        "password_hash": "$2y$12$xYm7vZKR.TuzcpwNqEnLp.y7VQYHgtQ/X9BjrqH/DEkK3sfzTUhSq",
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "bc78a4cc-5291-4ba2-b55f-1ad4f2aa037f",
+        "email": "andi@nakesa.test",
+        "full_name": "Andi Pratama",
+        "profession": "dokter_umum",
+        "avatar_url": null,
+        "password_hash": "$2y$12$RM00AQbsFcbNXwKWcFJamuf3zILNFjafHDINEp4FP4IWOtJshX28C",
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    },
+    {
+        "id": "8ef38e1b-59db-48c3-a82d-b4299b53aac0",
+        "email": "rina@nakesa.test",
+        "full_name": "Rina Kartika",
+        "profession": "dokter_gigi",
+        "avatar_url": null,
+        "password_hash": "$2y$12$jmdqzZ5/E7qVOwK35rrBK.SmXwkMazQMMhTpo6F6mjRoNucUlTbOG",
+        "created_at": "2026-12-22T18:49:43+07:00",
+        "updated_at": "2026-12-22T18:49:43+07:00"
+    },
+    {
+        "id": "fa63ecbf-bf41-4dfc-83ad-6835fe476ad1",
+        "email": "budi@nakesa.test",
+        "full_name": "Budi Santoso",
+        "profession": "perawat",
+        "avatar_url": null,
+        "password_hash": "$2y$12$rrk0G.Arh0CRf39.FNX6Guah9Y9g8jDiPsth6taJ7Awj0Ts2zalWq",
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:44+07:00"
+    },
+    {
+        "id": "6aec7522-4705-4a4b-94a6-c700612a24f5",
+        "email": "dewi@nakesa.test",
+        "full_name": "Dewi Lestari",
+        "profession": "fisioterapis",
+        "avatar_url": null,
+        "password_hash": "$2y$12$uB9tVcvus3VBxvW415GWcODiDnuQ1XHHVTogckILN3g2nX.sjte9m",
+        "created_at": "2026-12-22T18:49:44+07:00",
+        "updated_at": "2026-12-22T18:49:45+07:00"
+    },
+    {
+        "id": "a76ebf91-cc4d-482a-9c2e-346e67f29463",
+        "email": "maya@nakesa.test",
+        "full_name": "Maya Putri",
+        "profession": "psikolog",
+        "avatar_url": null,
+        "password_hash": "$2y$12$Yln9CHKXaYVpgsL.eFAgg.qOrcIl07STERLH1UBaI/K3DWj9w5ppC",
+        "created_at": "2026-12-22T18:49:45+07:00",
+        "updated_at": "2026-12-22T18:49:45+07:00"
+    }
+]

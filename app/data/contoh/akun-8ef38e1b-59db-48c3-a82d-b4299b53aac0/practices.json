@@ -1,0 +1,22 @@
+[
+    {
+        "id": "00c86c56-e16b-44a5-9445-246a94cbf1a8",
+        "owner_id": "8ef38e1b-59db-48c3-a82d-b4299b53aac0",
+        "booking_slug": "klinik-gigi-senyum-rina",
+        "name": "Klinik Gigi Senyum Rina",
+        "specialty": null,
+        "address": "Jl. Gejayan No. 8, Yogyakarta",
+        "phone": null,
+        "is_open": false,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Yogyakarta",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "2026-12-22T18:49:43+07:00",
+        "updated_at": "2026-12-22T18:49:43+07:00"
+    }
+]

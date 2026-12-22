@@ -1,0 +1,22 @@
+[
+    {
+        "id": "ae99b4a0-c5cc-4622-8097-053dd35ac781",
+        "owner_id": "ea6ab835-f05f-4021-9309-3e05e7f067ed",
+        "booking_slug": "praktik-bidan-sehati",
+        "name": "Praktik Bidan Sehati",
+        "specialty": null,
+        "address": "Jl. Melati No. 12, Sleman",
+        "phone": null,
+        "is_open": true,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "2026-12-22T18:49:42+07:00",
+        "updated_at": "2026-12-22T18:49:42+07:00"
+    }
+]

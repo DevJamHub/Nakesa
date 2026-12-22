@@ -31,7 +31,7 @@ $serviceCount = totalServices($professions);
 
 $stats = [
     ['icon' => '✅', 'label' => 'Fitur tersedia', 'value' => $statusCounts[STATUS_TERSEDIA] + $statusCounts[STATUS_BARU]],
-    ['icon' => '🔍', 'label' => 'Sedang direview', 'value' => $statusCounts[STATUS_REVIEW]],
+    ['icon' => '⭐', 'label' => 'Fitur unggulan', 'value' => count(featuredOnly($features))],
     ['icon' => '🧑‍⚕️', 'label' => 'Profesi didukung', 'value' => $professionCount],
     ['icon' => '🩺', 'label' => 'Layanan bawaan', 'value' => $serviceCount],
 ];
@@ -115,8 +115,7 @@ $pageDescription = "$description Mendukung $professionCount profesi kesehatan.";
     <section class="card" aria-labelledby="features-title">
       <h2 id="features-title">📋 Semua fitur</h2>
       <p class="mb-3 mt-1 text-sm text-muted">
-        <?= $statusCounts[STATUS_TERSEDIA] ?> tersedia, <?= $statusCounts[STATUS_BARU] ?> baru minggu ini,
-        <?= $statusCounts[STATUS_REVIEW] ?> sedang direview sebelum masuk aplikasi.
+        <?= e(statusSummary($statusCounts)) ?>
       </p>
       <div class="overflow-x-auto">
         <table class="w-full border-collapse text-left text-[15px]">

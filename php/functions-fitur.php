@@ -28,6 +28,23 @@ function countByStatus(array $features): array
     return $counts;
 }
 
+/** Kalimat ringkasan status, misalnya "9 tersedia, 1 baru minggu ini." Status yang jumlahnya 0 tidak disebut. */
+function statusSummary(array $counts): string
+{
+    $labels = [
+        STATUS_TERSEDIA => 'tersedia',
+        STATUS_BARU => 'baru minggu ini',
+        STATUS_REVIEW => 'sedang direview sebelum masuk aplikasi',
+    ];
+    $parts = [];
+    foreach ($labels as $status => $label) {
+        if ($counts[$status] > 0) {
+            $parts[] = $counts[$status] . ' ' . $label;
+        }
+    }
+    return implode(', ', $parts) . '.';
+}
+
 /** Ambil fitur yang ditandai 'unggulan' => true, urutannya tetap sama dengan $features. */
 function featuredOnly(array $features): array
 {

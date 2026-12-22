@@ -1,0 +1,62 @@
+[
+    {
+        "id": "8f1c2a30-0001-4c1a-9a01-000000000001",
+        "email": "siti@nakesa.test",
+        "full_name": "Siti Aminah",
+        "profession": "bidan",
+        "avatar_url": null,
+        "password_hash": "$2y$12$SmUGSUhP6OEUBw0xrdjJ/u4cvXvfngIN0hKQdE0.t062Dg3fVSCju",
+        "created_at": "hari-60 09:00",
+        "updated_at": "hari-60 09:00"
+    },
+    {
+        "id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "email": "andi@nakesa.test",
+        "full_name": "Andi Pratama",
+        "profession": "dokter_umum",
+        "avatar_url": null,
+        "password_hash": "$2y$12$6t4IRDDYz4qRyglYEUzVX.VO163x0CxF/0.BLUquQ.Nr7kkDG/Y0G",
+        "created_at": "hari-56 09:00",
+        "updated_at": "hari-56 09:00"
+    },
+    {
+        "id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "email": "rina@nakesa.test",
+        "full_name": "Rina Kartika",
+        "profession": "dokter_gigi",
+        "avatar_url": null,
+        "password_hash": "$2y$12$8p7EqcEBN5m9o4pL4i2WKOLWdW7Wvo3lrnWe2.BsGU4r3s..dxY82",
+        "created_at": "hari-52 09:00",
+        "updated_at": "hari-52 09:00"
+    },
+    {
+        "id": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "email": "budi@nakesa.test",
+        "full_name": "Budi Santoso",
+        "profession": "perawat",
+        "avatar_url": null,
+        "password_hash": "$2y$12$cGhu5OF7qNtg0oFB3C63v.wzqLQEZs1eXkSqN4ghyY8/kSyzM3Qvu",
+        "created_at": "hari-48 09:00",
+        "updated_at": "hari-48 09:00"
+    },
+    {
+        "id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "email": "dewi@nakesa.test",
+        "full_name": "Dewi Lestari",
+        "profession": "fisioterapis",
+        "avatar_url": null,
+        "password_hash": "$2y$12$cPvJ/uR3vjyWTWu2GmoPautDWz/vUjwG4cfp.fkfOVAIUCHtausv.",
+        "created_at": "hari-44 09:00",
+        "updated_at": "hari-44 09:00"
+    },
+    {
+        "id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "email": "maya@nakesa.test",
+        "full_name": "Maya Putri",
+        "profession": "psikolog",
+        "avatar_url": null,
+        "password_hash": "$2y$12$95/jVHLaldN.CQmLoW9vYeu8oBGLX1NFU2k8dGQpNHvyBA4mlHAiq",
+        "created_at": "hari-40 09:00",
+        "updated_at": "hari-40 09:00"
+    }
+]

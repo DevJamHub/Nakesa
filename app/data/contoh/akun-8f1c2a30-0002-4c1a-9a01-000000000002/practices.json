@@ -1,0 +1,22 @@
+[
+    {
+        "id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "owner_id": "8f1c2a30-0002-4c1a-9a01-000000000002",
+        "booking_slug": "klinik-sehat-pratama",
+        "name": "Klinik Sehat Pratama",
+        "specialty": null,
+        "address": "Jl. Kaliurang Km 7, Sleman",
+        "phone": "0812-1111-2002",
+        "is_open": true,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "hari-56 09:10",
+        "updated_at": "hari-56 09:10"
+    }
+]

@@ -1,0 +1,13 @@
+[
+    {
+        "id": "add3c655-0ab5-4747-90ce-6c63ccd664ad",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "name": "PBF Sehat Farma",
+        "phone": "0274-555-010",
+        "address": null,
+        "notes": null,
+        "is_active": true,
+        "created_at": "hari-50 09:00",
+        "updated_at": "hari-50 09:00"
+    }
+]

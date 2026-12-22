@@ -1,0 +1,50 @@
+[
+    {
+        "id": "6d8ea8c4-84eb-4bc7-ac82-1c76f5697fd7",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "name": "Konsultasi Umum",
+        "description": null,
+        "price": 100000,
+        "duration_minutes": 15,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "7296a121-c6fd-4a5c-b90e-21116604c7e7",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "name": "Cek Kesehatan",
+        "description": null,
+        "price": 150000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "ac6c4b00-4fd8-46f3-8a0a-3e917b912f02",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "name": "Surat Keterangan Sehat",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 15,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "9458dbae-6439-4a0d-b8a9-32a8f23c584c",
+        "practice_id": "58add037-57b1-435f-849a-748bf55b32fe",
+        "name": "Rawat Luka",
+        "description": null,
+        "price": 80000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

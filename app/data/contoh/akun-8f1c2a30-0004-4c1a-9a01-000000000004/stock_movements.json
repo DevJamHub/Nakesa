@@ -1,0 +1,93 @@
+[
+    {
+        "id": "e9930b50-d39b-469f-a92c-b37dd11d6786",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "1508e81d-993e-47ee-aaea-44d806472ea5",
+        "batch_id": "a1bdf91c-e082-49c5-845d-95e0a7fb1e72",
+        "movement_type": "masuk",
+        "quantity": 120,
+        "stock_after": 120,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "ce86a0e8-5766-46cf-8952-08ea22f1d688",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "a10f1916-8f8a-4003-8a00-40dc6bbd2223",
+        "batch_id": "0c8f3e13-cf7a-4be8-8963-d6a5a6cecab9",
+        "movement_type": "masuk",
+        "quantity": 18,
+        "stock_after": 18,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "1685d3df-3a2a-4a99-abab-6ed6922b4ca3",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "8cae4db3-faf8-46f8-b3d3-6f7b177b7e8c",
+        "batch_id": "69dd9d4a-ed87-43a6-8cb9-d766791bb43f",
+        "movement_type": "masuk",
+        "quantity": 90,
+        "stock_after": 90,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "2c6cddb5-6ad6-4cef-b686-b13cf0ce9892",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "cff1fff6-e6ee-4305-9512-82570b9ba088",
+        "batch_id": "2fbf7256-77d4-471a-8fa7-263680f704b3",
+        "movement_type": "masuk",
+        "quantity": 40,
+        "stock_after": 40,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "6d576e09-6e63-43e1-bdf4-71423b6749f4",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "cff1fff6-e6ee-4305-9512-82570b9ba088",
+        "batch_id": "3fac1152-d9a1-4c15-9775-dc77bdbe84dc",
+        "movement_type": "masuk",
+        "quantity": 10,
+        "stock_after": 10,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-35 11:00"
+    },
+    {
+        "id": "6034c0b2-ac4b-407b-bc8c-77723df0713a",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "7b208236-2d95-4aff-8822-a7d7bd27fc86",
+        "batch_id": "22f1479c-98f1-40da-85f8-98b46d485856",
+        "movement_type": "masuk",
+        "quantity": 60,
+        "stock_after": 60,
+        "note": "Stok awal",
+        "prescription_item_id": null,
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-45 11:00"
+    },
+    {
+        "id": "0f39b9d7-fb0e-41d8-a260-cb85768e6065",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "medicine_id": "1508e81d-993e-47ee-aaea-44d806472ea5",
+        "batch_id": "a1bdf91c-e082-49c5-845d-95e0a7fb1e72",
+        "movement_type": "resep",
+        "quantity": -10,
+        "stock_after": 110,
+        "note": "Resep: Ani Wulandari",
+        "prescription_item_id": "a55f172a-75da-4b8e-a221-e4d064fa8835",
+        "created_by": "8f1c2a30-0004-4c1a-9a01-000000000004",
+        "created_at": "hari-3 16:45"
+    }
+]

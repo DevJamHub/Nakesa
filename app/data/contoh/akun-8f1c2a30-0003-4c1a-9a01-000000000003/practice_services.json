@@ -1,0 +1,50 @@
+[
+    {
+        "id": "16a407b2-cce0-4558-a1e0-1f321ccc2e36",
+        "practice_id": "7fe65984-0e6b-46b1-b93b-964c3920e5eb",
+        "name": "Periksa Gigi",
+        "description": null,
+        "price": 100000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "4ec1ebda-c139-42c0-821b-09e408bab0bf",
+        "practice_id": "7fe65984-0e6b-46b1-b93b-964c3920e5eb",
+        "name": "Tambal Gigi",
+        "description": null,
+        "price": 250000,
+        "duration_minutes": 45,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "eee2b1e5-779e-430c-ade1-7c9ed6e656e3",
+        "practice_id": "7fe65984-0e6b-46b1-b93b-964c3920e5eb",
+        "name": "Cabut Gigi",
+        "description": null,
+        "price": 300000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "8d60c799-0d7c-4429-ad36-e181373b6736",
+        "practice_id": "7fe65984-0e6b-46b1-b93b-964c3920e5eb",
+        "name": "Scaling",
+        "description": null,
+        "price": 350000,
+        "duration_minutes": 45,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

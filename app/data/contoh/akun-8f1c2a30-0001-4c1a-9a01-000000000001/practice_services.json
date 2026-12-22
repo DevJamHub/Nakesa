@@ -1,0 +1,74 @@
+[
+    {
+        "id": "73a7c8fa-262e-45f5-8934-4cecef74038b",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "Periksa Kehamilan",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "72dd21fb-cc42-4b70-ab98-b8be79300648",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "KB",
+        "description": null,
+        "price": 50000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "d355df3e-d94c-4535-aec5-d8477c1fb9fa",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "Imunisasi Anak",
+        "description": null,
+        "price": 60000,
+        "duration_minutes": 15,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "c7377da8-7c74-4269-9b3a-d8a4bcb11173",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "Periksa Bayi & Balita",
+        "description": null,
+        "price": 50000,
+        "duration_minutes": 20,
+        "is_active": true,
+        "sort_order": 40,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "47027a54-f06a-445f-802c-83a853e9be38",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "Nifas",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 50,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "333da9b8-2b4c-4112-9d5c-519b422ac814",
+        "practice_id": "b724d465-85f3-4e44-a856-547819295190",
+        "name": "Persalinan",
+        "description": null,
+        "price": null,
+        "duration_minutes": 120,
+        "is_active": true,
+        "sort_order": 60,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

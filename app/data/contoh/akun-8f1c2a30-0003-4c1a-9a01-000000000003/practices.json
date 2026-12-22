@@ -1,0 +1,22 @@
+[
+    {
+        "id": "7fe65984-0e6b-46b1-b93b-964c3920e5eb",
+        "owner_id": "8f1c2a30-0003-4c1a-9a01-000000000003",
+        "booking_slug": "klinik-gigi-senyum-rina",
+        "name": "Klinik Gigi Senyum Rina",
+        "specialty": null,
+        "address": "Jl. Gejayan No. 45, Sleman",
+        "phone": "0812-1111-2003",
+        "is_open": false,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Sleman",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "hari-52 09:10",
+        "updated_at": "hari-52 09:10"
+    }
+]

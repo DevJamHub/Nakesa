@@ -1,0 +1,26 @@
+[
+    {
+        "id": "97981f09-1f8c-4544-a50a-0f1d685cd731",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "patient_id": "ce3f2b23-7a57-4dde-951e-d6fca0063899",
+        "patient_name": "Ani Wulandari",
+        "booking_id": null,
+        "status": "selesai",
+        "notes": null,
+        "created_at": "hari-3 16:40",
+        "updated_at": "hari-3 16:45",
+        "completed_at": "hari-3 16:45"
+    },
+    {
+        "id": "27b88900-7b24-4cc9-9738-8f0d786d7bb3",
+        "practice_id": "fda1ccd2-59e8-4d10-b158-5ab33fb0b959",
+        "patient_id": "b7fa39e6-b208-4bdb-8a79-e965e2a4389f",
+        "patient_name": "Rudi Hartono",
+        "booking_id": null,
+        "status": "draft",
+        "notes": null,
+        "created_at": "hari 08:20",
+        "updated_at": "hari 08:20",
+        "completed_at": null
+    }
+]

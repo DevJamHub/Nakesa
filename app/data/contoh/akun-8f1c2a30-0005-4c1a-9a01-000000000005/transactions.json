@@ -1,0 +1,282 @@
+[
+    {
+        "id": "4d02fa38-eb63-4c74-8d34-467194d230e8",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-40",
+        "created_at": "hari-40 18:00"
+    },
+    {
+        "id": "54f315d3-3e7f-4bcf-bb79-4a8c3247cf00",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-38",
+        "created_at": "hari-38 18:00"
+    },
+    {
+        "id": "5e720340-5e2c-4249-ba3a-e03e04d90f78",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "1b17a6ef-a5b4-4322-93ce-52bd9b39b515",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "keluar",
+        "amount": 150000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "34d90dd9-2526-4611-ba8c-e0d0147778d9",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-35",
+        "created_at": "hari-35 18:00"
+    },
+    {
+        "id": "c961b90e-c9a4-47e8-b1b8-c7c0842a8caa",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-33",
+        "created_at": "hari-33 18:00"
+    },
+    {
+        "id": "4397184c-7a6f-4bdb-ad9d-b22c5016a82b",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 250000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-31",
+        "created_at": "hari-31 18:00"
+    },
+    {
+        "id": "3344060b-27f6-4c80-9522-1cdfba5d6cdd",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari-30",
+        "created_at": "hari-30 18:00"
+    },
+    {
+        "id": "b227092c-d38a-49a6-9a22-79f9cbfadda5",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-29",
+        "created_at": "hari-29 18:00"
+    },
+    {
+        "id": "1ba02a46-923b-4867-ae3a-5bc96e5a42ef",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "c27d8c7c-96e0-401e-9c26-c72fb8af53f7",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "040de56d-abc0-46ad-bbc9-39fd992f5d13",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-23",
+        "created_at": "hari-23 18:00"
+    },
+    {
+        "id": "c8a5c0d0-6a38-4fe0-8219-e86262f6b5dc",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 500000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-22",
+        "created_at": "hari-22 18:00"
+    },
+    {
+        "id": "39838b82-999d-4ee6-bdd9-5fe97691e9bf",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-21",
+        "created_at": "hari-21 18:00"
+    },
+    {
+        "id": "a0c9a045-4e33-4015-aac6-ea5d9e58136b",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-20",
+        "created_at": "hari-20 18:00"
+    },
+    {
+        "id": "57653239-5fc2-4363-9066-632bb9e31050",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-19",
+        "created_at": "hari-19 18:00"
+    },
+    {
+        "id": "86dcc3d6-6d72-47ec-835e-5978b99a8043",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "1d992f92-c715-48c6-84a7-f0d5ade2aba9",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Beli Obat",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "bc201731-ef2a-4c3f-b9be-4086d43b992a",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari-15",
+        "created_at": "hari-15 18:00"
+    },
+    {
+        "id": "238aef2e-95ec-4981-885c-5539a06a157f",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari-11",
+        "created_at": "hari-11 18:00"
+    },
+    {
+        "id": "6dadcab7-7696-405f-b5ca-455e12727ebc",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "bc586e33-29dc-4d6f-b800-f31b113e4ceb",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-8",
+        "created_at": "hari-8 18:00"
+    },
+    {
+        "id": "f9ca6a47-5367-42e4-983b-869bbf23c207",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-5",
+        "created_at": "hari-5 18:00"
+    },
+    {
+        "id": "2f080f76-5089-4ab9-b994-09f353620002",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-4",
+        "created_at": "hari-4 18:00"
+    },
+    {
+        "id": "5d8f3de9-121d-4a90-8ba2-0383189759e0",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 750000,
+        "category": "Home Visit",
+        "note": null,
+        "occurred_on": "hari-3",
+        "created_at": "hari-3 18:00"
+    },
+    {
+        "id": "eb4022dd-6535-4d58-9c7a-0f10059e0887",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Terapi",
+        "note": null,
+        "occurred_on": "hari-2",
+        "created_at": "hari-2 18:00"
+    },
+    {
+        "id": "6ed7ed2e-c01a-48af-86e0-d0ca16b99fbe",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "masuk",
+        "amount": 225000,
+        "category": "Konsultasi",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    },
+    {
+        "id": "006bb5c3-532c-4b0b-b1f4-ea0f73c93821",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "kind": "keluar",
+        "amount": 150000,
+        "category": "Beli Obat",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    }
+]

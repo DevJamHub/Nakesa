@@ -1,0 +1,302 @@
+[
+    {
+        "id": "4cbf0c34-fa39-43fb-acd0-7b6e00da9b16",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 400000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-40",
+        "created_at": "hari-40 18:00"
+    },
+    {
+        "id": "596a43f5-1959-4eb0-8fe0-74cbe45c45e2",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 150000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-38",
+        "created_at": "hari-38 18:00"
+    },
+    {
+        "id": "6fb5a8d4-f738-406c-ae58-5bf7efb741e9",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "79460d16-5fd8-493f-9e26-21d6c985620e",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "keluar",
+        "amount": 60000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-36",
+        "created_at": "hari-36 18:00"
+    },
+    {
+        "id": "3beb61f7-2481-44ff-bf0d-81ca79735a40",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 600000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-35",
+        "created_at": "hari-35 18:00"
+    },
+    {
+        "id": "65899b3e-cdad-4219-87b1-766221acbf77",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-33",
+        "created_at": "hari-33 18:00"
+    },
+    {
+        "id": "3c66bc13-37da-4c64-8a18-62cedef6a635",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-32",
+        "created_at": "hari-32 18:00"
+    },
+    {
+        "id": "df09c2b9-aa4c-47cf-b22f-709ca2daeaea",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-31",
+        "created_at": "hari-31 18:00"
+    },
+    {
+        "id": "c37ed1ca-ec7d-4249-8771-997fc3c3f932",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 450000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-28",
+        "created_at": "hari-28 18:00"
+    },
+    {
+        "id": "c295884f-5932-4b3f-8f78-98107118eb87",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 200000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "999eefe1-8d25-44da-b04e-367a9522d7e7",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-27",
+        "created_at": "hari-27 18:00"
+    },
+    {
+        "id": "77214af3-d5cf-4716-8be2-0ea49ada44bc",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 400000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-25",
+        "created_at": "hari-25 18:00"
+    },
+    {
+        "id": "4cd53f02-6737-4553-b0a6-546bed545ae5",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-24",
+        "created_at": "hari-24 18:00"
+    },
+    {
+        "id": "2fc6af8a-427e-4e06-aad9-bd495462c6a9",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-22",
+        "created_at": "hari-22 18:00"
+    },
+    {
+        "id": "84080f5b-a954-4e52-97c4-30b006860951",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-20",
+        "created_at": "hari-20 18:00"
+    },
+    {
+        "id": "4a074379-f493-4b4b-8f33-e39f1f5fa1ea",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 200000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-19",
+        "created_at": "hari-19 18:00"
+    },
+    {
+        "id": "712d0099-4a07-4d71-b587-67ffc50098a3",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "keluar",
+        "amount": 1200000,
+        "category": "Sewa Tempat",
+        "note": null,
+        "occurred_on": "hari-18",
+        "created_at": "hari-18 18:00"
+    },
+    {
+        "id": "c1068215-6873-4367-9683-a45b1b8a6139",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-15",
+        "created_at": "hari-15 18:00"
+    },
+    {
+        "id": "847e410e-74ec-4c08-a321-9a7cc375d865",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-14",
+        "created_at": "hari-14 18:00"
+    },
+    {
+        "id": "907d1c57-081f-43d5-9ed7-31f597d8d7cd",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 400000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-13",
+        "created_at": "hari-13 18:00"
+    },
+    {
+        "id": "011d3366-7bea-4726-af23-349ac51bad97",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-12",
+        "created_at": "hari-12 18:00"
+    },
+    {
+        "id": "ae733921-0694-4265-aba7-8de50298b7e9",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 700000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-11",
+        "created_at": "hari-11 18:00"
+    },
+    {
+        "id": "949a4f42-b6fb-4b4d-ae6f-74cb2b14da7f",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 350000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-10",
+        "created_at": "hari-10 18:00"
+    },
+    {
+        "id": "482a2a14-c844-4d5f-b822-1eb1716c9b62",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "keluar",
+        "amount": 150000,
+        "category": "Listrik & Air",
+        "note": null,
+        "occurred_on": "hari-9",
+        "created_at": "hari-9 18:00"
+    },
+    {
+        "id": "b7fab32a-8672-47d4-b88b-e29a9fec5a2d",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 300000,
+        "category": "Konsultasi Online",
+        "note": null,
+        "occurred_on": "hari-6",
+        "created_at": "hari-6 18:00"
+    },
+    {
+        "id": "766be72b-280e-4951-9ba1-e942cccdb8ab",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 400000,
+        "category": "Konseling",
+        "note": null,
+        "occurred_on": "hari-5",
+        "created_at": "hari-5 18:00"
+    },
+    {
+        "id": "2e27ee1a-7c21-4fbe-9dd8-4e03ac18b4b3",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 350000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-4",
+        "created_at": "hari-4 18:00"
+    },
+    {
+        "id": "eefcac13-e095-4391-938d-3075586f8ea6",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 1050000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari-3",
+        "created_at": "hari-3 18:00"
+    },
+    {
+        "id": "cc912e5c-6548-4b24-9a5d-8d1067d5ad7f",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "masuk",
+        "amount": 700000,
+        "category": "Asesmen",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    },
+    {
+        "id": "3f8565da-efc5-4650-a79e-3f05f81f71c3",
+        "owner_id": "8f1c2a30-0006-4c1a-9a01-000000000006",
+        "kind": "keluar",
+        "amount": 85000,
+        "category": "Alat & Bahan",
+        "note": null,
+        "occurred_on": "hari",
+        "created_at": "hari 18:00"
+    }
+]

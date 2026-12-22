@@ -1,0 +1,22 @@
+[
+    {
+        "id": "126d90d5-0304-4fc9-ab45-7f03b6d020fd",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "booking_slug": "fisioterapi-dewi",
+        "name": "Fisioterapi Dewi",
+        "specialty": null,
+        "address": "Jl. Monjali No. 8, Yogyakarta",
+        "phone": "0812-1111-2005",
+        "is_open": true,
+        "booking_enabled": true,
+        "expiry_warning_days": 90,
+        "description": null,
+        "city": "Yogyakarta",
+        "province": "DI Yogyakarta",
+        "latitude": null,
+        "longitude": null,
+        "is_listed": false,
+        "created_at": "hari-44 09:10",
+        "updated_at": "hari-44 09:10"
+    }
+]

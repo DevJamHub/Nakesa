@@ -1,0 +1,38 @@
+[
+    {
+        "id": "67cf41ae-fca3-4349-8e73-909793da4804",
+        "practice_id": "126d90d5-0304-4fc9-ab45-7f03b6d020fd",
+        "name": "Terapi",
+        "description": null,
+        "price": 150000,
+        "duration_minutes": 60,
+        "is_active": true,
+        "sort_order": 10,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "dbe4246f-ae88-4d13-b2b8-a0f542e5b19b",
+        "practice_id": "126d90d5-0304-4fc9-ab45-7f03b6d020fd",
+        "name": "Konsultasi",
+        "description": null,
+        "price": 75000,
+        "duration_minutes": 30,
+        "is_active": true,
+        "sort_order": 20,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    },
+    {
+        "id": "c14e0923-1986-482a-b6af-d0a457ff2141",
+        "practice_id": "126d90d5-0304-4fc9-ab45-7f03b6d020fd",
+        "name": "Home Visit",
+        "description": null,
+        "price": 250000,
+        "duration_minutes": 90,
+        "is_active": true,
+        "sort_order": 30,
+        "created_at": "hari-58 09:00",
+        "updated_at": "hari-58 09:00"
+    }
+]

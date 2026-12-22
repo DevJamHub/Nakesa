@@ -1,0 +1,86 @@
+[
+    {
+        "id": "215fd06c-6b2f-466b-9454-2c48a6b76d02",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Ani Wulandari",
+        "gender": "P",
+        "birth_date": "1995-04-12",
+        "phone": "0857-2000-1001",
+        "address": "Jl. Kenanga 3, Sleman",
+        "notes": null,
+        "created_at": "hari-2 10:00",
+        "updated_at": "hari-2 10:00"
+    },
+    {
+        "id": "7617cce0-5021-4f17-a0b7-ced39327d636",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Rudi Hartono",
+        "gender": "L",
+        "birth_date": "1988-09-30",
+        "phone": "0857-2000-1002",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-3 10:00",
+        "updated_at": "hari-3 10:00"
+    },
+    {
+        "id": "15a213bf-4f79-4c6d-abad-dbdcdc43298c",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Lina Marlina",
+        "gender": "P",
+        "birth_date": "2001-01-22",
+        "phone": "0857-2000-1003",
+        "address": "Jl. Anggrek 7, Depok",
+        "notes": null,
+        "created_at": "hari-34 10:00",
+        "updated_at": "hari-34 10:00"
+    },
+    {
+        "id": "35c6cd3d-ed60-4df3-8cc7-819516e6cf1e",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Joko Susilo",
+        "gender": "L",
+        "birth_date": "1972-06-05",
+        "phone": "0857-2000-1004",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-31 10:00",
+        "updated_at": "hari-31 10:00"
+    },
+    {
+        "id": "b8d12dff-185f-404f-bac1-022273145994",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Putri Ayu",
+        "gender": "P",
+        "birth_date": "2019-11-17",
+        "phone": "0857-2000-1005",
+        "address": "Jl. Mawar 1, Sleman",
+        "notes": null,
+        "created_at": "hari-28 10:00",
+        "updated_at": "hari-28 10:00"
+    },
+    {
+        "id": "4cb46839-1ef4-4fb5-867b-144e68da5cea",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Dian Permata",
+        "gender": "P",
+        "birth_date": "1999-02-14",
+        "phone": "0857-2000-1006",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-25 10:00",
+        "updated_at": "hari-25 10:00"
+    },
+    {
+        "id": "982fcd90-7814-4c1d-8456-e4a94b0c5c7c",
+        "owner_id": "8f1c2a30-0005-4c1a-9a01-000000000005",
+        "full_name": "Agus Salim",
+        "gender": "L",
+        "birth_date": "1980-12-01",
+        "phone": "0857-2000-1007",
+        "address": null,
+        "notes": null,
+        "created_at": "hari-22 10:00",
+        "updated_at": "hari-22 10:00"
+    }
+]
